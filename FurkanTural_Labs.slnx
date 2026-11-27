@@ -48,5 +48,6 @@
     <Project Path="Labs/Lab_30_BackgroundService/Lab_30_BackgroundService.csproj" />
     <Project Path="Labs/Lab_31_DataProtectionKeyRing/Lab_31_DataProtectionKeyRing.csproj" />
     <Project Path="Labs/Lab_32_ETagPreconditions/Lab_32_ETagPreconditions.csproj" />
+    <Project Path="Labs/Lab_33_CacheStampede/Lab_33_CacheStampede.csproj" />
   </Folder>
 </Solution>

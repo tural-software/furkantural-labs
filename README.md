@@ -45,8 +45,9 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 30 | BackgroundService | [`Labs/Lab_30_BackgroundService`](Labs/Lab_30_BackgroundService) | ✅ |
 | 31 | Data Protection anahtar halkası | [`Labs/Lab_31_DataProtectionKeyRing`](Labs/Lab_31_DataProtectionKeyRing) | ✅ |
 | 32 | ETag ve If-Match | [`Labs/Lab_32_ETagPreconditions`](Labs/Lab_32_ETagPreconditions) | ✅ |
+| 33 | Cache Stampede | [`Labs/Lab_33_CacheStampede`](Labs/Lab_33_CacheStampede) | ✅ |
 
-Otuz yazının otuzunun da çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
+Otuz üç yazının otuz üçünün de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
 yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
