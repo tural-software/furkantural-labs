@@ -72,8 +72,8 @@ await report.MeasureAsync(
           "Kaynağa giden iş durmadı, yeniden de başlamadı; bekleyen 99 istek değeri aldı. Paylaşılan " +
           "işin jetonu ancak bekleyenlerin hepsi ayrıldığında iptal olur.");
 
-var ortakL2 = new SayanDagitikCache(
-    new MemoryDistributedCache(Options.Create(new MemoryDistributedCacheOptions())));
+var l2Deposu = new MemoryDistributedCache(Options.Create(new MemoryDistributedCacheOptions()));
+var ortakL2 = new SayanDagitikCache(l2Deposu);
 var sunucuDegeri = new Kaynak("A ve B sunucusunun ürettiği değer");
 
 await report.MeasureAsync(
@@ -91,6 +91,15 @@ await report.MeasureAsync(
     note: "Kendi belleği boş bir sunucu, L2'de değeri buldu ve kaynağı hiç çağırmadı. 50 isteğin " +
           "hepsi 8. senaryoda üretilen değeri aldı. L2'nin işi kilitlemek değil, ilk sunucunun " +
           "bedelini sonrakilere ödetmemek.");
+
+await report.MeasureAsync(
+    "10) Dördüncü sunucu, aynı L2 deposu sarmalayıcısız, 50 istek aynı anda",
+    Expectation.Exactly(1),
+    SarmalayicisizSunucuAsync,
+    note: "9. senaryodaki deponun ta kendisi, içinde aynı değer; tek fark HybridCache'e kendi " +
+          "tipiyle, sarmalayıcısız verilmesi. Varsayılan uygulama düz MemoryDistributedCache'i " +
+          "L1'in bir kopyası sayıp L2 olarak yok saydı: 50 isteğin hepsi kaynağın yeni ürettiği " +
+          "değeri aldı. AddDistributedMemoryCache() kaydı HybridCache için L2 değildir.");
 
 return report.Print();
 
@@ -282,6 +291,27 @@ async Task<int> UcuncuSunucuAsync()
             $"Üçüncü sunucu L2'ye {ortakL2.Okuma - okumaOnce} kez baktı; senaryo kurulmadı.");
 
     HepsiAyniDegerMi(sonuclar, sunucuDegeri.Deger, IstekSayisi / 2);
+    return kaynak.Cagri;
+}
+
+async Task<int> SarmalayicisizSunucuAsync()
+{
+    if (!ortakL2.Icerir(Anahtar))
+        throw new InvalidOperationException("L2 deposunda 8. senaryonun değeri yok; senaryo kurulmadı.");
+
+    using var d = SunucuKur(l2Deposu);
+    var cacheD = d.GetRequiredService<HybridCache>();
+    var kaynak = new Kaynak("D sunucusunun kendi değeri");
+
+    var gorevler = Enumerable.Range(0, IstekSayisi / 2)
+        .Select(_ => Getir(cacheD, Anahtar, kaynak))
+        .ToArray();
+
+    kaynak.KapiyiAc();
+    var sonuclar = await Task.WhenAll(gorevler);
+
+    var geldigiYer = kaynak.Cagri == 0 ? sunucuDegeri.Deger : kaynak.Deger;
+    HepsiAyniDegerMi(sonuclar, geldigiYer, IstekSayisi / 2);
     return kaynak.Cagri;
 }
 
