@@ -57,7 +57,15 @@ await report.MeasureAsync(
           "değeri aldı. Toplam 2.");
 
 await report.MeasureAsync(
-    "6) HybridCache, işi başlatan ilk istek iptal ediliyor",
+    "6) HybridCache, kaynak hatayı yutup null döndürüyor, ardından tek istek",
+    Expectation.Exactly(1),
+    HibritYutulanHataAsync,
+    note: "5. senaryonun aynısı, tek fark fabrikanın hatayı yakalayıp null döndürmesi. HybridCache " +
+          "için bu başarılı bir sonuç: 100 isteğin 100'ü null aldı, null saklandı ve arkadan gelen " +
+          "istek kaynağa hiç gitmeden yine null aldı. Geçici hata, girdinin ömrü boyunca cevap oldu.");
+
+await report.MeasureAsync(
+    "7) HybridCache, işi başlatan ilk istek iptal ediliyor",
     Expectation.Exactly(1),
     HibritIptalAsync,
     note: "İşi başlatan istek iptal edildi ve yalnızca kendisi OperationCanceledException aldı. " +
@@ -69,7 +77,7 @@ var ortakL2 = new SayanDagitikCache(
 var sunucuDegeri = new Kaynak("A ve B sunucusunun ürettiği değer");
 
 await report.MeasureAsync(
-    "7) İki sunucu, ortak L2, 50 + 50 istek aynı anda",
+    "8) İki sunucu, ortak L2, 50 + 50 istek aynı anda",
     Expectation.Exactly(2),
     IkiSunucuAsync,
     note: "Her sunucu kendi 50 isteğini tek çağrıya indirdi, ama iki sunucu birbirinden habersiz: " +
@@ -77,11 +85,11 @@ await report.MeasureAsync(
           "süreç içidir; ortak bir L2 dağıtık kilit değildir.");
 
 await report.MeasureAsync(
-    "8) Üçüncü sunucu, L2 dolu, 50 istek aynı anda",
+    "9) Üçüncü sunucu, L2 dolu, 50 istek aynı anda",
     Expectation.Exactly(0),
     UcuncuSunucuAsync,
     note: "Kendi belleği boş bir sunucu, L2'de değeri buldu ve kaynağı hiç çağırmadı. 50 isteğin " +
-          "hepsi 7. senaryoda üretilen değeri aldı. L2'nin işi kilitlemek değil, ilk sunucunun " +
+          "hepsi 8. senaryoda üretilen değeri aldı. L2'nin işi kilitlemek değil, ilk sunucunun " +
           "bedelini sonrakilere ödetmemek.");
 
 return report.Print();
@@ -180,6 +188,26 @@ async Task<int> HibritHataAsync()
     return kaynak.Cagri;
 }
 
+async Task<int> HibritYutulanHataAsync()
+{
+    using var sunucu = SunucuKur();
+    var cache = sunucu.GetRequiredService<HybridCache>();
+    var kaynak = new Kaynak("deger", hataVerecekCagriSayisi: 1);
+
+    var gorevler = Enumerable.Range(0, IstekSayisi)
+        .Select(_ => GetirHatayiYutarak(cache, Anahtar, kaynak))
+        .ToArray();
+
+    kaynak.KapiyiAc();
+    var sonuclar = await Task.WhenAll(gorevler);
+
+    HepsiAyniDegerMi(sonuclar, null, IstekSayisi);
+
+    await GetirHatayiYutarak(cache, Anahtar, kaynak);
+
+    return kaynak.Cagri;
+}
+
 async Task<int> HibritIptalAsync()
 {
     using var sunucu = SunucuKur();
@@ -235,7 +263,7 @@ async Task<int> IkiSunucuAsync()
 
 async Task<int> UcuncuSunucuAsync()
 {
-    await BekleAsync(() => ortakL2.Icerir(Anahtar), "7. senaryonun değeri L2'ye yazılmadı");
+    await BekleAsync(() => ortakL2.Icerir(Anahtar), "8. senaryonun değeri L2'ye yazılmadı");
 
     using var c = SunucuKur(ortakL2);
     var cacheC = c.GetRequiredService<HybridCache>();
@@ -270,13 +298,20 @@ static Task<string> Getir(HybridCache cache, string anahtar, Kaynak kaynak, Canc
     => cache.GetOrCreateAsync(anahtar, kaynak, static (k, t) => new ValueTask<string>(k.GetirAsync(t)),
         cancellationToken: ct).AsTask();
 
-static void HepsiAyniDegerMi(IEnumerable<string?> sonuclar, string beklenen, int adet)
+static Task<string?> GetirHatayiYutarak(HybridCache cache, string anahtar, Kaynak kaynak)
+    => cache.GetOrCreateAsync<Kaynak, string?>(anahtar, kaynak, static async (k, t) =>
+    {
+        try { return await k.GetirAsync(t); }
+        catch (KaynakHatasi) { return null; }
+    }).AsTask();
+
+static void HepsiAyniDegerMi(IEnumerable<string?> sonuclar, string? beklenen, int adet)
 {
     var liste = sonuclar.ToList();
     var dogru = liste.Count(s => s == beklenen);
     if (liste.Count != adet || dogru != adet)
         throw new InvalidOperationException(
-            $"{adet} isteğin {dogru}'i '{beklenen}' değerini aldı; senaryo kurulmadı.");
+            $"{adet} isteğin {dogru}'i '{beklenen ?? "null"}' değerini aldı; senaryo kurulmadı.");
 }
 
 static async Task BekleAsync(Func<bool> kosul, string aciklama)

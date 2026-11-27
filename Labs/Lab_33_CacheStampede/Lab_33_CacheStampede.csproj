@@ -7,7 +7,7 @@
 
   <PropertyGroup>
     <AssemblyTitle>FurkanTural.Labs.Lab33</AssemblyTitle>
-    <AssemblyDescription>Counts factory executions for IMemoryCache.GetOrCreateAsync and HybridCache under concurrent misses, distinct keys, a failing factory, a cancelled caller and two instances sharing a distributed cache.</AssemblyDescription>
+    <AssemblyDescription>Counts factory executions for IMemoryCache.GetOrCreateAsync and HybridCache under concurrent misses, distinct keys, a failing factory, a factory that swallows its failure, a cancelled caller and two instances sharing a distributed cache.</AssemblyDescription>
     <RootNamespace>Lab_33_CacheStampede</RootNamespace>
   </PropertyGroup>
 
