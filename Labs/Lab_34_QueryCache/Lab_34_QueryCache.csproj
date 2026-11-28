@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab34</Product>
+    <Description>Proof for blog post #34 — how many times EF Core compiles the same query when only the value changes.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab34</AssemblyTitle>
+    <AssemblyDescription>Counts query compilations over 1,000 different ids for a closure, Expression.Constant, a field on a holder object, EF.Constant, FromSqlRaw, FromSql and EF.CompileAsyncQuery.</AssemblyDescription>
+    <RootNamespace>Lab_34_QueryCache</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>

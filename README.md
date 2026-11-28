@@ -46,8 +46,9 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 31 | Data Protection anahtar halkası | [`Labs/Lab_31_DataProtectionKeyRing`](Labs/Lab_31_DataProtectionKeyRing) | ✅ |
 | 32 | ETag ve If-Match | [`Labs/Lab_32_ETagPreconditions`](Labs/Lab_32_ETagPreconditions) | ✅ |
 | 33 | Cache Stampede | [`Labs/Lab_33_CacheStampede`](Labs/Lab_33_CacheStampede) | ✅ |
+| 34 | Sorgu Önbelleği | [`Labs/Lab_34_QueryCache`](Labs/Lab_34_QueryCache) | ✅ |
 
-Otuz üç yazının otuz üçünün de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
+Otuz dört yazının otuz dördünün de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
 yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
@@ -116,7 +117,7 @@ laboratuvar kırmızı yanar ve hangi yazının artık yanlış olduğunu söyle
 ## Kurulum
 
 Gereken: .NET 10 SDK. Veritabanı yalnızca veriye giden laboratuvarlar için gerekir
-(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28); boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve
+(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34); boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve
 SQL Server istemez.
 
 Bağlantı dizesi **repoda tutulmaz** — depo public. Tüm laboratuvarlar tek bir
