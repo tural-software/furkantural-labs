@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab35</Product>
+    <Description>Proof for blog post #35 — how many rows of another tenant a request sees when its DbContext comes from a pool.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab35</AssemblyTitle>
+    <AssemblyDescription>Counts rows of another tenant returned to a request for AddDbContext, AddDbContextPool and AddPooledDbContextFactory when the tenant is assigned conditionally, read in the constructor or assigned on every lease.</AssemblyDescription>
+    <RootNamespace>Lab_35_DbContextPooling</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>

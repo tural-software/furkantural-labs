@@ -50,5 +50,6 @@
     <Project Path="Labs/Lab_32_ETagPreconditions/Lab_32_ETagPreconditions.csproj" />
     <Project Path="Labs/Lab_33_CacheStampede/Lab_33_CacheStampede.csproj" />
     <Project Path="Labs/Lab_34_QueryCache/Lab_34_QueryCache.csproj" />
+    <Project Path="Labs/Lab_35_DbContextPooling/Lab_35_DbContextPooling.csproj" />
   </Folder>
 </Solution>
