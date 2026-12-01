@@ -43,11 +43,12 @@ Okuma notları:
 - **1, başlangıç noktası.** Minimal API gövdeyi nesneye çeviriyor ve işleyiciyi çağırıyor.
   Öznitelikler sınıfta duruyor, ama .NET 10'dan önce onları okuyan bir adım minimal API boru
   hattında yoktu; .NET 10'da da `AddValidation` çağrılmadıkça yok. Beşi de geçti.
-- **2, en yaygın elle düzeltme.** `Validator.TryValidateObject(nesne, baglam, sonuclar)`. Üç
-  parametreli aşırı yükleme `validateAllProperties: false` geçiyor ve özelliklerde **yalnızca
-  `[Required]`'a** bakıyor. Eksik müşteri reddedildi. Tarih de reddedildi: özelliklerde hata
-  yoksa `IValidatableObject` her iki aşırı yüklemede de çalışıyor. Bozuk e-posta, şehirsiz adres
-  ve 0 adetli kalem geçti.
+- **2, ilk akla gelen elle düzeltme.** `Validator.TryValidateObject(nesne, baglam, sonuclar)`. Üç
+  parametreli aşırı yükleme `validateAllProperties: false` geçiyor ve kök nesnenin özelliklerinde
+  **yalnızca `[Required]`'a** bakıyor. Eksik müşteri reddedildi. Tarih de reddedildi: özelliklerde
+  hata yoksa `IValidatableObject` her iki aşırı yüklemede de çalışıyor. Bozuk e-posta bu yüzden
+  geçti. Şehirsiz adres ve 0 adetli kalem başka sebeple geçti: ikisi de iç içe ve Validator iç içe
+  nesneye inmiyor; 3 bu iki sebebi ayırıyor.
 - **3, dördüncü parametre.** `validateAllProperties: true` bozuk e-postayı da yakaladı. Kalan
   ikisi iç içe: `Adres` boş olmadığı için üzerindeki `[Required]` geçti, ama Validator `Adres`'in
   **içine** bakmadı; listenin elemanlarına da bakmadı.
@@ -89,9 +90,9 @@ Beklentiler ölçümden değil .NET 10 kaynağından geliyor ve koda gömülü:
 
 - minimal API, `AddValidation` çağrılmadıkça uçlara doğrulama filtresi eklemez
   (`RouteEndpointDataSource`: filtre yalnızca `ValidationOptions`'ta çözümleyici varsa eklenir) → 5
-- `Validator.TryValidateObject` üç parametreyle çağrıldığında özelliklerde yalnızca
-  `RequiredAttribute` değerlendirilir; özellik hatası yoksa tür öznitelikleri ve
-  `IValidatableObject` çalışır → müşteri ve tarih yakalanır → 3
+- `Validator.TryValidateObject` üç parametreyle çağrıldığında kök nesnenin özelliklerinde yalnızca
+  `RequiredAttribute` değerlendirilir; iç içe nesnelere inilmez; özellik hatası yoksa tür
+  öznitelikleri ve `IValidatableObject` çalışır → müşteri ve tarih yakalanır → 3
 - `validateAllProperties: true` bir özelliğin bütün özniteliklerini değerlendirir ama değerini
   yalnızca o özniteliklere verir; `Validator` değerin kendi özelliklerine inmez → iç içe iki kusur
   geçer → 2

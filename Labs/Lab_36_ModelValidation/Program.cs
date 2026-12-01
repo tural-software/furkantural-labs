@@ -67,9 +67,9 @@ await report.MeasureAsync(
     "2) Minimal API, elle Validator.TryValidateObject, varsayılan aşırı yükleme",
     Expectation.Exactly(3),
     () => OlcAsync(dogrulamasiz, "/elle-varsayilan"),
-    note: "Üç parametreli aşırı yükleme validateAllProperties: false geçiyor: özelliklerde yalnızca [Required] " +
-          "denetleniyor. Eksik müşteri ve IValidatableObject'in yakaladığı tarih reddedildi; bozuk e-posta, " +
-          "şehirsiz adres ve 0 adetli kalem geçti.");
+    note: "Üç parametreli aşırı yükleme validateAllProperties: false geçiyor: kök nesnenin özelliklerinde " +
+          "yalnızca [Required] denetleniyor. Eksik müşteri ve IValidatableObject'in yakaladığı tarih " +
+          "reddedildi; bozuk e-posta bu yüzden geçti, şehirsiz adres ve 0 adetli kalem iç içe oldukları için.");
 
 await report.MeasureAsync(
     "3) Minimal API, elle Validator.TryValidateObject, validateAllProperties: true",
