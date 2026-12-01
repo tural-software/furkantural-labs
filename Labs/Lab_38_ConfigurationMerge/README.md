@@ -36,8 +36,8 @@ Okuma notları:
   uyarı yok, hazırlık ve test adresleri üretimde izinli.
 - **2, kaynak değişince kural değişmiyor.** `Cors__IzinliAdresler__0` aynı `:0` anahtarını ortam
   değişkeninden yazdı. Sonuç 1'le aynı.
-- **3, boş dizi bir şey silmez.** `"IzinliAdresler": []` yalnızca `IzinliAdresler` anahtarına boş bir
-  değer yazdı. Çocuk anahtarlara dokunmadı. Listeyi boşaltmak istenmişti; üç adresin üçü de temel
+- **3, boş dizi bir şey silmez.** `"IzinliAdresler": []` yalnızca `IzinliAdresler` anahtarına boş bir metin
+  yazdı. Çocuk anahtarlara dokunmadı. Listeyi boşaltmak istenmişti; üç adresin üçü de temel
   dosyadan geldi ve ilk adres hâlâ `https://localhost:5001`.
 - **4, doğrusu.** Liste temel dosyada hiç yok, yalnızca ortam dosyasında var. Birleşecek ikinci liste
   olmadığı için sayı 1. Temel dosya bölümün geri kalanını (`OnbellekSaniye`) vermeye devam ediyor.
@@ -89,8 +89,10 @@ Beklentiler ölçümden değil .NET 10 kaynağından geliyor ve koda gömülü:
 
 Kurulumun gerçekten kurulduğu her senaryoda ayrıca denetlenir ve kurulmadıysa senaryo fırlatır:
 listenin ilk adresi beklenen adres olmalı (3 ve 5'te `https://localhost:5001`, diğerlerinde
-`https://www.ornek.com`). 7'de tam üç değişiklik bildirimi gelmeli; 8'de izleyici tam üç değişiklik
-görmeli ve yüklemeden sonraki örnek öncekinden farklı olmalı.
+`https://www.ornek.com`). 3'te ortam dosyasının sağlayıcısı `Cors:IzinliAdresler` anahtarında boş metin
+tutmalı ve bu anahtarın altında hiç çocuk anahtar getirmemeli. 4'te `OnbellekSaniye` temel dosyadaki
+600 olmalı. 7'de tam üç değişiklik bildirimi gelmeli; 8'de izleyici tam üç değişiklik görmeli ve
+yüklemeden sonraki örnek öncekinden farklı olmalı.
 
 Süre ve bellek sütunları denetlenmez ve yazıda kullanılmaz. Laboratuvar üst üste altı kez
 koşturuldu ve altısında da aynı sayıları verdi.

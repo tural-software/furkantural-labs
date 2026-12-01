@@ -67,8 +67,16 @@ await report.MeasureAsync(
 await report.MeasureAsync(
     "3) Ortam dosyasında boş dizi",
     Expectation.Exactly(3),
-    () => Olc(TemelUcAdresli, OrtamBosDizili, null, Yerel,
-        y => Secenekten<CorsAyarlari>(y, (h, k) => h.Configure<CorsAyarlari>(k.GetSection("Cors")), a => a.IzinliAdresler)),
+    () => Olc(TemelUcAdresli, OrtamBosDizili, null, Yerel, y =>
+    {
+        var ortamDosyasi = y.Kok.Providers.Last();
+        if (!ortamDosyasi.TryGet("Cors:IzinliAdresler", out var deger) || deger != string.Empty ||
+            ortamDosyasi.GetChildKeys([], "Cors:IzinliAdresler").Any())
+            throw new InvalidOperationException(
+                "Ortam dosyası boş diziyi çocuksuz bir boş metin olarak yazmadı; senaryo kurulmadı.");
+
+        return Secenekten<CorsAyarlari>(y, (h, k) => h.Configure<CorsAyarlari>(k.GetSection("Cors")), a => a.IzinliAdresler);
+    }),
     note: "Boş dizi IzinliAdresler anahtarına boş bir değer yazdı; hiçbir çocuk anahtarı silmedi. Üç adresin üçü de " +
           "temel dosyadan geldi.");
 
@@ -76,7 +84,11 @@ await report.MeasureAsync(
     "4) Liste yalnızca ortam dosyasında",
     Expectation.Exactly(1),
     () => Olc(TemelListesiz, OrtamTekAdresli, null, Canli,
-        y => Secenekten<CorsAyarlari>(y, (h, k) => h.Configure<CorsAyarlari>(k.GetSection("Cors")), a => a.IzinliAdresler)),
+        y => Secenekten<CorsAyarlari>(y, (h, k) => h.Configure<CorsAyarlari>(k.GetSection("Cors")), a =>
+            a.OnbellekSaniye == 600
+                ? a.IzinliAdresler
+                : throw new InvalidOperationException(
+                    $"OnbellekSaniye {a.OnbellekSaniye} geldi, temel dosyadaki 600 bekleniyordu; senaryo kurulmadı."))),
     note: "Birleşecek ikinci bir liste yok. Temel dosya bölümün geri kalanını vermeye devam ediyor.");
 
 await report.MeasureAsync(
