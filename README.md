@@ -50,8 +50,9 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 35 | DbContext Havuzu | [`Labs/Lab_35_DbContextPooling`](Labs/Lab_35_DbContextPooling) | ✅ |
 | 36 | Model Doğrulama | [`Labs/Lab_36_ModelValidation`](Labs/Lab_36_ModelValidation) | ✅ |
 | 37 | Transient IDisposable | [`Labs/Lab_37_TransientDisposables`](Labs/Lab_37_TransientDisposables) | ✅ |
+| 38 | Konfigürasyon Birleştirme | [`Labs/Lab_38_ConfigurationMerge`](Labs/Lab_38_ConfigurationMerge) | ✅ |
 
-Otuz yedi yazının otuz yedisinin de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
+Otuz sekiz yazının otuz sekizinin de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
 yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
