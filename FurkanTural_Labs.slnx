@@ -54,5 +54,6 @@
     <Project Path="Labs/Lab_36_ModelValidation/Lab_36_ModelValidation.csproj" />
     <Project Path="Labs/Lab_37_TransientDisposables/Lab_37_TransientDisposables.csproj" />
     <Project Path="Labs/Lab_38_ConfigurationMerge/Lab_38_ConfigurationMerge.csproj" />
+    <Project Path="Labs/Lab_39_CultureComparison/Lab_39_CultureComparison.csproj" />
   </Folder>
 </Solution>

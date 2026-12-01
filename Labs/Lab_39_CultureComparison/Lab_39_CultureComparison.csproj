@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab39</Product>
+    <Description>Proof for blog post #39 — how many of ten role names are recognised when the comparison runs under the Turkish culture.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab39</AssemblyTitle>
+    <AssemblyDescription>Compares ten role names with their normalised forms through ToUpper, culture-aware and ordinal comparers, a dictionary, a regular expression and stored keys, under en-US and tr-TR.</AssemblyDescription>
+    <RootNamespace>Lab_39_CultureComparison</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Web\FurkanTural_Labs_Host\FurkanTural_Labs_Host.csproj" />
+  </ItemGroup>
+</Project>

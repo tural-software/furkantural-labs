@@ -51,8 +51,9 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 36 | Model Doğrulama | [`Labs/Lab_36_ModelValidation`](Labs/Lab_36_ModelValidation) | ✅ |
 | 37 | Transient IDisposable | [`Labs/Lab_37_TransientDisposables`](Labs/Lab_37_TransientDisposables) | ✅ |
 | 38 | Konfigürasyon Birleştirme | [`Labs/Lab_38_ConfigurationMerge`](Labs/Lab_38_ConfigurationMerge) | ✅ |
+| 39 | Kültüre Duyarlı Karşılaştırma | [`Labs/Lab_39_CultureComparison`](Labs/Lab_39_CultureComparison) | ✅ |
 
-Otuz sekiz yazının otuz sekizinin de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
+Otuz dokuz yazının otuz dokuzunun da çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
 yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
