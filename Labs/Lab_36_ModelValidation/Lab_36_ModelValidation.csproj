@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab36</Product>
+    <Description>Proof for blog post #36 — how many invalid requests reach the handler and get accepted under each validation setup.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab36</AssemblyTitle>
+    <AssemblyDescription>Posts five orders with one defect each to minimal API endpoints without validation, with Validator.TryValidateObject, with the .NET 10 AddValidation pipeline, and to MVC controllers with and without ApiController.</AssemblyDescription>
+    <RootNamespace>Lab_36_ModelValidation</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Web\FurkanTural_Labs_Host\FurkanTural_Labs_Host.csproj" />
+  </ItemGroup>
+</Project>

@@ -48,8 +48,9 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 33 | Cache Stampede | [`Labs/Lab_33_CacheStampede`](Labs/Lab_33_CacheStampede) | ✅ |
 | 34 | Sorgu Önbelleği | [`Labs/Lab_34_QueryCache`](Labs/Lab_34_QueryCache) | ✅ |
 | 35 | DbContext Havuzu | [`Labs/Lab_35_DbContextPooling`](Labs/Lab_35_DbContextPooling) | ✅ |
+| 36 | Model Doğrulama | [`Labs/Lab_36_ModelValidation`](Labs/Lab_36_ModelValidation) | ✅ |
 
-Otuz beş yazının otuz beşinin de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
+Otuz altı yazının otuz altısının da çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
 yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
