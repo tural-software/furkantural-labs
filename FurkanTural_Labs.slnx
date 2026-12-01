@@ -52,5 +52,6 @@
     <Project Path="Labs/Lab_34_QueryCache/Lab_34_QueryCache.csproj" />
     <Project Path="Labs/Lab_35_DbContextPooling/Lab_35_DbContextPooling.csproj" />
     <Project Path="Labs/Lab_36_ModelValidation/Lab_36_ModelValidation.csproj" />
+    <Project Path="Labs/Lab_37_TransientDisposables/Lab_37_TransientDisposables.csproj" />
   </Folder>
 </Solution>

@@ -49,8 +49,9 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 34 | Sorgu Önbelleği | [`Labs/Lab_34_QueryCache`](Labs/Lab_34_QueryCache) | ✅ |
 | 35 | DbContext Havuzu | [`Labs/Lab_35_DbContextPooling`](Labs/Lab_35_DbContextPooling) | ✅ |
 | 36 | Model Doğrulama | [`Labs/Lab_36_ModelValidation`](Labs/Lab_36_ModelValidation) | ✅ |
+| 37 | Transient IDisposable | [`Labs/Lab_37_TransientDisposables`](Labs/Lab_37_TransientDisposables) | ✅ |
 
-Otuz altı yazının otuz altısının da çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
+Otuz yedi yazının otuz yedisinin de çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
 yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
