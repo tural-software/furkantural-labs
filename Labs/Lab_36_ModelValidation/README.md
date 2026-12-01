@@ -56,12 +56,13 @@ Okuma notları:
   yazılan öznitelik **parametrede** kalır, derleyicinin ürettiği özelliğe geçmez. Validator
   özelliklerin özniteliklerini okuduğu için hiçbirini görmedi. Yalnızca `IValidatableObject`
   çalıştı ve tarihi yakaladı.
-- **5, .NET 10'un yerleşik hattı.** `builder.Services.AddValidation()`. Bir kaynak üreteci uçların
-  parametre türlerinden doğrulama bilgisini derleme anında çıkarıyor; çalışma anında her minimal
-  API ucuna bir filtre ekleniyor ve bu filtre iç içe nesnelere ve liste elemanlarına iniyor. Beşi
-  de 400 aldı; hata anahtarları `Adres.Sehir` ve `Kalemler[0].Adet` gibi yolları taşıyor.
-- **6, aynı hat, record.** Üreteç record'un birincil kurucusunun parametrelerindeki öznitelikleri
-  de okuyor. 4'teki sorun record'da değil, Validator'da.
+- **5, .NET 10'un yerleşik hattı.** `builder.Services.AddValidation()`. Bir kaynak üreteci hangi
+  türlerin ve üyelerin doğrulanacağını uçların parametre türlerinden derleme anında çıkarıyor;
+  çalışma anında her minimal API ucuna bir filtre ekleniyor ve bu filtre iç içe nesnelere ve liste
+  elemanlarına iniyor. Beşi de 400 aldı; hata anahtarları `Adres.Sehir` ve `Kalemler[0].Adet` gibi
+  yolları taşıyor.
+- **6, aynı hat, record.** Üretilen kod öznitelikleri çalışma anında yansımayla, hem özellikten
+  hem de aynı adlı kurucu parametresinden okuyor. 4'teki sorun record'da değil, Validator'da.
 - **7, MVC, `[ApiController]` yok.** MVC'nin model doğrulaması iç içe nesnelere ve listelere
   iniyor; beş isteğin beşinde de `ModelState.IsValid` `false` idi. Eylem buna bakmadığı ve
   çalışmasını durduran bir filtre olmadığı için beşi de işlendi.
@@ -98,7 +99,8 @@ Beklentiler ölçümden değil .NET 10 kaynağından geliyor ve koda gömülü:
   özelliklerin özniteliklerini okur → yalnızca `IValidatableObject` kalır → 4
 - `AddValidation` ile eklenen filtre parametrenin türünü, üretecin çıkardığı tür bilgisiyle
   doğrular; özellik doğrulaması karmaşık değerlere ve sayılabilir değerlerin elemanlarına iner;
-  üreteç record'un birincil kurucusunun parametrelerini okur → 0 ve 0
+  üretilen `ValidationAttributeCache` bir üyenin özniteliklerini özellikten ve aynı adlı kurucu
+  parametresinden toplar → 0 ve 0
 - MVC'nin `ValidationVisitor`'ı karmaşık türlere ve koleksiyonlara iner, ama sonucu yalnızca
   `ModelState`'e yazar; `[ApiController]` olmadan eylemi durduran bir filtre yoktur → 5
 - `[ApiController]` `ModelStateInvalidFilter`'ı ekler → 0

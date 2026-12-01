@@ -89,15 +89,15 @@ await report.MeasureAsync(
     "5) Minimal API, .NET 10 AddValidation",
     Expectation.Exactly(0),
     () => OlcAsync(yerlesik, "/sinif"),
-    note: "Kaynak üreteci uçların parametre türlerinden doğrulama bilgisini derleme anında çıkarıyor; uç " +
-          "filtresi iç içe nesnelere ve liste elemanlarına iniyor. Beşi de 400 aldı.");
+    note: "Kaynak üreteci hangi türlerin ve üyelerin doğrulanacağını uçların parametre türlerinden derleme " +
+          "anında çıkarıyor; uç filtresi iç içe nesnelere ve liste elemanlarına iniyor. Beşi de 400 aldı.");
 
 await report.MeasureAsync(
     "6) AddValidation, DTO konumsal record",
     Expectation.Exactly(0),
     () => OlcAsync(yerlesik, "/kayit"),
-    note: "Üreteç record'un birincil kurucusunun parametrelerindeki öznitelikleri de okuyor. 4'teki sorun " +
-          "record'da değil, Validator'da.");
+    note: "Üretilen kod öznitelikleri çalışma anında hem özellikten hem de aynı adlı kurucu parametresinden " +
+          "okuyor. 4'teki sorun record'da değil, Validator'da.");
 
 await report.MeasureAsync(
     "7) MVC denetleyici, [ApiController] yok",
