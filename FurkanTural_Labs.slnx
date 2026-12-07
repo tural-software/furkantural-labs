@@ -56,5 +56,6 @@
     <Project Path="Labs/Lab_38_ConfigurationMerge/Lab_38_ConfigurationMerge.csproj" />
     <Project Path="Labs/Lab_39_CultureComparison/Lab_39_CultureComparison.csproj" />
     <Project Path="Labs/Lab_40_LoggerMessageCost/Lab_40_LoggerMessageCost.csproj" />
+    <Project Path="Labs/Lab_40_TelemetryFields/Lab_40_TelemetryFields.csproj" />
   </Folder>
 </Solution>
