@@ -68,8 +68,8 @@ await report.MeasureAsync(
     "7) Global tampon, önce sağlıklı sonra hatalı iş",
     Expectation.Exactly(saglikliIsinHepsi + hataliIsinHepsi),
     () => CalistirAsync(Tamponlu(), Is(1, hatali: false), Is(2, hatali: true)),
-    note: $"Tampon işe değil sürece ait. 2. işin hatası 1. işin {ayrinti} Debug kaydını da döktü; sağlıklı iş, hatalı iş " +
-          "kadar kayıt bıraktı.");
+    note: $"Tampon işe değil sürece ait. 2. işin hatası 1. işin {ayrinti} Debug kaydını da döktü; sağlıklı iş de Debug " +
+          $"seviyesindeki kadar, {saglikliIsinHepsi} kayıt bıraktı.");
 
 await report.MeasureAsync(
     "8) Global tampon, önce hatalı sonra sağlıklı iş",

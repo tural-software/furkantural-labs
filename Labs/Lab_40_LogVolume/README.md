@@ -18,6 +18,11 @@ Information yazıyor. Hatalı işte 7. kayıt bir Error daha yazıyor ve işçi,
 `GlobalLogBuffer.Flush()` çağırıyor. Değişen şey en düşük seviye, global log tamponu ve log
 örneklemesi. Ölçülen, OpenTelemetry dışa aktarıcısına ulaşan **kayıt sayısı**.
 
+Proje yalnızca `Microsoft.Extensions.Telemetry` paketine başvuruyor. Paket
+`Microsoft.Extensions.Telemetry.Abstractions`'ı geçişli olarak getirdiği için `[LoggerMessage]` metotlarını
+yerleşik üreteç değil, o paketin genişletilmiş üreteci yazıyor (`obj/` altındaki üretilen dosyanın klasörü
+`Microsoft.Gen.Logging`).
+
 ## Kanıt
 
 ```text
