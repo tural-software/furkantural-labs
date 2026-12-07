@@ -54,9 +54,10 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 39 | Kültüre Duyarlı Karşılaştırma | [`Labs/Lab_39_CultureComparison`](Labs/Lab_39_CultureComparison) | ✅ |
 | 40 | Source-Generated Logging: çağrı maliyeti (konsol) | [`Labs/Lab_40_LoggerMessageCost`](Labs/Lab_40_LoggerMessageCost) | ✅ |
 | 40 | Source-Generated Logging: telemetri alanları (web API) | [`Labs/Lab_40_TelemetryFields`](Labs/Lab_40_TelemetryFields) | ✅ |
+| 40 | Source-Generated Logging: log hacmi (worker) | [`Labs/Lab_40_LogVolume`](Labs/Lab_40_LogVolume) | ✅ |
 
-Otuz dokuz yazının otuz dokuzunun da çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
-yazının laboratuvarı da kısadır, ama vardır.
+Kırk yazının kırkının da çalışan bir kanıtı var; kırkıncı yazının üç laboratuvarı, üç ayrı proje
+tarzında kurulu. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
 kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#).
