@@ -52,6 +52,7 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 37 | Transient IDisposable | [`Labs/Lab_37_TransientDisposables`](Labs/Lab_37_TransientDisposables) | ✅ |
 | 38 | Konfigürasyon Birleştirme | [`Labs/Lab_38_ConfigurationMerge`](Labs/Lab_38_ConfigurationMerge) | ✅ |
 | 39 | Kültüre Duyarlı Karşılaştırma | [`Labs/Lab_39_CultureComparison`](Labs/Lab_39_CultureComparison) | ✅ |
+| 40 | Source-Generated Logging: çağrı maliyeti (konsol) | [`Labs/Lab_40_LoggerMessageCost`](Labs/Lab_40_LoggerMessageCost) | ✅ |
 
 Otuz dokuz yazının otuz dokuzunun da çalışan bir kanıtı var. Az ya da çok demeden: kısa bir
 yazının laboratuvarı da kısadır, ama vardır.

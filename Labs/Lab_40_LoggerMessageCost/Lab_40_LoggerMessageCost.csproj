@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab40.Cost</Product>
+    <Description>Proof for blog post #40 — how many bytes a log call allocates at the call site, with the classic extension methods and with the logging source generator.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab40.Cost</AssemblyTitle>
+    <AssemblyDescription>Measures the bytes allocated per call by LogDebug, an IsEnabled guard, LoggerMessage.Define and a LoggerMessage method, with the level disabled and enabled, in a console application.</AssemblyDescription>
+    <RootNamespace>Lab_40_LoggerMessageCost</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
