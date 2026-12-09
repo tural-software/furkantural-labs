@@ -54,7 +54,7 @@ Okuma notları:
 
   ```csharp
   using var gonderim = Kaynak.StartActivity("Toplu gönderim", ActivityKind.Producer,
-      parentContext: default, links: baglamlar.Select(b => new ActivityLink(b)));
+      parentContext: default, links: baglamlar.Where(b => b != default).Select(b => new ActivityLink(b)));
   ```
 
   Gönderimden beş isteğe de ulaşılıyor. Ters yönde sonuç 0: bağlantı yalnızca gönderimin span'ında

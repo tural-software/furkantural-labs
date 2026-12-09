@@ -44,8 +44,8 @@ await report.MeasureAsync(
     "2) Global tampon, A + hatalı B: A'dan çıkan",
     Expectation.Exactly(AdimSayisi + 1),
     async () => (await global.Value).Say(k => k.SiparisNo == A),
-    note: $"B'nin Flush() çağrısı A'nın {AdimSayisi} Debug kaydını da döktü. Global tampon kategori başına tek kuyruk " +
-          "tutuyor; A ile B aynı kategoride, aynı kuyrukta.");
+    note: $"B'nin Flush() çağrısı A'nın {AdimSayisi} Debug kaydını da döktü. Global tampon kayıtları kategori başına " +
+          "kuyruklarda tutuyor, ama Flush() bütün kuyrukları döküyor; isteği ayıran bir şey yok.");
 
 await report.MeasureAsync(
     "3) Global tampon: A'nın Debug kayıtlarından B'nin izini taşıyan",

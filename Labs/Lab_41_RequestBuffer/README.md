@@ -48,8 +48,9 @@ Senaryo                                                                      Kay
 Okuma notları:
 
 - **1–3, global tampon.** A tek başınayken tampon işini yaptı: dışarı yalnızca Information çıktı. B
-  hata verince durum değişti. Global tampon kategori başına tek bir kuyruk tutuyor; A ile B aynı
-  kategoride, aynı kuyrukta. B'nin `Flush()` çağrısı A'nın 10 Debug kaydını da döktü: 11. Dahası, A'nın
+  hata verince durum değişti. Global tampon kayıtları kategori başına kuyruklarda tutuyor, ama
+  `GlobalLogBuffer.Flush()` bütün kuyrukları döküyor; kategoriyi ayırmak da istekleri yalıtmaz (6'daki
+  işçi başka bir kategoride). B'nin `Flush()` çağrısı A'nın 10 Debug kaydını da döktü: 11. Dahası, A'nın
   kayıtları **B'nin iz kimliğiyle** çıktı (3). Hata incelenirken A'nın ayrıntısı B'nin izinde görünür.
 - **Neden B'nin izi.** [Log buffering belgesi](https://learn.microsoft.com/en-us/dotnet/core/extensions/logging/log-buffering)
   dökülen kayıtta `ActivityTraceId` ile `ActivitySpanId`'nin "her zaman boş" olduğunu söylüyor; bu,

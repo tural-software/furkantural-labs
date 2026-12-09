@@ -58,13 +58,15 @@ public sealed class TopluYayinci(GonderimKuyrugu kuyruk, ILoggerFactory fabrika)
                 links: baglamlar.Where(b => b != default).Select(b => new ActivityLink(b))),
         };
 
-        if (kuyruk.Mod == YayinModu.OgeBasinaAlt && gonderim is not null)
+        if (kuyruk.Mod == YayinModu.OgeBasinaAlt)
         {
             for (var i = 0; i < parti.Count; i++)
             {
-                using var oge = Kaynak.StartActivity(
-                    "Sipariş gönderime eklendi", ActivityKind.Producer, baglamlar[i],
-                    links: [new ActivityLink(gonderim.Context)]);
+                using var oge = gonderim is null
+                    ? null
+                    : Kaynak.StartActivity(
+                        "Sipariş gönderime eklendi", ActivityKind.Producer, baglamlar[i],
+                        links: [new ActivityLink(gonderim.Context)]);
                 _logger.SiparisGonderildi(parti[i].SiparisNo);
             }
         }

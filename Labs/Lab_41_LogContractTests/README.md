@@ -72,9 +72,9 @@ Laboratuvarın kendi notları (ölçümden üretilir):
 
 Okuma notları:
 
-- **Saf test altı bozulmadan birini yakaladı.** O da testin kendisi yüzünden değil: `AddLogging`'in
-  varsayılan en düşük seviyesi Information, Debug kaydı `FakeLogger`'a hiç ulaşmadı. Kalan beş
-  bozulmada kayıt yazıldı ve saf test yeşil geçti.
+- **Saf test altı bozulmadan birini yakaladı:** seviyeyi, çünkü koşulunda seviyeyi soruyor. Debug
+  kaydı zaten `FakeLogger`'a hiç ulaşmadı; `AddLogging`'in varsayılan en düşük seviyesi Information.
+  Kalan beş bozulmada kayıt yazıldı ve saf test yeşil geçti.
 - **Sözleşme testi altısını da kendi denetiminde yakaladı.** Her satır, bozulmanın ilk takıldığı
   doğrulamayı ve orada beklenen ile bulunan değeri gösteriyor.
 - **En pahalı bozulma `Siniflandirma`.** `[KisiselVeri]` unutulunca e-posta alana ham yazıldı. Saf test
