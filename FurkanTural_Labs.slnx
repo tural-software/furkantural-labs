@@ -62,5 +62,8 @@
     <Project Path="Labs/Lab_41_GeneratorCost/Lab_41_GeneratorCost.csproj" />
     <Project Path="Labs/Lab_41_LogContractTests/Lab_41_LogContractTests.csproj" />
     <Project Path="Labs/Lab_41_RequestBuffer/Lab_41_RequestBuffer.csproj" />
+    <Project Path="Labs/Lab_42_FilteredInclude/Lab_42_FilteredInclude.csproj" />
+    <Project Path="Labs/Lab_42_NoTrackingIdentity/Lab_42_NoTrackingIdentity.csproj" />
+    <Project Path="Labs/Lab_42_StaleReads/Lab_42_StaleReads.csproj" />
   </Folder>
 </Solution>

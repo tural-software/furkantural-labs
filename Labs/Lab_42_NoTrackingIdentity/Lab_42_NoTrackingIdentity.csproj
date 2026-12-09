@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab42.NoTrackingIdentity</Product>
+    <Description>Proof for blog post #42 — how many entries a category drop-down gets when ten categories are read without identity resolution.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab42.NoTrackingIdentity</AssemblyTitle>
+    <AssemblyDescription>Builds a distinct category list from one thousand blogs through a tracking query, AsNoTracking, AsNoTrackingWithIdentityResolution, DistinctBy on the key and a projection distinct in SQL.</AssemblyDescription>
+    <RootNamespace>Lab_42_NoTrackingIdentity</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>

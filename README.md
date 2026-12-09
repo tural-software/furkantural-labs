@@ -59,10 +59,14 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 41 | Source-Generated Logging, Part 2: istek tamponu (web API) | [`Labs/Lab_41_RequestBuffer`](Labs/Lab_41_RequestBuffer) | ✅ |
 | 41 | Source-Generated Logging, Part 2: toplu gönderimde iz (worker) | [`Labs/Lab_41_BatchTracing`](Labs/Lab_41_BatchTracing) | ✅ |
 | 41 | Source-Generated Logging, Part 2: log sözleşmesi testi (xUnit) | [`Labs/Lab_41_LogContractTests`](Labs/Lab_41_LogContractTests) | ✅ |
+| 42 | Kimlik Çözümlemesi: bayat okuma | [`Labs/Lab_42_StaleReads`](Labs/Lab_42_StaleReads) | ✅ |
+| 42 | Kimlik Çözümlemesi: filtreli Include | [`Labs/Lab_42_FilteredInclude`](Labs/Lab_42_FilteredInclude) | ✅ |
+| 42 | Kimlik Çözümlemesi: AsNoTracking ve kopya örnekler | [`Labs/Lab_42_NoTrackingIdentity`](Labs/Lab_42_NoTrackingIdentity) | ✅ |
 
-Kırk bir yazının kırk birinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
-ayrı proje tarzında kurulu, biri bir xUnit test projesi. Az ya da çok demeden: kısa bir yazının
-laboratuvarı da kısadır, ama vardır.
+Kırk iki yazının kırk ikisinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci yazının üç laboratuvarı, her biri
+ayrı bir birim ölçen üç konsol uygulaması. Az ya da çok demeden: kısa bir yazının laboratuvarı da
+kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
 kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#).
@@ -116,7 +120,7 @@ taşımasını** zorlar.
 
 Laboratuvarlar aynı veri kümesini paylaşır ve kesin sayılar iddia eder: Lab_01 tabloda
 tam 10.000 satır olduğunu, Lab_17 sayfa 500'ün nerede başladığını söyler. Bu yüzden veri
-değiştiren laboratuvarlar (12, 17, 19) işlerini `DataSandbox` içinde yapar: değişiklikler
+değiştiren laboratuvarlar (12, 17, 19, 42) işlerini `DataSandbox` içinde yapar: değişiklikler
 transaction içinde **gerçekten** uygulanır — aynı bağlantıdan görünürler, sorgu sayısı ve
 süre gerçektir — sonra geri alınır. Sahte veri ya da bellek içi taklit yok.
 
@@ -130,7 +134,7 @@ laboratuvar kırmızı yanar ve hangi yazının artık yanlış olduğunu söyle
 ## Kurulum
 
 Gereken: .NET 10 SDK. Veritabanı yalnızca veriye giden laboratuvarlar için gerekir
-(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35); boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve
+(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42); boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve
 SQL Server istemez.
 
 Bağlantı dizesi **repoda tutulmaz** — depo public. Tüm laboratuvarlar tek bir
