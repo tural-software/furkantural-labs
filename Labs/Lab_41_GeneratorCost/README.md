@@ -29,35 +29,37 @@ Sağlayıcı kaydı alır; istenirse alanların değerini bir dışa aktarıcı 
 Varsayılan sürüm, `Microsoft.Extensions.Telemetry.*` 10.11.1:
 
 ```text
-Senaryo                                      Bayt/çağrı  Beklenen      Süre     Bellek  Sonuç
-───────────────────────────────────────────  ──────────  ─────────  ───────  ─────────  ─────
-1) LoggerMessage.Define, iki int                      0  = 0          11 ms       2 KB  GEÇTİ
-2) [LoggerMessage], iki int, Debug kapalı             0  = 0           0 ms      104 B  GEÇTİ
-3) [LoggerMessage], iki int                          48  = 48          4 ms     516 KB  GEÇTİ
-4) [LoggerMessage], iki string                        0  = 0           3 ms      168 B  GEÇTİ
-5) [LogProperties], int + decimal + int              80  = 80          4 ms     860 KB  GEÇTİ
-6) EnableRedaction'lı kaydedici, iki int             48  = 48         10 ms     516 KB  GEÇTİ
-7) Sınıflandırılmış e-posta, düz kaydedici          232  = 232         6 ms     2,4 MB  GEÇTİ
-8) Sınıflandırılmış e-posta, değer okunmadı         232  = 232        14 ms     2,4 MB  GEÇTİ
-9) Düz e-posta, değer okundu                          0  = 0           5 ms      168 B  GEÇTİ
-10) Sınıflandırılmış e-posta, değer okundu          312  = 312        28 ms     3,3 MB  GEÇTİ
+Senaryo                                                 Bayt/çağrı  Beklenen      Süre     Bellek  Sonuç
+──────────────────────────────────────────────────────  ──────────  ─────────  ───────  ─────────  ─────
+1) LoggerMessage.Define, iki int                                 0  = 0          11 ms       2 KB  GEÇTİ
+2) [LoggerMessage], iki int, Debug kapalı                        0  = 0           0 ms      104 B  GEÇTİ
+3) [LoggerMessage], iki int                                     48  = 48          4 ms     516 KB  GEÇTİ
+4) [LoggerMessage], iki string                                   0  = 0           2 ms      168 B  GEÇTİ
+5) [LogProperties], int + decimal + int                         80  = 80          4 ms     860 KB  GEÇTİ
+6) EnableRedaction'lı kaydedici, iki int                        48  = 48         11 ms     516 KB  GEÇTİ
+7) Sınıflandırılmış e-posta, düz kaydedici                     232  = 232         6 ms     2,4 MB  GEÇTİ
+8) Sınıflandırılmış e-posta, değer okunmadı                    232  = 232        15 ms     2,4 MB  GEÇTİ
+9) Düz e-posta, değer okundu                                     0  = 0           6 ms      168 B  GEÇTİ
+10) Sınıflandırılmış e-posta, değer okundu                     312  = 312        30 ms     3,3 MB  GEÇTİ
+11) LoggerMessage.Define, EnableRedaction'lı kaydedici          64  = 64          4 ms     688 KB  GEÇTİ
 ```
 
 Aynı kod, `dotnet run -p:TelemetriSurumu=11.1.0` ile:
 
 ```text
-Senaryo                                      Bayt/çağrı  Beklenen      Süre     Bellek  Sonuç
-───────────────────────────────────────────  ──────────  ─────────  ───────  ─────────  ─────
-1) LoggerMessage.Define, iki int                      0  = 0          10 ms       3 KB  GEÇTİ
-2) [LoggerMessage], iki int, Debug kapalı             0  = 0           0 ms      104 B  GEÇTİ
-3) [LoggerMessage], iki int                          48  = 48          4 ms     516 KB  GEÇTİ
-4) [LoggerMessage], iki string                        0  = 0           2 ms      168 B  GEÇTİ
-5) [LogProperties], int + decimal + int              80  = 80          4 ms     860 KB  GEÇTİ
-6) EnableRedaction'lı kaydedici, iki int             48  = 48          6 ms     516 KB  GEÇTİ
-7) Sınıflandırılmış e-posta, düz kaydedici            0  = 0           2 ms      256 B  GEÇTİ
-8) Sınıflandırılmış e-posta, değer okunmadı           0  = 0          10 ms       1 KB  GEÇTİ
-9) Düz e-posta, değer okundu                          0  = 0           5 ms      168 B  GEÇTİ
-10) Sınıflandırılmış e-posta, değer okundu           80  = 80         24 ms     860 KB  GEÇTİ
+Senaryo                                                 Bayt/çağrı  Beklenen      Süre     Bellek  Sonuç
+──────────────────────────────────────────────────────  ──────────  ─────────  ───────  ─────────  ─────
+1) LoggerMessage.Define, iki int                                 0  = 0          12 ms       3 KB  GEÇTİ
+2) [LoggerMessage], iki int, Debug kapalı                        0  = 0           0 ms      104 B  GEÇTİ
+3) [LoggerMessage], iki int                                     48  = 48          5 ms     516 KB  GEÇTİ
+4) [LoggerMessage], iki string                                   0  = 0           2 ms      168 B  GEÇTİ
+5) [LogProperties], int + decimal + int                         80  = 80          4 ms     860 KB  GEÇTİ
+6) EnableRedaction'lı kaydedici, iki int                        48  = 48         11 ms     516 KB  GEÇTİ
+7) Sınıflandırılmış e-posta, düz kaydedici                       0  = 0           3 ms      256 B  GEÇTİ
+8) Sınıflandırılmış e-posta, değer okunmadı                      0  = 0          12 ms       1 KB  GEÇTİ
+9) Düz e-posta, değer okundu                                     0  = 0           6 ms      168 B  GEÇTİ
+10) Sınıflandırılmış e-posta, değer okundu                      80  = 80         30 ms     860 KB  GEÇTİ
+11) LoggerMessage.Define, EnableRedaction'lı kaydedici          64  = 64          6 ms     688 KB  GEÇTİ
 ```
 
 Okuma notları:
@@ -97,6 +99,11 @@ Okuma notları:
   servis sürümünde yok). 7 ve 8 sıfıra iner, 10'da yalnızca belirteç kalır. 11.x paketleri `net10.0`'ı
   da hedefler; bu laboratuvar her iki sürümde de `net10.0` üzerinde koşar. Diğer sekiz senaryo iki
   sürümde aynıdır.
+- **11, `Define` genişletilmiş kaydedicide.** 1'deki kalıp `EnableRedaction`'lı kaydedicide 64 bayt
+  ayırdı; aynı kaydedicide üretilen metodun 48'inden fazla. `ExtendedLogger` durumu `LoggerMessageState`
+  değilse eski yola (`LegacyPath`) düşer: `Define`'ın `LogValues<int, int>` yapısı birleştiricinin
+  `State` alanına yazılırken ve `IReadOnlyList<KeyValuePair<string, object?>>` olarak sınanırken iki
+  kez kutulanır, 32'şer bayt. `Define`'ın sıfırı yalnızca düz kaydedicide geçerli.
 
 ## Çalıştır
 
@@ -119,6 +126,8 @@ Beklentiler ölçümden değil 64 bit nesne düzeninden hesaplanır ve koda göm
   yuvarlanır
 - kutulanmış `int` = 16 + 8 = 24, kutulanmış `decimal` = 16 + 16 = 32
 - `string` = 16 + 4 (uzunluk) + 2 (sonlandırıcı) + 2 × karakter; 27 karakterlik belirteç 76 → 80
+- kutulanmış `LogValues<int, int>` = 16 + 8 (biçimlendirici referansı) + 4 + 4 = 32; eski yolda iki kez
+  → 64
 - `DataClassificationSet`: küme nesnesi 16 + 8 + 4 → 32; içindeki `HashSet` 16 + 3 × 8 + 8 + 4 × 4 = 64;
   ilk eklemede kapasite 3 olur: kova dizisi `int[3]` 16 + 8 + 12 → 40, girdi dizisi 3 × 24
   (`hashCode` + `next` + iki `string` referanslı `DataClassification`) 16 + 8 + 72 = 96; toplam 232
@@ -128,8 +137,9 @@ Beklentiler ölçümden değil 64 bit nesne düzeninden hesaplanır ve koda göm
 Kurulumun gerçekten kurulduğu da denetlenir: süreç 64 bit olmalı; Debug kapalı, Information açık
 olmalı; seviye kapalı senaryoda sağlayıcıya hiç kayıt ulaşmamalı, açık senaryolarda 10.000 çağrının
 10.000'i de ulaşmalı; düz kaydedicide sağlayıcının aldığı durum `LoggerMessageState`, redaksiyonlu
-kaydedicide `ModernTagJoiner` olmalı; değer okunan senaryolarda sağlayıcının okuduğu e-posta alanı ya
-ham e-postaya ya da laboratuvarın `HMACSHA256` ile bağımsız hesapladığı belirtece eşit olmalı.
+kaydedicide `ModernTagJoiner`, redaksiyonlu kaydedicideki `Define` için `LegacyTagJoiner` olmalı;
+değer okunan senaryolarda sağlayıcının okuduğu e-posta alanı ya ham e-postaya ya da laboratuvarın
+`HMACSHA256` ile bağımsız hesapladığı belirtece eşit olmalı.
 
-Süre ve bellek sütunları denetlenmez ve yazıda kullanılmaz. Laboratuvar 10.11.1 ile üst üste beş kez,
-11.1.0 ile iki kez koşturuldu ve her seferinde aynı sayıları verdi.
+Süre ve bellek sütunları denetlenmez ve yazıda kullanılmaz. Laboratuvar iki sürümle de üst üste beşer
+kez koşturuldu ve her seferinde aynı sayıları verdi.

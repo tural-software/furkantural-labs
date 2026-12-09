@@ -28,6 +28,7 @@ var hashSetNesnesi = Hizala(NesneBasligi + 3 * Referans + 8 + 4 * 4);
 var kovaDizisi = Hizala(NesneBasligi + DiziUzunlukAlani + IlkKapasite * 4);
 var girdiDizisi = Hizala(NesneBasligi + DiziUzunlukAlani + IlkKapasite * (4 + 4 + SiniflandirmaDegeri));
 var siniflandirmaKumesi = kumeNesnesi + hashSetNesnesi + kovaDizisi + girdiDizisi;
+var kutuluLogValues = Hizala(NesneBasligi + Referans + 4 + 4);
 
 var paket = typeof(LoggerMessageState).Assembly.GetName().Version
     ?? throw new InvalidOperationException("Telemetri paketinin sürümü okunamadı; senaryo kurulmadı.");
@@ -144,6 +145,15 @@ await report.MeasureAsync(
     note: $"Değer okununca redaktör çalıştı: HMAC yığında hesaplandı, eklenen yalnızca " +
           $"{beklenenBelirtec.Length} karakterlik belirteç metni ({belirtecMetni} bayt). Bu kısım çağrı noktasında " +
           "değil, değeri okuyan yerde ödendi.");
+
+await report.MeasureAsync(
+    "11) LoggerMessage.Define, EnableRedaction'lı kaydedici",
+    Expectation.Exactly(2 * kutuluLogValues),
+    () => Olc(genis, genisSaglayici, () => SiparisKayitlari.TanimliAyrildi(genis, Ornek.Siparis.Id, Ornek.Siparis.Adet, null),
+        ulasmali: true, durumAdi: "LegacyTagJoiner"),
+    note: "1'deki kalıp bu kez ExtendedLogger'da. Durum LoggerMessageState olmadığı için eski yola düştü; Define'ın " +
+          $"LogValues<int, int> yapısı iki kez kutulandı ({kutuluLogValues}'er bayt): birleştiricinin State alanına " +
+          "yazılırken ve IReadOnlyList olarak sınanırken.");
 
 return report.Print();
 
