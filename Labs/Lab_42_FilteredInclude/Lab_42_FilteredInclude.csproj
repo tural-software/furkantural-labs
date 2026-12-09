@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab42.FilteredInclude</Product>
+    <Description>Proof for blog post #42 — how many comments a latest-comment filtered Include leaves in the collection after earlier queries.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab42.FilteredInclude</AssemblyTitle>
+    <AssemblyDescription>Loads the latest comment of one hundred blogs through a filtered Include on a fresh context, after a first-comment query, after a full comment query, with AsNoTracking and after ChangeTracker.Clear.</AssemblyDescription>
+    <RootNamespace>Lab_42_FilteredInclude</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
