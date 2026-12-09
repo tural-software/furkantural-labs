@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab41.Buffer</Product>
+    <Description>Proof for blog post #41 — whose log records a buffer flush releases in a web API, and which trace, span and timestamp the released records carry.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab41.Buffer</AssemblyTitle>
+    <AssemblyDescription>Counts the records two concurrent requests and a background worker export to OpenTelemetry without a buffer, with a global log buffer and with a per-request log buffer flushed by the failing request.</AssemblyDescription>
+    <RootNamespace>Lab_41_RequestBuffer</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.Middleware" Version="10.11.1" />
+    <PackageReference Include="Microsoft.Extensions.Telemetry" Version="10.11.1" />
+    <PackageReference Include="Microsoft.Extensions.Telemetry.Abstractions" Version="10.11.1" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Web\FurkanTural_Labs_Host\FurkanTural_Labs_Host.csproj" />
+  </ItemGroup>
+</Project>
