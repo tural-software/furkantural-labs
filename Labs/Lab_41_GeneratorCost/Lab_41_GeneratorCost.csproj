@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab41.Cost</Product>
+    <Description>Proof for blog post #41 — how many bytes a log call allocates once the telemetry package replaces the logging source generator, and what redaction adds.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab41.Cost</AssemblyTitle>
+    <AssemblyDescription>Measures the bytes allocated per call by LoggerMessage methods written by the Microsoft.Gen.Logging generator, with value-type, string and LogProperties parameters, through the extended logger and with HMAC redaction read and unread.</AssemblyDescription>
+    <RootNamespace>Lab_41_GeneratorCost</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TelemetriSurumu Condition="'$(TelemetriSurumu)' == ''">10.11.1</TelemetriSurumu>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Compliance.Redaction" Version="$(TelemetriSurumu)" />
+    <PackageReference Include="Microsoft.Extensions.Telemetry" Version="$(TelemetriSurumu)" />
+    <PackageReference Include="Microsoft.Extensions.Telemetry.Abstractions" Version="$(TelemetriSurumu)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>

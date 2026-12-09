@@ -55,6 +55,7 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 40 | Source-Generated Logging: çağrı maliyeti (konsol) | [`Labs/Lab_40_LoggerMessageCost`](Labs/Lab_40_LoggerMessageCost) | ✅ |
 | 40 | Source-Generated Logging: telemetri alanları (web API) | [`Labs/Lab_40_TelemetryFields`](Labs/Lab_40_TelemetryFields) | ✅ |
 | 40 | Source-Generated Logging: log hacmi (worker) | [`Labs/Lab_40_LogVolume`](Labs/Lab_40_LogVolume) | ✅ |
+| 41 | Source-Generated Logging, Part 2: üreteç maliyeti (konsol) | [`Labs/Lab_41_GeneratorCost`](Labs/Lab_41_GeneratorCost) | ✅ |
 
 Kırk yazının kırkının da çalışan bir kanıtı var; kırkıncı yazının üç laboratuvarı, üç ayrı proje
 tarzında kurulu. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
