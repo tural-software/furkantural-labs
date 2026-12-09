@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab41.Contract</Product>
+    <Description>Proof for blog post #41 — how many broken log contracts an xUnit test catches when it asserts on FakeLogCollector fields instead of asking whether a record was written.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab41.Contract</AssemblyTitle>
+    <AssemblyDescription>Runs a was-it-logged test and a field-level contract test written against FakeLogCollector on a correct LoggerMessage method and on six broken variants, and counts the runs that turn red.</AssemblyDescription>
+    <RootNamespace>Lab_41_LogContractTests</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Compliance.Redaction" Version="10.11.1" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" Version="10.11.1" />
+    <PackageReference Include="Microsoft.Extensions.Telemetry" Version="10.11.1" />
+    <PackageReference Include="Microsoft.Extensions.Telemetry.Abstractions" Version="10.11.1" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>

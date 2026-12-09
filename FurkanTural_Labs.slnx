@@ -60,6 +60,7 @@
     <Project Path="Labs/Lab_40_TelemetryFields/Lab_40_TelemetryFields.csproj" />
     <Project Path="Labs/Lab_41_BatchTracing/Lab_41_BatchTracing.csproj" />
     <Project Path="Labs/Lab_41_GeneratorCost/Lab_41_GeneratorCost.csproj" />
+    <Project Path="Labs/Lab_41_LogContractTests/Lab_41_LogContractTests.csproj" />
     <Project Path="Labs/Lab_41_RequestBuffer/Lab_41_RequestBuffer.csproj" />
   </Folder>
 </Solution>

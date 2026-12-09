@@ -58,9 +58,11 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 41 | Source-Generated Logging, Part 2: üreteç maliyeti (konsol) | [`Labs/Lab_41_GeneratorCost`](Labs/Lab_41_GeneratorCost) | ✅ |
 | 41 | Source-Generated Logging, Part 2: istek tamponu (web API) | [`Labs/Lab_41_RequestBuffer`](Labs/Lab_41_RequestBuffer) | ✅ |
 | 41 | Source-Generated Logging, Part 2: toplu gönderimde iz (worker) | [`Labs/Lab_41_BatchTracing`](Labs/Lab_41_BatchTracing) | ✅ |
+| 41 | Source-Generated Logging, Part 2: log sözleşmesi testi (xUnit) | [`Labs/Lab_41_LogContractTests`](Labs/Lab_41_LogContractTests) | ✅ |
 
-Kırk yazının kırkının da çalışan bir kanıtı var; kırkıncı yazının üç laboratuvarı, üç ayrı proje
-tarzında kurulu. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
+Kırk bir yazının kırk birinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+ayrı proje tarzında kurulu, biri bir xUnit test projesi. Az ya da çok demeden: kısa bir yazının
+laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
 kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#).
