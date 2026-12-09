@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab41.Batch</Product>
+    <Description>Proof for blog post #41 — how many request traces a batch publisher in a worker service stays connected to when it sends five requests' work in one go.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab41.Batch</AssemblyTitle>
+    <AssemblyDescription>Counts the request traces reachable from a batch publication and the request traces that find the publication, with no context, the first request as parent, activity links, per-item child activities and links rebuilt from a stored traceparent.</AssemblyDescription>
+    <RootNamespace>Lab_41_BatchTracing</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
