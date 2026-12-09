@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab42.StaleReads</Product>
+    <Description>Proof for blog post #42 — how many re-read rows still carry the value the database no longer holds.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab42.StaleReads</AssemblyTitle>
+    <AssemblyDescription>Re-reads one hundred blogs after another context raised their view counts, through a tracking query, FindAsync, AsNoTracking, a projection, ReloadAsync, ChangeTracker.Clear and a new context.</AssemblyDescription>
+    <RootNamespace>Lab_42_StaleReads</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
