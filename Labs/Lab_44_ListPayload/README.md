@@ -42,7 +42,7 @@ Okuma notları:
 - **2, "Türkçe karakterler bozulmasın" ayarı yanıtı büyüttü.** `JavaScriptEncoder.Create(UnicodeRanges.All)`
   Türkçe harfleri yine 2 bayt yazar; ama bu kodlayıcı HTML'ye duyarlı karakterleri kaçışlar. 4.000 karakterin
   her biri 1 yerine 6 bayt oldu: fark tam 20.000 bayt.
-- **3, 4 ve 6, `ı` buradan gelir.** Üçü de kodlayıcısı belirtilmemiş seçeneklerle yazıyor ve
+- **3, 4 ve 6, `\u0131` buradan gelir.** Üçü de kodlayıcısı belirtilmemiş seçeneklerle yazıyor ve
   System.Text.Json o durumda `JavaScriptEncoder.Default` kullanır: ASCII dışındaki her karakter ve HTML'ye
   duyarlı her karakter `\uXXXX` biçiminde 6 bayt.
   - 3: yanıt `JsonSerializer.Serialize(yazilar, JsonSerializerOptions.Web)` ile elle yazılıp `Results.Text`
