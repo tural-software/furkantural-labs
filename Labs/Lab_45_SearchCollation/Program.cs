@@ -57,8 +57,8 @@ try
         $"4) \"istek\" — veritabanı, {YaziContext.SutunHarmanlamasi}",
         Expectation.Exactly(Basliklar.KucukIstekIceren),
         () => SayAsync(db => Ara(db, "istek"), grup.KucukIstek),
-        note: "Latin harmanlamasında 'İ', 'I' harfinin noktalı biçimi; 'i' ile arasındaki fark büyük-küçük harf " +
-              "değil işaret farkı. AS işareti saydığı için 'İstek' ile başlayan 6 başlık gelmedi.");
+        note: "Bu Latin harmanlamasında 'İ', 'I' harfinin noktalı biçimi; 'İ' ile 'i' arasında hem büyük-küçük harf " +
+              "hem işaret farkı var. CI ilkini yok sayıyor, AS ikincisini sayıyor; 'İstek' ile başlayan 6 başlık gelmedi.");
 
     await report.MeasureAsync(
         "5) \"istek\" — bellek, OrdinalIgnoreCase",

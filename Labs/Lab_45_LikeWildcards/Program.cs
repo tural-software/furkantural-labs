@@ -40,13 +40,13 @@ try
         note: "EF Core aranan metni parametreye koyarken jokerleri kaçışladı; yalnızca '%' içeren başlıklar geldi.");
 
     await report.MeasureAsync(
-        "2) EF.Functions.Like($\"%{q}%\"), q = \"%\"",
+        "2) EF.Functions.Like, kaçışsız desen, aranan = \"%\"",
         Expectation.Exactly(Basliklar.Toplam),
         () => SayAsync(db => EfLike(db, Desen.Ham(Basliklar.Yuzde))),
         note: "Aranan '%' desenin parçası oldu: '%%%' her başlığa uyar.");
 
     await report.MeasureAsync(
-        "3) Dapper LIKE '%' + @Aranan + '%', q = \"%\"",
+        "3) Dapper LIKE '%' + @Aranan + '%', aranan = \"%\"",
         Expectation.Exactly(Basliklar.Toplam),
         () => SayAsync(db => DapperAsync(db, YaziContext.HamSql, new { Aranan = Basliklar.Yuzde })),
         note: "Parametre enjeksiyonu engelledi, deseni değil: SQL tarafında birleştirilen değer yine joker.");
@@ -57,7 +57,7 @@ try
         () => SayAsync(db => EfContains(db, Basliklar.AltCizgi), Basliklar.AltCizgi));
 
     await report.MeasureAsync(
-        "5) EF.Functions.Like($\"%{q}%\"), q = \"_\"",
+        "5) EF.Functions.Like, kaçışsız desen, aranan = \"_\"",
         Expectation.Exactly(Basliklar.Toplam),
         () => SayAsync(db => EfLike(db, Desen.Ham(Basliklar.AltCizgi))),
         note: "'_' tek bir herhangi karakter demek; en az bir karakteri olan her başlık uydu.");
@@ -68,19 +68,19 @@ try
         () => SayAsync(db => EfContains(db, Basliklar.Authorize), Basliklar.Authorize));
 
     await report.MeasureAsync(
-        "7) EF.Functions.Like($\"%{q}%\"), q = \"[Authorize]\"",
+        "7) EF.Functions.Like, kaçışsız desen, aranan = \"[Authorize]\"",
         Expectation.Exactly(Basliklar.Toplam),
         () => SayAsync(db => EfLike(db, Desen.Ham(Basliklar.Authorize))),
         note: "'[Authorize]' bir karakter kümesi oldu: A, u, t, h, o, r, i, z, e harflerinden birini içeren her başlık.");
 
     await report.MeasureAsync(
-        $"8) Dapper LIKE '%' + @Aranan + '%', q = \"{Basliklar.Temp}\"",
+        $"8) Dapper LIKE '%' + @Aranan + '%', aranan = \"{Basliklar.Temp}\"",
         Expectation.Exactly(Basliklar.TempIceren),
         () => SayAsync(db => DapperAsync(db, YaziContext.HamSql, new { Aranan = Basliklar.Temp }), Basliklar.Temp),
         note: "Joker yok; ters bölü ESCAPE bildirilmediği için sıradan bir karakter ve kaçışsız arama doğru çalıştı.");
 
     await report.MeasureAsync(
-        "9) Ters bölüyle kaçışlandı, ESCAPE yok, q = \"%\"",
+        "9) Ters bölüyle kaçışlandı, ESCAPE yok, aranan = \"%\"",
         Expectation.Exactly(Basliklar.TersBoluIceren),
         () => SayAsync(
             db => DapperAsync(db, YaziContext.DesenSql, new { Desen = Desen.TersBoluyle(Basliklar.Yuzde) }),
@@ -89,32 +89,32 @@ try
               "ters bölü içeren tek başlık geldi, '%' içeren üç başlığın hiçbiri gelmedi.");
 
     await report.MeasureAsync(
-        $"10) Ters bölüyle kaçışlandı, ESCAPE yok, q = \"{Basliklar.Temp}\"",
+        $"10) Ters bölüyle kaçışlandı, ESCAPE yok, aranan = \"{Basliklar.Temp}\"",
         Expectation.Exactly(0),
         () => SayAsync(db => DapperAsync(db, YaziContext.DesenSql, new { Desen = Desen.TersBoluyle(Basliklar.Temp) })),
         note: "Yarım düzeltme 8. senaryoda doğru çalışan aramayı da bozdu: aranan artık iki ters bölü.");
 
     await report.MeasureAsync(
-        "11) Ters bölüyle kaçışlandı + ESCAPE '\\', q = \"%\"",
+        "11) Ters bölüyle kaçışlandı + ESCAPE '\\', aranan = \"%\"",
         Expectation.Exactly(Basliklar.YuzdeIceren),
         () => SayAsync(
             db => DapperAsync(db, YaziContext.KacisliDesenSql, new { Desen = Desen.TersBoluyle(Basliklar.Yuzde) }),
             Basliklar.Yuzde));
 
     await report.MeasureAsync(
-        $"12) Ters bölüyle kaçışlandı + ESCAPE '\\', q = \"{Basliklar.Temp}\"",
+        $"12) Ters bölüyle kaçışlandı + ESCAPE '\\', aranan = \"{Basliklar.Temp}\"",
         Expectation.Exactly(Basliklar.TempIceren),
         () => SayAsync(
             db => DapperAsync(db, YaziContext.KacisliDesenSql, new { Desen = Desen.TersBoluyle(Basliklar.Temp) }),
             Basliklar.Temp));
 
     await report.MeasureAsync(
-        "13) EF.Functions.Like(kaçışlı desen, \"\\\\\"), q = \"_\"",
+        "13) EF.Functions.Like(y.Baslik, desen, kacis), aranan = \"_\"",
         Expectation.Exactly(Basliklar.AltCizgiIceren),
         () => SayAsync(db => EfLike(db, Desen.TersBoluyle(Basliklar.AltCizgi), "\\"), Basliklar.AltCizgi));
 
     await report.MeasureAsync(
-        "14) Köşeli parantezle kaçışlandı, q = \"[Authorize]\"",
+        "14) Köşeli parantezle kaçışlandı, aranan = \"[Authorize]\"",
         Expectation.Exactly(Basliklar.AuthorizeIceren),
         () => SayAsync(
             db => DapperAsync(db, YaziContext.DesenSql, new { Desen = Desen.KoseliParantezle(Basliklar.Authorize) }),

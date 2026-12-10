@@ -23,17 +23,17 @@ karşılaştırmayla çalıştırıyor. Ölçülen şey bulunan satır sayısı.
 ```text
 Senaryo                                                       Satır  Beklenen      Süre     Bellek  Sonuç
 ───────────────────────────────────────────────────────────  ──────  ─────────  ───────  ─────────  ─────
-1) "net" — veritabanı, SQL_Latin1_General_CP1_CI_AS              12  = 12         24 ms     743 KB  GEÇTİ
+1) "net" — veritabanı, SQL_Latin1_General_CP1_CI_AS              12  = 12         27 ms     731 KB  GEÇTİ
 2) "net" — bellek, Contains                                       0  = 0           0 ms      552 B  GEÇTİ
 3) "net" — bellek, OrdinalIgnoreCase                             12  = 12          0 ms       1 KB  GEÇTİ
-4) "istek" — veritabanı, SQL_Latin1_General_CP1_CI_AS             4  = 4          48 ms      80 KB  GEÇTİ
+4) "istek" — veritabanı, SQL_Latin1_General_CP1_CI_AS             4  = 4          50 ms      80 KB  GEÇTİ
 5) "istek" — bellek, OrdinalIgnoreCase                            4  = 4           0 ms      608 B  GEÇTİ
-6) "istek" — veritabanı, Collate(Turkish_100_CI_AS)              10  = 10         26 ms     611 KB  GEÇTİ
-7) "istek" — bellek, tr-TR, IgnoreCase                           10  = 10          8 ms      752 B  GEÇTİ
+6) "istek" — veritabanı, Collate(Turkish_100_CI_AS)              10  = 10         25 ms     611 KB  GEÇTİ
+7) "istek" — bellek, tr-TR, IgnoreCase                           10  = 10          9 ms      752 B  GEÇTİ
 8) "istek" — veritabanı, Collate(Latin1_General_100_CI_AI)       10  = 10          5 ms     152 KB  GEÇTİ
-9) "ISTEK" — veritabanı, SQL_Latin1_General_CP1_CI_AS             4  = 4           2 ms      79 KB  GEÇTİ
-10) "ISTEK" — veritabanı, Collate(Turkish_100_CI_AS)              0  = 0           2 ms      80 KB  GEÇTİ
-11) "ISTEK" — veritabanı, Collate(Latin1_General_100_CI_AI)      10  = 10          1 ms      82 KB  GEÇTİ
+9) "ISTEK" — veritabanı, SQL_Latin1_General_CP1_CI_AS             4  = 4           0 ms      79 KB  GEÇTİ
+10) "ISTEK" — veritabanı, Collate(Turkish_100_CI_AS)              0  = 0           1 ms      81 KB  GEÇTİ
+11) "ISTEK" — veritabanı, Collate(Latin1_General_100_CI_AI)      10  = 10          1 ms      83 KB  GEÇTİ
 ```
 
 Okuma notları:
@@ -43,9 +43,9 @@ Okuma notları:
   `string.Contains` sıralı (ordinal) karşılaştırır. Yüklemi derleyip bellekteki örneklere uygulayan bir test,
   veritabanının vereceği cevabı değil C#'ın cevabını doğrular.
 - **3, bellekte büyük-küçük harfi yok saymak `net` için yetiyor.**
-- **4 ve 5, `İ` ile `i` aynı harf sayılmıyor.** Latin harmanlamasında `İ`, `I` harfinin noktalı biçimi; `i`
-  ile arasındaki fark büyük-küçük harf değil işaret farkı. AS (aksana duyarlı) harmanlama bu farkı sayıyor ve
-  `İstek` ile başlayan 6 başlık gelmiyor. Bellekte `OrdinalIgnoreCase` de aynı 4 satırı buluyor: `i` harfinin
+- **4 ve 5, `İ` ile `i` aynı harf sayılmıyor.** Bu Latin harmanlamasında `İ`, `I` harfinin noktalı biçimi;
+  `İ` ile `i` arasında hem büyük-küçük harf hem işaret farkı var. CI ilkini yok sayıyor, AS (aksana duyarlı)
+  ikincisini sayıyor ve `İstek` ile başlayan 6 başlık gelmiyor. Bellekte `OrdinalIgnoreCase` de aynı 4 satırı buluyor: `i` harfinin
   büyüğü `I`, `İ` ayrı bir karakter.
 - **6 ve 7, Türkçe harmanlamada 10.** `Turkish_100_CI_AS` için `i` harfinin büyüğü `İ`. EF Core harmanlamayı
   sorguya şöyle yazıyor:
