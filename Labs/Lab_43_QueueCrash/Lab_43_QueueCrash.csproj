@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab43.QueueCrash</Product>
+    <Description>Proof for blog post #43 — how many jobs stay stuck when the worker that claimed them dies.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab43.QueueCrash</AssemblyTitle>
+    <AssemblyDescription>Kills the worker holding the first of ten jobs and drains the queue with a status column, a lock held in a transaction and a lease with an expiry.</AssemblyDescription>
+    <RootNamespace>Lab_43_QueueCrash</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>

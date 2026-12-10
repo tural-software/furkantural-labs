@@ -62,11 +62,14 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 42 | Kimlik Çözümlemesi: bayat okuma | [`Labs/Lab_42_StaleReads`](Labs/Lab_42_StaleReads) | ✅ |
 | 42 | Kimlik Çözümlemesi: filtreli Include | [`Labs/Lab_42_FilteredInclude`](Labs/Lab_42_FilteredInclude) | ✅ |
 | 42 | Kimlik Çözümlemesi: AsNoTracking ve kopya örnekler | [`Labs/Lab_42_NoTrackingIdentity`](Labs/Lab_42_NoTrackingIdentity) | ✅ |
+| 43 | Tablo Kuyruğu: sahiplenme | [`Labs/Lab_43_QueueClaim`](Labs/Lab_43_QueueClaim) | ✅ |
+| 43 | Tablo Kuyruğu: kilitte bekleme | [`Labs/Lab_43_QueueBlocking`](Labs/Lab_43_QueueBlocking) | ✅ |
+| 43 | Tablo Kuyruğu: ölen işçi | [`Labs/Lab_43_QueueCrash`](Labs/Lab_43_QueueCrash) | ✅ |
 
-Kırk iki yazının kırk ikisinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
-ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci yazının üç laboratuvarı, her biri
-ayrı bir birim ölçen üç konsol uygulaması. Az ya da çok demeden: kısa bir yazının laboratuvarı da
-kısadır, ama vardır.
+Kırk üç yazının kırk üçünün de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
+laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları. Az ya da çok demeden: kısa bir yazının
+laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
 kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#).
@@ -134,7 +137,7 @@ laboratuvar kırmızı yanar ve hangi yazının artık yanlış olduğunu söyle
 ## Kurulum
 
 Gereken: .NET 10 SDK. Veritabanı yalnızca veriye giden laboratuvarlar için gerekir
-(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42); boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve
+(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42, 43); boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve
 SQL Server istemez.
 
 Bağlantı dizesi **repoda tutulmaz** — depo public. Tüm laboratuvarlar tek bir

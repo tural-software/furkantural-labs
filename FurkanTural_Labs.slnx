@@ -65,5 +65,8 @@
     <Project Path="Labs/Lab_42_FilteredInclude/Lab_42_FilteredInclude.csproj" />
     <Project Path="Labs/Lab_42_NoTrackingIdentity/Lab_42_NoTrackingIdentity.csproj" />
     <Project Path="Labs/Lab_42_StaleReads/Lab_42_StaleReads.csproj" />
+    <Project Path="Labs/Lab_43_QueueBlocking/Lab_43_QueueBlocking.csproj" />
+    <Project Path="Labs/Lab_43_QueueClaim/Lab_43_QueueClaim.csproj" />
+    <Project Path="Labs/Lab_43_QueueCrash/Lab_43_QueueCrash.csproj" />
   </Folder>
 </Solution>
