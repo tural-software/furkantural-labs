@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab45.LikeWildcards</Product>
+    <Description>Proof for blog post #45 — how many rows a title search returns when the search term itself contains LIKE wildcards.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab45.LikeWildcards</AssemblyTitle>
+    <AssemblyDescription>Searches the same hundred titles for terms containing %, _, [ and a backslash through EF Core Contains, EF.Functions.Like, raw Dapper concatenation, escaped patterns with and without an ESCAPE clause, and bracket escaping.</AssemblyDescription>
+    <RootNamespace>Lab_45_LikeWildcards</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
