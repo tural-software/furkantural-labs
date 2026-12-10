@@ -65,10 +65,13 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 43 | Tablo Kuyruğu: sahiplenme | [`Labs/Lab_43_QueueClaim`](Labs/Lab_43_QueueClaim) | ✅ |
 | 43 | Tablo Kuyruğu: kilitte bekleme | [`Labs/Lab_43_QueueBlocking`](Labs/Lab_43_QueueBlocking) | ✅ |
 | 43 | Tablo Kuyruğu: ölen işçi | [`Labs/Lab_43_QueueCrash`](Labs/Lab_43_QueueCrash) | ✅ |
+| 44 | Projeksiyon: SQL Server'dan gelen bayt | [`Labs/Lab_44_ProjectionBytes`](Labs/Lab_44_ProjectionBytes) | ✅ |
+| 44 | Projeksiyon: API'nin JSON yanıtı | [`Labs/Lab_44_ListPayload`](Labs/Lab_44_ListPayload) | ✅ |
 
-Kırk üç yazının kırk üçünün de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Kırk dört yazının kırk dördünün de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
-laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları. Az ya da çok demeden: kısa bir yazının
+laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
+biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor. Az ya da çok demeden: kısa bir yazının
 laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği

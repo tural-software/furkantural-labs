@@ -68,5 +68,7 @@
     <Project Path="Labs/Lab_43_QueueBlocking/Lab_43_QueueBlocking.csproj" />
     <Project Path="Labs/Lab_43_QueueClaim/Lab_43_QueueClaim.csproj" />
     <Project Path="Labs/Lab_43_QueueCrash/Lab_43_QueueCrash.csproj" />
+    <Project Path="Labs/Lab_44_ListPayload/Lab_44_ListPayload.csproj" />
+    <Project Path="Labs/Lab_44_ProjectionBytes/Lab_44_ProjectionBytes.csproj" />
   </Folder>
 </Solution>

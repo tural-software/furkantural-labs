@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab44.ListPayload</Product>
+    <Description>Proof for blog post #44 — how many bytes of JSON an ASP.NET Core endpoint writes for a twelve-card blog list page.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab44.ListPayload</AssemblyTitle>
+    <AssemblyDescription>Serves the same twelve posts as full-content DTOs with the default, UnicodeRanges.All and relaxed encoders, and as list cards, then counts the response bytes.</AssemblyDescription>
+    <RootNamespace>Lab_44_ListPayload</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Web\FurkanTural_Labs_Host\FurkanTural_Labs_Host.csproj" />
+  </ItemGroup>
+</Project>
