@@ -81,10 +81,10 @@ söz dizimi için kart başına 1 KB pay bırakılır:
 - 7: kart başına 1 KB'tan az → en fazla 12.000.
 
 Laboratuvarın ilk hâli ASP.NET Core'un varsayılan kodlayıcısının Türkçe harfleri kaçışladığını varsayıyordu ve
-1. senaryoda kaldı. Varsayım ASP.NET Core kaynak kodundan (`JsonOptions.cs`,
+ilk senaryoda kaldı. Varsayım ASP.NET Core kaynak kodundan (`JsonOptions.cs`,
 `SystemTextJsonOutputFormatter.cs`) doğrulanıp düzeltildi; beklentiler düzeltilmiş gerekçeden yeniden kuruldu.
-4., 5. ve 6. senaryolar yazının editör denetiminden sonra eklendi; beklentileri `HttpResultsHelper.cs` ve
-`SystemTextJsonResultExecutor.cs` okunarak ölçümden önce yazıldı.
+Dördüncü, beşinci ve altıncı senaryolar yazının editör denetiminden sonra eklendi; beklentileri
+`HttpResultsHelper.cs` ve `SystemTextJsonResultExecutor.cs` okunarak ölçümden önce yazıldı.
 
 Süre ve bellek sütunları denetlenmez ve yazıda kullanılmaz. Laboratuvar son hâliyle üst üste beş kez
 koşturuldu ve beşinde de aynı sayıları verdi.
