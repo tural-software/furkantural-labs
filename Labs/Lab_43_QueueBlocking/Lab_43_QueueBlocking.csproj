@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab43.QueueBlocking</Product>
+    <Description>Proof for blog post #43 — how many workers wait on a lock while another worker holds a claimed job.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab43.QueueBlocking</AssemblyTitle>
+    <AssemblyDescription>Counts workers that hit a lock timeout behind a held claim through UPDLOCK, UPDLOCK with READPAST, an UPDATE with OUTPUT and a conditional update with and without an open transaction.</AssemblyDescription>
+    <RootNamespace>Lab_43_QueueBlocking</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
