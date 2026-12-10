@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab45.SearchCollation</Product>
+    <Description>Proof for blog post #45 — how many rows the same Contains search finds under different SQL Server collations and in memory.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab45.SearchCollation</AssemblyTitle>
+    <AssemblyDescription>Runs the same Contains search for "net", "istek" and "ISTEK" against a SQL_Latin1_General_CP1_CI_AS column, through EF.Functions.Collate with Turkish and accent-insensitive collations, and in memory with ordinal, ordinal ignore-case and Turkish culture comparisons.</AssemblyDescription>
+    <RootNamespace>Lab_45_SearchCollation</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>

@@ -70,5 +70,7 @@
     <Project Path="Labs/Lab_43_QueueCrash/Lab_43_QueueCrash.csproj" />
     <Project Path="Labs/Lab_44_ListPayload/Lab_44_ListPayload.csproj" />
     <Project Path="Labs/Lab_44_ProjectionBytes/Lab_44_ProjectionBytes.csproj" />
+    <Project Path="Labs/Lab_45_LikeWildcards/Lab_45_LikeWildcards.csproj" />
+    <Project Path="Labs/Lab_45_SearchCollation/Lab_45_SearchCollation.csproj" />
   </Folder>
 </Solution>
