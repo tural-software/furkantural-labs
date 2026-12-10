@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab46.IndexSeek</Product>
+    <Description>Proof for blog post #46 — how many pages SQL Server reads for a date range query when the date column has an index.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab46.IndexSeek</AssemblyTitle>
+    <AssemblyDescription>Counts logical reads for one-day and one-month log queries with no index, a plain date index and a covering index, and for date filters written with Year/Month and with Date.</AssemblyDescription>
+    <RootNamespace>Lab_46_IndexSeek</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
