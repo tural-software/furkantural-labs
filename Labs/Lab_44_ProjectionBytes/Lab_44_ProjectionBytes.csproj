@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab44.ProjectionBytes</Product>
+    <Description>Proof for blog post #44 — how many bytes SQL Server sends to build a twelve-card blog list page.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab44.ProjectionBytes</AssemblyTitle>
+    <AssemblyDescription>Reads the same twelve list cards through tracked and untracked entities, method calls inside Select, a server-side substring, stored summary columns, and Dapper with SELECT * and with a column list.</AssemblyDescription>
+    <RootNamespace>Lab_44_ProjectionBytes</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
