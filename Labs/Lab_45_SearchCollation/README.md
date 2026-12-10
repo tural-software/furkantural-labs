@@ -51,11 +51,11 @@ Okuma notları:
   sorguya şöyle yazıyor:
 
   ```sql
-  DECLARE @q_contains nvarchar(200) = N'%istek%';
+  DECLARE @aranan_contains nvarchar(200) = N'%istek%';
 
   SELECT [l].[Id]
   FROM [Lab45_HarmanlamaYazilar] AS [l]
-  WHERE [l].[Baslik] COLLATE Turkish_100_CI_AS LIKE @q_contains ESCAPE N'\'
+  WHERE [l].[Baslik] COLLATE Turkish_100_CI_AS LIKE @aranan_contains ESCAPE N'\'
   ```
 
   Bellekteki karşılığı tr-TR kültürüyle `IgnoreCase` karşılaştırma.

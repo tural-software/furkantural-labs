@@ -44,11 +44,11 @@ Okuma notları:
   kaçışlanıyor ve sorguya `ESCAPE` bildirimi ekleniyor:
 
   ```sql
-  DECLARE @q1_contains nvarchar(200) = N'%\%%';
+  DECLARE @aranan_contains nvarchar(200) = N'%\%%';
 
   SELECT [l].[Id]
   FROM [Lab45_JokerYazilar] AS [l]
-  WHERE [l].[Baslik] LIKE @q1_contains ESCAPE N'\'
+  WHERE [l].[Baslik] LIKE @aranan_contains ESCAPE N'\'
   ```
 
 - **2, 5 ve 7, `EF.Functions.Like` deseni olduğu gibi gönderiyor.** `$"%{q}%"` ile kurulan desenler `N'%%%'`,
