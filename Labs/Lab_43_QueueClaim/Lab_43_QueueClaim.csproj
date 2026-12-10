@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab43.QueueClaim</Product>
+    <Description>Proof for blog post #43 — how many extra times a job is processed when four workers share a SQL Server table queue.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab43.QueueClaim</AssemblyTitle>
+    <AssemblyDescription>Claims one hundred jobs with four workers through read-then-update, lock hints without a transaction, a conditional update, UPDLOCK and READPAST in a transaction, and an UPDATE with OUTPUT.</AssemblyDescription>
+    <RootNamespace>Lab_43_QueueClaim</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
