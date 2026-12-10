@@ -29,41 +29,74 @@ var turkceIkiBayt = karakter + asciiDisi;
 var htmlAltiBayt = turkceIkiBayt + 5 * htmlyeDuyarli;
 var turkceAltiBayt = karakter + 5 * asciiDisi + 5 * htmlyeDuyarli;
 
+var gevsek = Expectation.Between(turkceIkiBayt, turkceIkiBayt + ekPay);
+var yalnizHtmlKacisli = Expectation.Between(htmlAltiBayt, htmlAltiBayt + ekPay);
+var hepsiKacisli = Expectation.Between(turkceAltiBayt, turkceAltiBayt + ekPay);
+
 await using var varsayilan = await BaslatAsync(null);
 await using var unicode = await BaslatAsync(JavaScriptEncoder.Create(UnicodeRanges.All));
+await using var mvc = await LabsWebHost.StartAsync(
+    app => app.MapControllers(),
+    builder =>
+    {
+        builder.Services.AddSingleton(new ListeVerisi(yazilar));
+        builder.Services.AddControllers();
+    });
 
 var report = new LabReport(
     title: "Lab_44 — Liste yanıtı: 12 kartlık sayfa için API kaç bayt JSON yazıyor",
-    claim: $"Bir minimal API ucu en yeni {SayfaBoyu} yazıyı JSON olarak döndürüyor. Yazıların içeriği toplam " +
+    claim: $"Bir API ucu en yeni {SayfaBoyu} yazıyı JSON olarak döndürüyor. Yazıların içeriği toplam " +
            $"{karakter:N0} karakter; bunların {asciiDisi:N0}'i ASCII dışında (ı, ş, ğ, ü, ö, ç), {htmlyeDuyarli:N0}'i " +
            "HTML'ye duyarlı (<, >, &, ', +, `). Değişen şey iki eksen: yanıtta içeriğin kendisi mi yoksa yalnızca " +
-           "kart mı (başlık, slug, tarih, 160 karakterlik özet, okuma süresi) olduğu ve JSON'u hangi kodlayıcının " +
-           "yazdığı. Ölçülen şey yanıt gövdesinin bayt sayısı; her yanıtın kaynağa birebir açıldığı da denetleniyor.",
+           "kart mı (başlık, slug, tarih, 160 karakterlik özet, okuma süresi) olduğu ve JSON'u hangi yolun, hangi " +
+           "kodlayıcıyla yazdığı. Ölçülen şey sıkıştırılmamış yanıt gövdesinin bayt sayısı; her yanıtın kaynağa " +
+           "birebir açıldığı da denetleniyor.",
     metric: "Yanıt bayt");
 
 await report.MeasureAsync(
-    "1) Tam içerik, ASP.NET Core varsayılanı",
-    Expectation.Between(turkceIkiBayt, turkceIkiBayt + ekPay),
+    "1) Minimal API, nesne döndür (varsayılan)",
+    gevsek,
     () => OlcAsync(varsayilan, "/yazilar", yazilar),
-    note: "Kodlayıcı ayarlanmadığında ASP.NET Core UnsafeRelaxedJsonEscaping kullanır: Türkçe harfler UTF-8'de " +
-          "2 bayt, HTML'ye duyarlı karakterler kaçışsız.");
+    note: "Kodlayıcı ayarlanmadığında minimal API'nin JsonOptions'ı UnsafeRelaxedJsonEscaping kullanır: Türkçe " +
+          "harfler UTF-8'de 2 bayt, HTML'ye duyarlı karakterler kaçışsız.");
 
 await report.MeasureAsync(
-    "2) Tam içerik, UnicodeRanges.All",
-    Expectation.Between(htmlAltiBayt, htmlAltiBayt + ekPay),
+    "2) Minimal API, UnicodeRanges.All",
+    yalnizHtmlKacisli,
     () => OlcAsync(unicode, "/yazilar", yazilar),
     note: "Türkçe harfler yine 2 bayt; ama bu kodlayıcı HTML'ye duyarlı karakterleri \\uXXXX olarak 6 bayta " +
           "çıkarıyor. Ayar yanıtı büyüttü.");
 
 await report.MeasureAsync(
-    "3) Tam içerik, elle JsonSerializer.Serialize",
-    Expectation.Between(turkceAltiBayt, turkceAltiBayt + ekPay),
+    "3) Elle JsonSerializer.Serialize + Results.Text",
+    hepsiKacisli,
     () => OlcAsync(varsayilan, "/yazilar-elle", yazilar),
     note: "JsonSerializerOptions.Web kodlayıcı belirtmez, JavaScriptEncoder.Default çalışır: ASCII dışındaki her " +
           "karakter ve HTML'ye duyarlı karakterler 6 bayt.");
 
 await report.MeasureAsync(
-    "4) Liste kartı, ASP.NET Core varsayılanı",
+    "4) Results.Json(yazilar, JsonSerializerOptions.Web)",
+    hepsiKacisli,
+    () => OlcAsync(varsayilan, "/yazilar-secenekli", yazilar),
+    note: "Yanıtı çerçeve yazdı ama uçtan gelen seçeneklerle; kodlayıcısı olmayan seçenekler JavaScriptEncoder.Default " +
+          "ile çalıştı. Sonuç 3 ile aynı.");
+
+await report.MeasureAsync(
+    "5) MVC, Ok(yazilar)",
+    gevsek,
+    () => OlcAsync(mvc, "/mvc/ok", yazilar),
+    note: "ObjectResult'ı SystemTextJsonOutputFormatter yazdı; kodlayıcı ayarlanmadığı için UnsafeRelaxedJsonEscaping'e " +
+          "düştü. Sonuç 1 ile aynı.");
+
+await report.MeasureAsync(
+    "6) MVC, Json(yazilar) — JsonResult",
+    hepsiKacisli,
+    () => OlcAsync(mvc, "/mvc/json", yazilar),
+    note: "JsonResult'ı SystemTextJsonResultExecutor yazdı; MVC JsonOptions'ı olduğu gibi kullanır, kodlayıcısı " +
+          "olmadığı için JavaScriptEncoder.Default çalıştı. Aynı uygulamada Ok ile Json farklı bayt yazdı.");
+
+await report.MeasureAsync(
+    "7) Liste kartı, minimal API varsayılanı",
     Expectation.AtMost(ekPay),
     () => OlcAsync(varsayilan, "/kartlar", kartlar),
     note: "Özet ve okuma süresi sunucuda hesaplandı; içerik yanıta girmedi.");
@@ -77,6 +110,7 @@ async Task<LabApp> BaslatAsync(JavaScriptEncoder? kodlayici)
             app.MapGet("/yazilar", () => yazilar);
             app.MapGet("/yazilar-elle", () => Results.Text(
                 JsonSerializer.Serialize(yazilar, JsonSerializerOptions.Web), "application/json"));
+            app.MapGet("/yazilar-secenekli", () => Results.Json(yazilar, JsonSerializerOptions.Web));
             app.MapGet("/kartlar", () => kartlar);
         },
         builder =>
