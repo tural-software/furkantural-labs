@@ -69,13 +69,16 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 44 | Projeksiyon: API'nin JSON yanıtı | [`Labs/Lab_44_ListPayload`](Labs/Lab_44_ListPayload) | ✅ |
 | 45 | LIKE Araması: joker karakterler | [`Labs/Lab_45_LikeWildcards`](Labs/Lab_45_LikeWildcards) | ✅ |
 | 45 | LIKE Araması: harmanlama | [`Labs/Lab_45_SearchCollation`](Labs/Lab_45_SearchCollation) | ✅ |
+| 46 | İndeks: tarih aralığı araması | [`Labs/Lab_46_IndexSeek`](Labs/Lab_46_IndexSeek) | ✅ |
+| 46 | İndeks: küresel süzgeç | [`Labs/Lab_46_QueryFilterIndex`](Labs/Lab_46_QueryFilterIndex) | ✅ |
 
-Kırk beş yazının kırk beşinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Kırk altı yazının kırk altısının da çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı
-aynı aramanın döndürdüğü satırı, biri joker karakterler, öteki harmanlama açısından sayıyor. Az ya da çok
-demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
+aynı aramanın döndürdüğü satırı, biri joker karakterler, öteki harmanlama açısından sayıyor; kırk altıncı
+yazının iki laboratuvarı SQL Server'ın okuduğu sayfayı, biri tarih aralığı araması, öteki küresel süzgeç
+açısından sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
 kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#).

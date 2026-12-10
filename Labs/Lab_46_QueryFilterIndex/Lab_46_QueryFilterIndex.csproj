@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab46.QueryFilterIndex</Product>
+    <Description>Proof for blog post #46 — how many pages SQL Server reads when a global query filter adds IsDeleted and IsActive to every query.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab46.QueryFilterIndex</AssemblyTitle>
+    <AssemblyDescription>Counts logical reads for the first page of a date-ordered log list with and without a date index, and for a one-month projection under a soft-delete query filter with a covering index, IgnoreQueryFilters, the filter columns included and a filtered index.</AssemblyDescription>
+    <RootNamespace>Lab_46_QueryFilterIndex</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>

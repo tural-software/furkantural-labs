@@ -72,5 +72,7 @@
     <Project Path="Labs/Lab_44_ProjectionBytes/Lab_44_ProjectionBytes.csproj" />
     <Project Path="Labs/Lab_45_LikeWildcards/Lab_45_LikeWildcards.csproj" />
     <Project Path="Labs/Lab_45_SearchCollation/Lab_45_SearchCollation.csproj" />
+    <Project Path="Labs/Lab_46_IndexSeek/Lab_46_IndexSeek.csproj" />
+    <Project Path="Labs/Lab_46_QueryFilterIndex/Lab_46_QueryFilterIndex.csproj" />
   </Folder>
 </Solution>
