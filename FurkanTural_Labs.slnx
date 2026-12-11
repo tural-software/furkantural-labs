@@ -74,5 +74,7 @@
     <Project Path="Labs/Lab_45_SearchCollation/Lab_45_SearchCollation.csproj" />
     <Project Path="Labs/Lab_46_IndexSeek/Lab_46_IndexSeek.csproj" />
     <Project Path="Labs/Lab_46_QueryFilterIndex/Lab_46_QueryFilterIndex.csproj" />
+    <Project Path="Labs/Lab_47_RetryOnFailure/Lab_47_RetryOnFailure.csproj" />
+    <Project Path="Labs/Lab_47_RetryTransaction/Lab_47_RetryTransaction.csproj" />
   </Folder>
 </Solution>

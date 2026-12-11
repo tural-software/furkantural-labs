@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab47.RetryTransaction</Product>
+    <Description>Proof for blog post #47 — how many orders a transaction retried by the EF Core execution strategy writes, depending on what the change tracker carries between attempts.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab47.RetryTransaction</AssemblyTitle>
+    <AssemblyDescription>Counts the order rows written by one request whose transaction runs inside CreateExecutionStrategy when the connection drops before the INSERT, before the commit or after the commit, for an order created inside the retried block, added outside it, saved without accepting changes and saved with ExecuteInTransactionAsync and a success check.</AssemblyDescription>
+    <RootNamespace>Lab_47_RetryTransaction</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
