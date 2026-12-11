@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab47.RetryOnFailure</Product>
+    <Description>Proof for blog post #47 — how many orders one order request writes when EF Core retries a transient failure.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab47.RetryOnFailure</AssemblyTitle>
+    <AssemblyDescription>Counts the order rows written for one request with and without EnableRetryOnFailure when the connection drops before the INSERT reaches the server or after the server has run it, for a single-command save, a multi-command save, a user transaction and a transaction inside the execution strategy.</AssemblyDescription>
+    <RootNamespace>Lab_47_RetryOnFailure</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
