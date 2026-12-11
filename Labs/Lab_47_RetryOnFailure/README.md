@@ -90,7 +90,7 @@ Okuma notları:
   arızada bozulduğu [Lab_47_RetryTransaction](../Lab_47_RetryTransaction)'da.
 - **8, ret ilk sorguda geliyor.** Transaction'dan sonraki ilk iş, siparişin daha önce yazılıp yazılmadığını soran
   bir `AnyAsync`. Ret o sorguda geldi; sorgu da INSERT de veritabanına gönderilmedi. Yeniden deneme açıkken sorgular
-  da stratejiden geçiyor; elle açılmış transaction yalnızca `SaveChanges`'te değil, içindeki ilk komutta reddediliyor.
+  da stratejiden geçiyor; elle açılmış transaction yalnızca `SaveChanges`'te değil, içindeki ilk sorguda da reddediliyor.
 
 ## Çalıştır
 
