@@ -73,6 +73,13 @@ try
         () => SiparisVerAsync(dayanikli, Ariza.YanitKayboldu, StratejiIcindeTransactionAsync, Sonuc.Basari, ekleme: 2, transaction: 2),
         note: "Transaction stratejinin içinde açıldı; ilk deneme geri alındı, bütün blok yeniden çalıştı.");
 
+    await report.MeasureAsync(
+        "8) EnableRetryOnFailure + BeginTransactionAsync — önce sorgu, arıza yok",
+        Expectation.Exactly(0),
+        () => SiparisVerAsync(dayanikli, Ariza.Yok, SorguluElleTransactionAsync, Sonuc.KullaniciTransactioni, ekleme: 0, transaction: 1),
+        note: "Transaction'dan sonraki ilk iş, siparişin daha önce yazılıp yazılmadığını soran bir sorgu. Ret o sorguda " +
+              "geldi; sorgu da INSERT de veritabanına gönderilmedi.");
+
     return report.Print();
 }
 finally
@@ -120,6 +127,8 @@ async Task<int> SiparisVerAsync(
         throw new InvalidOperationException($"{ekleme} sipariş INSERT'i bekleniyordu, {plan.SiparisEkleme} görüldü.");
     if (plan.BaslayanTransaction != transaction)
         throw new InvalidOperationException($"{transaction} transaction bekleniyordu, {plan.BaslayanTransaction} başladı.");
+    if (plan.SiparisSorgusu != 0)
+        throw new InvalidOperationException($"Sipariş sorgusu veritabanına gitmemeliydi, {plan.SiparisSorgusu} kez gitti.");
 
     await using var sayac = new SiparisContext(sayim);
     return await sayac.Siparisler.CountAsync(s => s.IstekAnahtari == anahtar);
@@ -163,6 +172,17 @@ static async Task KalemliKayitAsync(SiparisContext db, Guid anahtar)
 static async Task ElleTransactionAsync(SiparisContext db, Guid anahtar)
 {
     await using var transaction = await db.Database.BeginTransactionAsync();
+    db.Siparisler.Add(YeniSiparis(anahtar));
+    await db.SaveChangesAsync();
+    await transaction.CommitAsync();
+}
+
+static async Task SorguluElleTransactionAsync(SiparisContext db, Guid anahtar)
+{
+    await using var transaction = await db.Database.BeginTransactionAsync();
+    if (await db.Siparisler.AnyAsync(s => s.IstekAnahtari == anahtar))
+        return;
+
     db.Siparisler.Add(YeniSiparis(anahtar));
     await db.SaveChangesAsync();
     await transaction.CommitAsync();

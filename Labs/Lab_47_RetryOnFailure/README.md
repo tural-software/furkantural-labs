@@ -22,13 +22,14 @@ satırı. Doğru cevap her zaman 1; 0 sipariş kaybı, 2 çift sipariş demek.
 ```text
 Senaryo                                                                        Sipariş  Beklenen      Süre     Bellek  Sonuç
 ─────────────────────────────────────────────────────────────────────────────  ───────  ─────────  ───────  ─────────  ─────
-1) Yeniden deneme yok — INSERT sunucuya ulaşmadan koptu                              0  = 0         211 ms     1,6 MB  GEÇTİ
-2) Yeniden deneme yok — sunucu yazdı, yanıt kayboldu                                 1  = 1          11 ms     184 KB  GEÇTİ
-3) EnableRetryOnFailure — tek SaveChanges, INSERT ulaşmadan koptu                    1  = 1          27 ms     300 KB  GEÇTİ
-4) EnableRetryOnFailure — tek SaveChanges, sunucu yazdı, yanıt kayboldu              2  = 2          13 ms     200 KB  GEÇTİ
-5) EnableRetryOnFailure — sipariş + 3 kalem tek SaveChanges, yanıt kayboldu          1  = 1          57 ms     555 KB  GEÇTİ
-6) EnableRetryOnFailure + BeginTransactionAsync — arıza yok                          0  = 0           4 ms     170 KB  GEÇTİ
-7) CreateExecutionStrategy().ExecuteAsync içinde transaction — yanıt kayboldu        1  = 1          20 ms     228 KB  GEÇTİ
+1) Yeniden deneme yok — INSERT sunucuya ulaşmadan koptu                              0  = 0         204 ms     1,5 MB  GEÇTİ
+2) Yeniden deneme yok — sunucu yazdı, yanıt kayboldu                                 1  = 1          13 ms     184 KB  GEÇTİ
+3) EnableRetryOnFailure — tek SaveChanges, INSERT ulaşmadan koptu                    1  = 1          24 ms     297 KB  GEÇTİ
+4) EnableRetryOnFailure — tek SaveChanges, sunucu yazdı, yanıt kayboldu              2  = 2          10 ms     200 KB  GEÇTİ
+5) EnableRetryOnFailure — sipariş + 3 kalem tek SaveChanges, yanıt kayboldu          1  = 1          52 ms     554 KB  GEÇTİ
+6) EnableRetryOnFailure + BeginTransactionAsync — arıza yok                          0  = 0           3 ms     170 KB  GEÇTİ
+7) CreateExecutionStrategy().ExecuteAsync içinde transaction — yanıt kayboldu        1  = 1          17 ms     229 KB  GEÇTİ
+8) EnableRetryOnFailure + BeginTransactionAsync — önce sorgu, arıza yok              0  = 0          11 ms     245 KB  GEÇTİ
 ```
 
 Okuma notları:
@@ -50,6 +51,24 @@ Okuma notları:
 
   Bu kayıtta transaction açılmıyor (1–4. senaryolarda başlayan transaction sayısı 0). Tek komut zaten bölünmez;
   EF Core 7'den beri gereksiz transaction açılmıyor.
+
+  Kalemler ikinci bir komutla gidiyor; aynı koşuda EF Core günlüğünden alınan metin:
+
+  ```sql
+  SET IMPLICIT_TRANSACTIONS OFF;
+  SET NOCOUNT ON;
+  MERGE [Lab47_DenemeKalemler] USING (
+  VALUES (@p2, @p3, @p4, 0),
+  (@p5, @p6, @p7, 1),
+  (@p8, @p9, @p10, 2)) AS i ([Adet], [SiparisId], [Urun], _Position) ON 1=0
+  WHEN NOT MATCHED THEN
+  INSERT ([Adet], [SiparisId], [Urun])
+  VALUES (i.[Adet], i.[SiparisId], i.[Urun])
+  OUTPUT INSERTED.[Id], i._Position;
+  ```
+
+  Günlük laboratuvarın kendisinde açık değil; SQL metinleri ve istisna mesajları, aynı kodun `LogTo` eklenmiş bir
+  kopyasıyla yalnızca tanı için alındı.
 - **1 ve 2, yeniden deneme yokken.** Çağırana iki senaryoda da aynı istisna ulaştı:
   `InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider
   enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.` İçinde
@@ -69,6 +88,9 @@ Okuma notları:
 - **7, transaction stratejinin içinde.** 4'ün arızası bu kez transaction içinde oldu; ilk deneme geri alındı ve bütün
   blok yeniden çalıştı. Sipariş blok dışında eklendiği için ikinci deneme aynı siparişi yazdı. Bu düzenin hangi
   arızada bozulduğu [Lab_47_RetryTransaction](../Lab_47_RetryTransaction)'da.
+- **8, ret ilk sorguda geliyor.** Transaction'dan sonraki ilk iş, siparişin daha önce yazılıp yazılmadığını soran
+  bir `AnyAsync`. Ret o sorguda geldi; sorgu da INSERT de veritabanına gönderilmedi. Yeniden deneme açıkken sorgular
+  da stratejiden geçiyor; elle açılmış transaction yalnızca `SaveChanges`'te değil, içindeki ilk komutta reddediliyor.
 
 ## Çalıştır
 
@@ -85,8 +107,11 @@ tutmazsa süreç 1 ile biter.
 - Arıza zamana ya da yüke bağlı değil; komut kesicisi her senaryoda belirli bir noktada tam bir kez tetikleniyor.
 - Her senaryo yeni bir `IstekAnahtari` kullanıyor ve yalnızca o anahtarla yazılmış satırları sayıyor; senaryolar
   birbirinin sayısını etkilemiyor.
-- Sipariş sayısının yanında laboratuvar şunları da doğruluyor; biri tutmazsa senaryo hata verir: çağırana istisnanın
-  ulaşıp ulaşmadığı ve türü, sipariş INSERT'inin kaç kez gönderildiği (1, 1, 2, 2, 2, 0, 2), kaç transaction başladığı
-  (0, 0, 0, 0, 2, 1, 2).
+- Sipariş sayısının yanında laboratuvar şunları da doğruluyor; biri tutmazsa senaryo hata verir:
+  - çağırana istisnanın ulaşıp ulaşmadığı ve türü;
+  - sipariş INSERT'inin kaç kez gönderildiği: 1, 1, 2, 2, 2, 0, 2, 0;
+  - kaç transaction başladığı: 0, 0, 0, 0, 2, 1, 2, 1;
+  - sipariş tablosuna hiçbir sorgu gönderilmediği. Komut kesicisi tabloya giden `SELECT`'i sayıyor; aynı sorgu
+    yeniden denemesiz bir transaction'da çalıştırılınca sayaç 1 oluyor (yalnızca tanı için denendi).
 - Yeniden deneme gecikmesi en fazla 50 ms'ye ayarlı; ilk yeniden deneme EF Core'da gecikmesiz yapılıyor. Süre
   sütunu sonucu etkilemiyor.

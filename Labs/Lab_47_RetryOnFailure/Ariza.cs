@@ -15,12 +15,15 @@ public sealed class ArizaPlani
     public Ariza Tur { get; private set; }
     public bool Tetiklendi { get; private set; }
     public int SiparisEkleme { get; private set; }
+    public int SiparisSorgusu { get; private set; }
     public int BaslayanTransaction { get; private set; }
 
     public void Kur(Ariza tur)
-        => (Tur, Tetiklendi, SiparisEkleme, BaslayanTransaction) = (tur, false, 0, 0);
+        => (Tur, Tetiklendi, SiparisEkleme, SiparisSorgusu, BaslayanTransaction) = (tur, false, 0, 0, 0);
 
     public void EklemeGoruldu() => SiparisEkleme++;
+
+    public void SorguGoruldu() => SiparisSorgusu++;
 
     public void TransactionGoruldu() => BaslayanTransaction++;
 
@@ -48,6 +51,10 @@ public sealed class KomutArizasi(ArizaPlani plan) : DbCommandInterceptor
             if (plan.Tetikle(Ariza.IstekUlasmadan))
                 throw ArizaPlani.Hata();
         }
+        else if (SiparisTablosu(command) && command.CommandText.Contains("SELECT", StringComparison.Ordinal))
+        {
+            plan.SorguGoruldu();
+        }
 
         return ValueTask.FromResult(result);
     }
@@ -66,8 +73,10 @@ public sealed class KomutArizasi(ArizaPlani plan) : DbCommandInterceptor
     }
 
     private static bool SiparisEklemesi(DbCommand command)
-        => command.CommandText.Contains($"[{SiparisContext.SiparisTablo}]", StringComparison.Ordinal)
-           && command.CommandText.Contains("INSERT", StringComparison.Ordinal);
+        => SiparisTablosu(command) && command.CommandText.Contains("INSERT", StringComparison.Ordinal);
+
+    private static bool SiparisTablosu(DbCommand command)
+        => command.CommandText.Contains($"[{SiparisContext.SiparisTablo}]", StringComparison.Ordinal);
 }
 
 public sealed class TransactionSayaci(ArizaPlani plan) : DbTransactionInterceptor
