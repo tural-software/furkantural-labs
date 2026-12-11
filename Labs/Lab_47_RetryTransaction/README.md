@@ -90,6 +90,7 @@ Laboratuvar kendi tablosunu (`Lab47_IslemSiparisler`) kurar ve sonunda kaldırı
 
 ## Neden bu sayılar sabit
 
+- Laboratuvar 5 kez çalıştırıldı ve her seferinde aynı sayıları verdi.
 - Arıza zamana ya da yüke bağlı değil; komut ve transaction kesicileri her senaryoda belirli bir noktada tam bir kez
   tetikleniyor. Commit'ten önceki kopma `TransactionCommittingAsync`'te atılıyor ve commit hiç gönderilmiyor; commit
   sonrası kopma `TransactionCommittedAsync`'te, commit tamamlandıktan sonra atılıyor.

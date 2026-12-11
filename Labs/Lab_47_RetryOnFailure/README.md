@@ -52,7 +52,7 @@ Okuma notları:
   Bu kayıtta transaction açılmıyor (1–4. senaryolarda başlayan transaction sayısı 0). Tek komut zaten bölünmez;
   EF Core 7'den beri gereksiz transaction açılmıyor.
 
-  Kalemler ikinci bir komutla gidiyor; aynı koşuda EF Core günlüğünden alınan metin:
+  Kalemler ikinci bir komutla gidiyor; EF Core günlüğünden alınan metin:
 
   ```sql
   SET IMPLICIT_TRANSACTIONS OFF;
@@ -104,6 +104,7 @@ tutmazsa süreç 1 ile biter.
 
 ## Neden bu sayılar sabit
 
+- Laboratuvar 5 kez çalıştırıldı ve her seferinde aynı sayıları verdi.
 - Arıza zamana ya da yüke bağlı değil; komut kesicisi her senaryoda belirli bir noktada tam bir kez tetikleniyor.
 - Her senaryo yeni bir `IstekAnahtari` kullanıyor ve yalnızca o anahtarla yazılmış satırları sayıyor; senaryolar
   birbirinin sayısını etkilemiyor.
