@@ -76,6 +76,7 @@ await report.MeasureAsync(
           "YorumaAcik için geliyor, YorumSiniri için gelmiyor.");
 
 HataSinamasi();
+SemaSinamasi();
 
 return report.Print();
 
@@ -109,16 +110,36 @@ void HataSinamasi()
         .ConfigureWarnings(w => w.Throw(RelationalEventId.BoolWithDefaultWarning))
         .Options;
 
-    try
+    foreach (var yapilandirma in new[] { Yapilandirma.DurumVarsayilani, Yapilandirma.YorumaAcikSqlVarsayilani })
     {
-        using var db = new YaziContext(hataya, Yapilandirma.DurumVarsayilani);
-        _ = db.Model;
-        throw new InvalidOperationException("Uyarı hataya çevrilince Durum modeli kurulmamalıydı.");
-    }
-    catch (InvalidOperationException ex) when (ex.Message.Contains(nameof(RelationalEventId.BoolWithDefaultWarning), StringComparison.Ordinal))
-    {
+        try
+        {
+            using var db = new YaziContext(hataya, yapilandirma);
+            _ = db.Model;
+            throw new InvalidOperationException($"Uyarı hataya çevrilince {yapilandirma} modeli kurulmamalıydı.");
+        }
+        catch (InvalidOperationException ex) when (ex.Message.Contains(nameof(RelationalEventId.BoolWithDefaultWarning), StringComparison.Ordinal))
+        {
+        }
     }
 
     using (var db = new YaziContext(hataya, Yapilandirma.YorumSiniriVarsayilani))
         _ = db.Model;
+}
+
+void SemaSinamasi()
+{
+    using (var db = new YaziContext(secenekler, Yapilandirma.VarsayilanYok))
+    {
+        var betik = db.Database.GenerateCreateScript();
+        if (betik.Contains("DEFAULT", StringComparison.Ordinal))
+            throw new InvalidOperationException("Varsayılan bildirilmeyen modelin şema betiğinde DEFAULT olmamalıydı.");
+    }
+
+    foreach (var yapilandirma in new[] { Yapilandirma.DurumVarsayilani, Yapilandirma.DurumSentinel, Yapilandirma.DurumNullableAlan })
+    {
+        using var db = new YaziContext(secenekler, yapilandirma);
+        if (!db.Database.GenerateCreateScript().Contains("[Durum] int NOT NULL DEFAULT 1,", StringComparison.Ordinal))
+            throw new InvalidOperationException($"{yapilandirma} modelinin şema betiğinde Durum için DEFAULT 1 olmalıydı.");
+    }
 }

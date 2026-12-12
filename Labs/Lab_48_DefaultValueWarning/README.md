@@ -6,13 +6,13 @@ Bu yazının iki laboratuvarı var. Aynı yapılandırmaları iki ayrı birimle 
 
 | Laboratuvar | Soru |
 |---|---|
-| [Lab_48_DefaultValueSentinel](../Lab_48_DefaultValueSentinel) | Model bir veritabanı varsayılanı bildirince, atanan değer kaç satırda yazılmıyor |
+| [Lab_48_DefaultValueSentinel](../Lab_48_DefaultValueSentinel) | Model bir veritabanı varsayılanı bildirince, nesnedeki değer kaç satırda yazılmıyor |
 | **Lab_48_DefaultValueWarning** (bu) | EF Core aynı yapılandırmalar için model kurulurken kaç uyarı veriyor |
 
 ## İddia
 
-Lab_48_DefaultValueSentinel'deki sekiz yapılandırma burada yalnızca modele dönüştürülüyor; veritabanına
-bağlanılmıyor. Dokuzuncu senaryo, yanlış yazan üç yapılandırmayı (2, 3 ve 6) aynı modelde topluyor. Ölçülen birim
+Lab_48_DefaultValueSentinel'deki yapılandırmalar burada yalnızca modele dönüştürülüyor; veritabanına bağlanılmıyor.
+Sentinel laboratuvarının 8. ve 9. senaryoları aynı modeli kullandığı için burada tek senaryo (8). Dokuzuncu senaryo, yanlış yazan üç yapılandırmayı (2, 3 ve 6) aynı modelde topluyor. Ölçülen birim
 "Uyarı": EF Core'un model doğrulamasında Warning seviyesinde yazdığı `BoolWithDefaultWarning` (20601) olayı.
 
 ## Kanıt
@@ -20,14 +20,14 @@ bağlanılmıyor. Dokuzuncu senaryo, yanlış yazan üç yapılandırmayı (2, 3
 ```text
 Senaryo                                                      Uyarı  Beklenen      Süre     Bellek  Sonuç
 ──────────────────────────────────────────────────────────  ──────  ─────────  ───────  ─────────  ─────
-1) Modelde varsayılan yok                                        0  = 0         304 ms     1,4 MB  GEÇTİ
-2) Durum: HasDefaultValue(Yayinda)                               1  = 1          15 ms     865 KB  GEÇTİ
-3) YorumSiniri: HasDefaultValue(50)                              0  = 0          11 ms     446 KB  GEÇTİ
-4) OkunmaSayisi: HasDefaultValue(0)                              0  = 0          29 ms     287 KB  GEÇTİ
-5) YorumaAcik: HasDefaultValue(true)                             0  = 0           1 ms     288 KB  GEÇTİ
+1) Modelde varsayılan yok                                        0  = 0         368 ms     1,5 MB  GEÇTİ
+2) Durum: HasDefaultValue(Yayinda)                               1  = 1          19 ms     776 KB  GEÇTİ
+3) YorumSiniri: HasDefaultValue(50)                              0  = 0          14 ms     453 KB  GEÇTİ
+4) OkunmaSayisi: HasDefaultValue(0)                              0  = 0          42 ms     287 KB  GEÇTİ
+5) YorumaAcik: HasDefaultValue(true)                             0  = 0           3 ms     288 KB  GEÇTİ
 6) YorumaAcik: HasDefaultValueSql("CONVERT(bit, 1)")             1  = 1           1 ms     293 KB  GEÇTİ
 7) Durum: HasDefaultValue(Yayinda) + HasSentinel(Yayinda)        0  = 0           1 ms     287 KB  GEÇTİ
-8) Durum: HasDefaultValue(Yayinda), nullable backing field       0  = 0           1 ms     297 KB  GEÇTİ
+8) Durum: HasDefaultValue(Yayinda), nullable backing field       0  = 0           2 ms     297 KB  GEÇTİ
 9) 2, 3 ve 6 aynı modelde                                        2  = 2           1 ms     300 KB  GEÇTİ
 ```
 
@@ -38,7 +38,7 @@ Senaryo                                                      Uyarı  Beklenen   
 | 2) `Durum`: `HasDefaultValue(Yayinda)` | 100 | 1 |
 | 3) `YorumSiniri`: `HasDefaultValue(50)` | 100 | **0** |
 | 6) `YorumaAcik`: `HasDefaultValueSql(...)` | 100 | 1 |
-| 4, 5, 7, 8 | 0 | 0 |
+| 4, 5, 7, 8 (Sentinel'de 9 da) | 0 | 0 |
 
 Okuma notları:
 
@@ -57,10 +57,15 @@ Okuma notları:
 
 - 5'te uyarı yok, çünkü sorun da yok: EF Core sentinel'i `true` yaptı. 4'te bildirilen varsayılan CLR varsayılanına
   eşit. 7'de sentinel elle, 8'de nullable alanla ayarlandı.
-- **Uyarıyı hataya çevirmek 3'ü yakalamıyor.** Laboratuvar tablodan sonra modeli bir kez daha kuruyor; bu kez
+- **Uyarıyı hataya çevirmek 3'ü yakalamıyor.** Laboratuvar tablodan sonra modelleri bir kez daha kuruyor; bu kez
   `ConfigureWarnings(w => w.Throw(RelationalEventId.BoolWithDefaultWarning))` açık:
-  - 2'nin modeli kurulamıyor ve `InvalidOperationException` fırlıyor;
+  - 2'nin ve 6'nın modeli kurulamıyor ve `InvalidOperationException` fırlıyor;
   - 3'ün modeli sorunsuz kuruluyor.
+- **Varsayılan, modelden üretilen şemada kalıyor.** Laboratuvar `Database.GenerateCreateScript()` ile modelden
+  CREATE TABLE betiği üretiyor:
+  - 1'in betiğinde hiç DEFAULT yok;
+  - 2, 7 ve 8'in betiğinde `[Durum] int NOT NULL DEFAULT 1,` var. Sentinel'i elle ayarlamak (7) ya da nullable alan
+    (8) varsayılanı modelden ve şemadan düşürmüyor.
 
 ## Çalıştır
 
@@ -79,4 +84,5 @@ Laboratuvar veritabanına bağlanmaz; bağlantı dizesi gerekmez. Beklenti tutma
 - Uyarı sayısının yanında laboratuvar şunları da doğruluyor; biri tutmazsa senaryo hata verir:
   - `BoolWithDefaultWarning` dışında hiçbir Warning olayı yazılmadığı;
   - her uyarının hangi özelliği gösterdiği: 2'de `Durum`, 6'da `YorumaAcik`, 9'da ikisi;
-  - uyarı hataya çevrilince 2'nin modelinin kurulamadığı, 3'ün modelinin kurulduğu.
+  - uyarı hataya çevrilince 2'nin ve 6'nın modelinin kurulamadığı, 3'ün modelinin kurulduğu;
+  - modelden üretilen şema betiğinde DEFAULT'ların yukarıdaki gibi durduğu.
