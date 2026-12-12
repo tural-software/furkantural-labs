@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab48.DefaultValueSentinel</Product>
+    <Description>Proof for blog post #48 — how many inserted rows keep a value other than the one assigned when the EF Core model declares a database default.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab48.DefaultValueSentinel</AssemblyTitle>
+    <AssemblyDescription>Inserts 100 posts as drafts with comments closed and a zero comment limit under seven model configurations of the same table, and counts the rows the database stored with a different value.</AssemblyDescription>
+    <RootNamespace>Lab_48_DefaultValueSentinel</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
