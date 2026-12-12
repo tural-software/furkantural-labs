@@ -60,7 +60,8 @@ Okuma notları:
 - **Sentinel, EF Core'un "bu özelliğe değer atanmamış" saydığı değer.** Bir özelliğe veritabanı varsayılanı
   bildirilince EF Core onu `ValueGenerated.OnAdd` sayıyor. Eklenen nesnedeki değer sentinel'e eşitse sütunu INSERT'e
   hiç koymuyor ve değeri veritabanının üretmesini bekliyor. Sentinel'in varsayılanı, türün CLR varsayılanı: enum'da
-  0 değerli üye (`Taslak`), `int`'te `0`, `bool`'da `false`.
+  0 değerli üye (`Taslak`), `int`'te `0`, `bool`'da `false`. İstisna 5: `HasDefaultValue` ile değer olarak bildirilen
+  `bool`'da EF Core sentinel'i bildirilen değere çekiyor.
 - **2, `Taslak` atandı, `Yayinda` yazıldı.** Laboratuvarın tanı kopyasından alınan EF Core komutu; sütun listesinde
   `Durum` yok, `OUTPUT` onu geri okuyor:
 
