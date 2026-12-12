@@ -76,5 +76,7 @@
     <Project Path="Labs/Lab_46_QueryFilterIndex/Lab_46_QueryFilterIndex.csproj" />
     <Project Path="Labs/Lab_47_RetryOnFailure/Lab_47_RetryOnFailure.csproj" />
     <Project Path="Labs/Lab_47_RetryTransaction/Lab_47_RetryTransaction.csproj" />
+    <Project Path="Labs/Lab_48_DefaultValueSentinel/Lab_48_DefaultValueSentinel.csproj" />
+    <Project Path="Labs/Lab_48_DefaultValueWarning/Lab_48_DefaultValueWarning.csproj" />
   </Folder>
 </Solution>

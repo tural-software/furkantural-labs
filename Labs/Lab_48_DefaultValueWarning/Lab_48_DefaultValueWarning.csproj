@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab48.DefaultValueWarning</Product>
+    <Description>Proof for blog post #48 — how many default-value warnings EF Core logs while building the model for the same configurations.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab48.DefaultValueWarning</AssemblyTitle>
+    <AssemblyDescription>Builds the post model under eight default-value configurations and counts the BoolWithDefaultWarning events EF Core logs, with the property each one names; no database is needed.</AssemblyDescription>
+    <RootNamespace>Lab_48_DefaultValueWarning</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
