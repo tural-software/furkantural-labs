@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab50.OptionsReload</Product>
+    <Description>Proof for blog post #50 — how many requests an invalid configuration value reaches when it arrives by reload after a validated startup.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab50.OptionsReload</AssemblyTitle>
+    <AssemblyDescription>Starts a minimal host with valid, start-validated options, reloads an invalid value through a configuration provider and counts how many of 10 requests receive it or fail, per options interface.</AssemblyDescription>
+    <RootNamespace>Lab_50_OptionsReload</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>

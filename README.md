@@ -77,8 +77,10 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 48 | Veritabanı Varsayılanı: model uyarısı | [`Labs/Lab_48_DefaultValueWarning`](Labs/Lab_48_DefaultValueWarning) | ✅ |
 | 49 | SignalR Yeniden Bağlanma: kesinti sırasında gönderilenler (minimal host) | [`Labs/Lab_49_ReconnectWindow`](Labs/Lab_49_ReconnectWindow) | ✅ |
 | 49 | SignalR Yeniden Bağlanma: grup üyeliği (minimal host) | [`Labs/Lab_49_ReconnectGroups`](Labs/Lab_49_ReconnectGroups) | ✅ |
+| 50 | Seçenek Doğrulaması: açılıştaki hata (minimal host) | [`Labs/Lab_50_OptionsValidation`](Labs/Lab_50_OptionsValidation) | ✅ |
+| 50 | Seçenek Doğrulaması: yeniden yüklenen hata (minimal host) | [`Labs/Lab_50_OptionsReload`](Labs/Lab_50_OptionsReload) | ✅ |
 
-Kırk dokuz yazının kırk dokuzunun da çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Elli yazının ellisinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı
@@ -89,7 +91,9 @@ yeniden deneme stratejisinin sınırı, öteki yeniden denenen transaction'ın i
 sayıyor; kırk sekizinci yazının iki laboratuvarı aynı veritabanı varsayılanı yapılandırmalarını, biri yanlış yazılan
 satır, öteki EF Core'un verdiği uyarı açısından sayıyor; kırk dokuzuncu yazının iki laboratuvarı aynı süreçte bir
 hub, bir TCP vekili ve bir SignalR istemcisi kurup istemcinin eline geçen mesajı, biri kesinti sırasında, öteki
-bağlantı geri geldikten sonra gönderilenler açısından sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
+bağlantı geri geldikten sonra gönderilenler açısından sayıyor; ellinci yazının iki laboratuvarı aynı süreçte bir
+minimal host kurup bir ayar hatasının ulaştığı isteği, biri hata açılışta ayarda dururken, öteki geçerli bir
+açılıştan sonra yeniden yüklemeyle gelirken sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 İlk yirmi bir laboratuvar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı
 düzeneği kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#). Yirmi

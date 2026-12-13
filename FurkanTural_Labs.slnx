@@ -80,5 +80,7 @@
     <Project Path="Labs/Lab_48_DefaultValueWarning/Lab_48_DefaultValueWarning.csproj" />
     <Project Path="Labs/Lab_49_ReconnectWindow/Lab_49_ReconnectWindow.csproj" />
     <Project Path="Labs/Lab_49_ReconnectGroups/Lab_49_ReconnectGroups.csproj" />
+    <Project Path="Labs/Lab_50_OptionsValidation/Lab_50_OptionsValidation.csproj" />
+    <Project Path="Labs/Lab_50_OptionsReload/Lab_50_OptionsReload.csproj" />
   </Folder>
 </Solution>
