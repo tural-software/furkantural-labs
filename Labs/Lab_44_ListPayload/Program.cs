@@ -46,7 +46,8 @@ await using var mvc = await LabsWebHost.StartAsync(
 var report = new LabReport(
     title: "Lab_44 — Liste yanıtı: 12 kartlık sayfa için API kaç bayt JSON yazıyor",
     claim: $"Bir API ucu en yeni {SayfaBoyu} yazıyı JSON olarak döndürüyor. Yazıların içeriği toplam " +
-           $"{karakter:N0} karakter; bunların {asciiDisi:N0}'i ASCII dışında (ı, ş, ğ, ü, ö, ç), {htmlyeDuyarli:N0}'i " +
+           $"{karakter:N0} karakter; bunların {asciiDisi:N0}'{TurkishSuffix.Possessive(asciiDisi)} ASCII dışında " +
+           $"(ı, ş, ğ, ü, ö, ç), {htmlyeDuyarli:N0}'{TurkishSuffix.Possessive(htmlyeDuyarli)} " +
            "HTML'ye duyarlı (<, >, &, ', +, `). Değişen şey iki eksen: yanıtta içeriğin kendisi mi yoksa yalnızca " +
            "kart mı (başlık, slug, tarih, 160 karakterlik özet, okuma süresi) olduğu ve JSON'u hangi yolun, hangi " +
            "kodlayıcıyla yazdığı. Ölçülen şey sıkıştırılmamış yanıt gövdesinin bayt sayısı; her yanıtın kaynağa " +

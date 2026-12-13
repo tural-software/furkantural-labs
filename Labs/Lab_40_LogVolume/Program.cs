@@ -114,7 +114,9 @@ async Task<int> CalistirAsync(Action<ILoggingBuilder> gunluk, params MutabakatIs
 
     var kararlar = kuyruk.Kararlar.ToArray();
     if (kararlar.Length != isler.Length)
-        throw new InvalidOperationException($"{isler.Length} işin {kararlar.Length}'i işlendi; senaryo kurulmadı.");
+        throw new InvalidOperationException(
+            $"{isler.Length} işin {kararlar.Length}'{TurkishSuffix.Possessive(kararlar.Length)} işlendi; " +
+            "senaryo kurulmadı.");
 
     for (var i = 0; i < isler.Length; i++)
     {

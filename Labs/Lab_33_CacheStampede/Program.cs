@@ -188,7 +188,8 @@ async Task<int> HibritHataAsync()
     var hataAlan = gorevler.Count(g => g.Exception?.InnerException is KaynakHatasi);
     if (hataAlan != IstekSayisi)
         throw new InvalidOperationException(
-            $"Hatayı {IstekSayisi} isteğin {hataAlan}'i aldı; hata paylaşılmadı, senaryo kurulmadı.");
+            $"Hatayı {IstekSayisi} isteğin {hataAlan}'{TurkishSuffix.Possessive(hataAlan)} aldı; " +
+            "hata paylaşılmadı, senaryo kurulmadı.");
 
     var sonraki = await Getir(cache, Anahtar, kaynak);
     if (sonraki != kaynak.Deger)
@@ -341,7 +342,8 @@ static void HepsiAyniDegerMi(IEnumerable<string?> sonuclar, string? beklenen, in
     var dogru = liste.Count(s => s == beklenen);
     if (liste.Count != adet || dogru != adet)
         throw new InvalidOperationException(
-            $"{adet} isteğin {dogru}'i '{beklenen ?? "null"}' değerini aldı; senaryo kurulmadı.");
+            $"{adet} isteğin {dogru}'{TurkishSuffix.Possessive(dogru)} '{beklenen ?? "null"}' değerini aldı; " +
+            "senaryo kurulmadı.");
 }
 
 static async Task BekleAsync(Func<bool> kosul, string aciklama)
