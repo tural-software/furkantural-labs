@@ -91,8 +91,9 @@ satır, öteki EF Core'un verdiği uyarı açısından sayıyor; kırk dokuzuncu
 hub, bir TCP vekili ve bir SignalR istemcisi kurup istemcinin eline geçen mesajı, biri kesinti sırasında, öteki
 bağlantı geri geldikten sonra gönderilenler açısından sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
-Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
-kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#).
+İlk yirmi bir laboratuvar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı
+düzeneği kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#). Yirmi
+ikinci yazıdan bu yana her laboratuvar kendi yazısıyla birlikte, yazı sırasıyla geliyor.
 
 ## Yapı
 
@@ -117,8 +118,8 @@ Labs/Lab_NN_.../                         her yazı için tek çalıştırılabil
 ```
 
 Katman düzeni ve isimlendirme ana monorepo ile bilerek aynıdır; burada öğrenilen şey
-oraya birebir taşınsın diye. Her laboratuvara ayrı bir beş katman verilmedi — 27 × 5
-proje, dersi tören altında boğardı. Paylaşılan çekirdek + laboratuvar başına tek
+oraya birebir taşınsın diye. Her laboratuvara ayrı bir beş katman verilmedi — laboratuvar
+başına beş proje, dersi tören altında boğardı. Paylaşılan çekirdek + laboratuvar başına tek
 çalıştırılabilir proje: aynı disiplin, gereksiz tekrar yok.
 
 ### Ölçüm neden interceptor ile
@@ -143,9 +144,14 @@ taşımasını** zorlar.
 
 Laboratuvarlar aynı veri kümesini paylaşır ve kesin sayılar iddia eder: Lab_01 tabloda
 tam 10.000 satır olduğunu, Lab_17 sayfa 500'ün nerede başladığını söyler. Bu yüzden veri
-değiştiren laboratuvarlar (12, 17, 19, 42) işlerini `DataSandbox` içinde yapar: değişiklikler
-transaction içinde **gerçekten** uygulanır — aynı bağlantıdan görünürler, sorgu sayısı ve
-süre gerçektir — sonra geri alınır. Sahte veri ya da bellek içi taklit yok.
+değiştiren laboratuvarlar (02, 12, 17, 19, 22, 23, 26, 27, 28, 42) işlerini `DataSandbox`
+içinde yapar: değişiklikler transaction içinde **gerçekten** uygulanır — aynı bağlantıdan
+görünürler, sorgu sayısı ve süre gerçektir — sonra geri alınır. Sahte veri ya da bellek içi
+taklit yok.
+
+Tohumun dışında kendi tablosunu kuran laboratuvarlar (27, 28, 35, 43, 44, 45, 46, 47, 48)
+tohuma dokunmaz: 27 ile 28 tablolarını `DataSandbox` içinde kurar ve transaction'la birlikte
+geri alır, ötekiler tablolarını iş bitince kaldırır.
 
 ### Beklentiler koda gömülüdür
 
@@ -157,8 +163,8 @@ laboratuvar kırmızı yanar ve hangi yazının artık yanlış olduğunu söyle
 ## Kurulum
 
 Gereken: .NET 10 SDK. Veritabanı yalnızca veriye giden laboratuvarlar için gerekir
-(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42, 43); boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve
-SQL Server istemez.
+(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42, 43, 44, 45, 46, 47, 48);
+boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve SQL Server istemez.
 
 Bağlantı dizesi **repoda tutulmaz** — depo public. Tüm laboratuvarlar tek bir
 user-secrets kimliğini paylaşır, yani bir kez tanımlaman yeter:
