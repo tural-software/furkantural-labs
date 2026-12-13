@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab49.ReconnectWindow</Product>
+    <Description>Proof for blog post #49 — how many of the messages sent while a SignalR client is disconnected reach it after the connection comes back.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab49.ReconnectWindow</AssemblyTitle>
+    <AssemblyDescription>Drops a SignalR connection through an in-process TCP proxy, sends 10 messages while it is down and counts the ones the client receives under automatic reconnect, server and client side recovery and stateful reconnect.</AssemblyDescription>
+    <RootNamespace>Lab_49_ReconnectWindow</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
