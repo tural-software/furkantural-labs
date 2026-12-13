@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab49.ReconnectGroups</Product>
+    <Description>Proof for blog post #49 — how many group and user messages sent after an automatic reconnect reach a SignalR client.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab49.ReconnectGroups</AssemblyTitle>
+    <AssemblyDescription>Joins a SignalR client to a group, drops its connection through an in-process TCP proxy and counts the group and user messages it receives after the connection comes back, with and without rejoining.</AssemblyDescription>
+    <RootNamespace>Lab_49_ReconnectGroups</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>

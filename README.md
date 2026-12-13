@@ -75,8 +75,10 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 47 | Yeniden Deneme: yeniden denenen transaction | [`Labs/Lab_47_RetryTransaction`](Labs/Lab_47_RetryTransaction) | ✅ |
 | 48 | Veritabanı Varsayılanı: atanan değer yazılıyor mu | [`Labs/Lab_48_DefaultValueSentinel`](Labs/Lab_48_DefaultValueSentinel) | ✅ |
 | 48 | Veritabanı Varsayılanı: model uyarısı | [`Labs/Lab_48_DefaultValueWarning`](Labs/Lab_48_DefaultValueWarning) | ✅ |
+| 49 | SignalR Yeniden Bağlanma: kesinti sırasında gönderilenler (minimal host) | [`Labs/Lab_49_ReconnectWindow`](Labs/Lab_49_ReconnectWindow) | ✅ |
+| 49 | SignalR Yeniden Bağlanma: grup üyeliği (minimal host) | [`Labs/Lab_49_ReconnectGroups`](Labs/Lab_49_ReconnectGroups) | ✅ |
 
-Kırk sekiz yazının kırk sekizinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Kırk dokuz yazının kırk dokuzunun da çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı
@@ -85,7 +87,9 @@ yazının iki laboratuvarı SQL Server'ın okuduğu sayfayı, biri tarih aralı�
 açısından sayıyor; kırk yedinci yazının iki laboratuvarı tek bir sipariş isteğinin yazdığı siparişi, biri
 yeniden deneme stratejisinin sınırı, öteki yeniden denenen transaction'ın izleyicide bıraktığı durum açısından
 sayıyor; kırk sekizinci yazının iki laboratuvarı aynı veritabanı varsayılanı yapılandırmalarını, biri yanlış yazılan
-satır, öteki EF Core'un verdiği uyarı açısından sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
+satır, öteki EF Core'un verdiği uyarı açısından sayıyor; kırk dokuzuncu yazının iki laboratuvarı aynı süreçte bir
+hub, bir TCP vekili ve bir SignalR istemcisi kurup istemcinin eline geçen mesajı, biri kesinti sırasında, öteki
+bağlantı geri geldikten sonra gönderilenler açısından sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 Laboratuvarlar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı düzeneği
 kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#).
