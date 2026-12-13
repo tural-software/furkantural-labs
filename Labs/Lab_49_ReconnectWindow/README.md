@@ -52,7 +52,7 @@ Okuma notları:
 - **2 ve 3, kesintide gönderilen mesaj kimseye gitmedi.** Laboratuvar mesajları, sunucu eski bağlantının
   `OnDisconnectedAsync`'ini çalıştırdıktan sonra gönderiyor. O an kullanıcının hiç bağlantısı yok; `Clients.User`
   da `Clients.All` da o an bağlı olanlara gidiyor. İstemci yeni bir `ConnectionId` ile döndü ama 10 mesajın hiçbirini
-  almadı. Ne sunucuda ne istemcide istisna oluştu.
+  almadı. Sunucudaki `SendAsync` çağrıları hata vermeden tamamlandı; atsalardı senaryo düşer ve süreç 1 ile biterdi.
 - **4 ve 5, kurtarma uygulamanın işi.** İkisinde de mesaj zaten kalıcı bir yere (posta kutusu) yazılmıştı:
   - 4'te yeni bağlantının `OnConnectedAsync`'i kutudaki okunmamış mesajları `Clients.Caller` ile gönderdi.
   - 5'te istemci `Reconnected` olayında son aldığı numarayı verip sonrakileri bir hub metoduyla (`Kacirilanlar`)
