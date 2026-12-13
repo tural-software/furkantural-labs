@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab50.OptionsValidation</Product>
+    <Description>Proof for blog post #50 — how many requests a configuration mistake reaches after the app has started, with and without startup validation.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab50.OptionsValidation</AssemblyTitle>
+    <AssemblyDescription>Starts a minimal host per scenario with a mistake in its configuration and counts how many of 10 requests receive a wrong value or an error, across binding and validation styles.</AssemblyDescription>
+    <RootNamespace>Lab_50_OptionsValidation</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
