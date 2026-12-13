@@ -34,26 +34,26 @@ Uygulama açılırken durursa istek gönderilmiyor ve sayı 0.
 ```text
 Senaryo                                                             İstek  Beklenen      Süre     Bellek  Sonuç
 ─────────────────────────────────────────────────────────────────  ──────  ─────────  ───────  ─────────  ─────
-1) Configure<T> — anahtar adı yanlış yazılmış                          10  = 10        200 ms     1,3 MB  GEÇTİ
-2) Configuration[...] ?? throw — değer boş dize                        10  = 10         21 ms     828 KB  GEÇTİ
-3) Configuration[...] ?? varsayılan — anahtar adı yanlış yazılmış      10  = 10          8 ms     733 KB  GEÇTİ
-4) ValidateDataAnnotations — ValidateOnStart yok                       10  = 10         13 ms     897 KB  GEÇTİ
-5) ValidateDataAnnotations + ValidateOnStart                            0  = 0           2 ms     412 KB  GEÇTİ
-6) ValidateOnStart — iç içe değer aralık dışında                       10  = 10          8 ms     723 KB  GEÇTİ
-7) ValidateOnStart + [ValidateObjectMembers]                            0  = 0           3 ms     466 KB  GEÇTİ
-8) [OptionsValidator] kaynak üreteci + ValidateOnStart                  0  = 0           4 ms     451 KB  GEÇTİ
-9) ValidateOnStart — aralık içi bir alanın anahtar adı yanlış          10  = 10          8 ms     731 KB  GEÇTİ
-10) ValidateOnStart + ErrorOnUnknownConfiguration                       0  = 0           2 ms     407 KB  GEÇTİ
+1) Configure<T> — anahtar adı yanlış yazılmış                          10  = 10        167 ms     1,3 MB  GEÇTİ
+2) Configuration[...] ?? throw — değer boş dize                        10  = 10         18 ms     827 KB  GEÇTİ
+3) Configuration[...] ?? varsayılan — anahtar adı yanlış yazılmış      10  = 10          7 ms     729 KB  GEÇTİ
+4) ValidateDataAnnotations — ValidateOnStart yok                       10  = 10         11 ms    1015 KB  GEÇTİ
+5) ValidateDataAnnotations + ValidateOnStart                            0  = 0           1 ms     392 KB  GEÇTİ
+6) ValidateOnStart — iç içe değer aralık dışında                       10  = 10          6 ms     723 KB  GEÇTİ
+7) ValidateOnStart + [ValidateObjectMembers]                            0  = 0           2 ms     421 KB  GEÇTİ
+8) [OptionsValidator] kaynak üreteci + ValidateOnStart                  0  = 0           3 ms     406 KB  GEÇTİ
+9) ValidateOnStart — aralık içi bir alanın anahtar adı yanlış          10  = 10          6 ms     715 KB  GEÇTİ
+10) ValidateOnStart + ErrorOnUnknownConfiguration                       0  = 0           1 ms     387 KB  GEÇTİ
 ```
 
-Sayının yanında laboratuvar her senaryoda hatanın nasıl ulaştığını da denetliyor; tutmazsa senaryo istisnayla düşüyor:
+Sayının yanında laboratuvar her senaryoda hatanın nasıl ulaştığını da denetliyor; tutmazsa senaryo istisnayla düşüyor. Uygulama, istekte yakalanan istisnanın tür adını 500 yanıtının gövdesine yazıyor:
 
 | Senaryo | Uygulama | Hatanın ulaştığı isteklerin yanıtı |
 |---|---|---|
 | 1 | başladı | 200, boş dize |
 | 2 | başladı | 200, boş dize |
 | 3 | başladı | 200, `https://localhost:7000` |
-| 4 | başladı | 500 |
+| 4 | başladı | 500, gövdede `OptionsValidationException` |
 | 5, 7, 8 | `StartAsync` `OptionsValidationException` ile durdu | istek yok |
 | 6 | başladı | 200, `99` |
 | 9 | başladı | 200, `10` |

@@ -28,22 +28,22 @@ okuyup düz metin olarak döndürüyor.
 ```text
 Senaryo                                                    İstek  Beklenen      Süre     Bellek  Sonuç
 ────────────────────────────────────────────────────────  ──────  ─────────  ───────  ─────────  ─────
-1) IOptions<T> — değer yüklemeden önce okunmuş                 0  = 0         226 ms     1,3 MB  GEÇTİ
-2) IOptions<T> — değer ilk kez yüklemeden sonra okunuyor      10  = 10         27 ms     902 KB  GEÇTİ
-3) IOptionsSnapshot<T>                                        10  = 10         15 ms     791 KB  GEÇTİ
-4) IOptionsMonitor<T>.CurrentValue                            10  = 10         11 ms     690 KB  GEÇTİ
-5) IOptionsMonitor<T>.CurrentValue — doğrulama yok            10  = 10          9 ms     675 KB  GEÇTİ
-6) IOptionsMonitor<T>.OnChange — son geçerli değeri tut        0  = 0           9 ms     721 KB  GEÇTİ
+1) IOptions<T> — değer yüklemeden önce okunmuş                 0  = 0         184 ms     1,3 MB  GEÇTİ
+2) IOptions<T> — değer ilk kez yüklemeden sonra okunuyor      10  = 10         19 ms     903 KB  GEÇTİ
+3) IOptionsSnapshot<T>                                        10  = 10         10 ms     924 KB  GEÇTİ
+4) IOptionsMonitor<T>.CurrentValue                            10  = 10          7 ms     698 KB  GEÇTİ
+5) IOptionsMonitor<T>.CurrentValue — doğrulama yok            10  = 10          7 ms     674 KB  GEÇTİ
+6) IOptionsMonitor<T>.OnChange — son geçerli değeri tut        0  = 0           8 ms     692 KB  GEÇTİ
 ```
 
-Sayının yanında laboratuvar her senaryoda şunları da denetliyor; tutmazsa senaryo istisnayla düşüyor:
+Sayının yanında laboratuvar her senaryoda şunları da denetliyor; tutmazsa senaryo istisnayla düşüyor. Uygulama, istekte yakalanan istisnanın tür adını 500 yanıtının gövdesine yazıyor:
 
 | Senaryo | Yüklemeden önce bir istek okudu mu | `OnReload()` çağrısı | Hatalı değerin ulaştığı isteklerin yanıtı |
 |---|---|---|---|
 | 1 | evet, doğru adres | `OptionsValidationException` taşıyan istisna fırlattı | — |
-| 2 | hayır | `OptionsValidationException` taşıyan istisna fırlattı | 500 |
-| 3 | evet, doğru adres | `OptionsValidationException` taşıyan istisna fırlattı | 500 |
-| 4 | evet, doğru adres | `OptionsValidationException` taşıyan istisna fırlattı | 500 |
+| 2 | hayır | `OptionsValidationException` taşıyan istisna fırlattı | 500, gövdede `OptionsValidationException` |
+| 3 | evet, doğru adres | `OptionsValidationException` taşıyan istisna fırlattı | 500, gövdede `OptionsValidationException` |
+| 4 | evet, doğru adres | `OptionsValidationException` taşıyan istisna fırlattı | 500, gövdede `OptionsValidationException` |
 | 5 | evet, doğru adres | sessiz döndü | 200, boş dize |
 | 6 | evet, doğru adres | `OptionsValidationException` taşıyan istisna fırlattı | — |
 

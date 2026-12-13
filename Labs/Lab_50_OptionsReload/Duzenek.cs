@@ -37,6 +37,18 @@ public static class Duzenek
         senaryo.Kaydet(builder);
 
         await using var app = builder.Build();
+        app.Use(async (baglam, sonraki) =>
+        {
+            try
+            {
+                await sonraki(baglam);
+            }
+            catch (Exception hata)
+            {
+                baglam.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                await baglam.Response.WriteAsync(hata.GetType().Name);
+            }
+        });
         app.MapGet("/ayar", (HttpContext baglam) => senaryo.Oku(baglam.RequestServices));
         await app.StartAsync();
         senaryo.Hazirla?.Invoke(app.Services);
@@ -80,8 +92,10 @@ public static class Duzenek
 
             ulasan++;
 
-            if (senaryo.SunucuHatasi && (int)yanit.StatusCode != StatusCodes.Status500InternalServerError)
-                throw new InvalidOperationException($"500 bekleniyordu, {(int)yanit.StatusCode} geldi.");
+            if (senaryo.SunucuHatasi && ((int)yanit.StatusCode != StatusCodes.Status500InternalServerError
+                                         || govde != nameof(OptionsValidationException)))
+                throw new InvalidOperationException(
+                    $"500 ve OptionsValidationException bekleniyordu, {(int)yanit.StatusCode} ve '{govde}' geldi.");
 
             if (!senaryo.SunucuHatasi && (!yanit.IsSuccessStatusCode || govde != senaryo.GorulenDeger))
                 throw new InvalidOperationException(
