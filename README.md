@@ -91,8 +91,10 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 54 | Update(): UPDATE'in yazdığı sütun | [`Labs/Lab_54_UpdateColumns`](Labs/Lab_54_UpdateColumns) | ✅ |
 | 55 | Sorgudaki saat: süresi dolmuş sayılan kayıt | [`Labs/Lab_55_QueryClockRows`](Labs/Lab_55_QueryClockRows) | ✅ |
 | 55 | Sorgudaki saat: SQL'deki sunucu saati çağrısı | [`Labs/Lab_55_QueryClockSql`](Labs/Lab_55_QueryClockSql) | ✅ |
+| 56 | Forwarded Headers: vekilin arkasındaki istemcinin IP'si (minimal host) | [`Labs/Lab_56_ForwardedClientIp`](Labs/Lab_56_ForwardedClientIp) | ✅ |
+| 56 | Forwarded Headers: uydurma başlık ve hız sınırı (minimal host) | [`Labs/Lab_56_ForwardedSpoofing`](Labs/Lab_56_ForwardedSpoofing) | ✅ |
 
-Elli beş yazının elli beşinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Elli altı yazının elli altısının da çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı
@@ -114,7 +116,10 @@ biri SQL Server'ın plan önbelleğindeki kaydı, biri komut başına parametrey
 sayıyor; elli dördüncü yazının iki laboratuvarı yalnızca başlığı değişen bir satırın kaydını, biri okuma ile kaydetme
 arasında başka bir yoldan yapılan artıştan kalanı, öteki UPDATE'in yazdığı sütunu sayıyor; elli beşinci yazının iki
 laboratuvarı şimdiki zamanın sorguya girdiği yolları, biri uygulamanın saatine göre süresi dolmuş sayılan kaydı, öteki
-SQL'e yazılan sunucu saati çağrısını sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
+SQL'e yazılan sunucu saati çağrısını sayıyor; elli altıncı yazının iki laboratuvarı aynı süreçte dinleyicileri birer ağ
+yolunu temsil eden bir Kestrel kurup `X-Forwarded-For`'un `RemoteIpAddress`'e dönüşmesini, biri vekilin arkasındaki
+istemcinin kendi adresiyle ulaşan isteğini, öteki başlığı uyduran saldırganın hız sınırından geçen isteğini sayıyor.
+Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 İlk yirmi bir laboratuvar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı
 düzeneği kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#). Yirmi

@@ -94,5 +94,7 @@
     <Project Path="Labs/Lab_54_UpdateColumns/Lab_54_UpdateColumns.csproj" />
     <Project Path="Labs/Lab_55_QueryClockRows/Lab_55_QueryClockRows.csproj" />
     <Project Path="Labs/Lab_55_QueryClockSql/Lab_55_QueryClockSql.csproj" />
+    <Project Path="Labs/Lab_56_ForwardedClientIp/Lab_56_ForwardedClientIp.csproj" />
+    <Project Path="Labs/Lab_56_ForwardedSpoofing/Lab_56_ForwardedSpoofing.csproj" />
   </Folder>
 </Solution>
