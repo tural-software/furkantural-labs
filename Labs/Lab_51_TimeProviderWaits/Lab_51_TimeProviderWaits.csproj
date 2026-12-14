@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab51.TimeProviderWaits</Product>
+    <Description>Proof for blog post #51 — how many ten-minute waits finish when a fake clock is moved one hour forward.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab51.TimeProviderWaits</AssemblyTitle>
+    <AssemblyDescription>Starts ten ten-minute waits per scenario, moves a fake IClock and a FakeTimeProvider one hour forward and counts how many of the waits finished.</AssemblyDescription>
+    <RootNamespace>Lab_51_TimeProviderWaits</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
