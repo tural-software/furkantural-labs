@@ -21,7 +21,10 @@ public sealed class IsDefteri
 /// tavsiyenin tam olarak değiştirmeyi önerdiği şey.
 /// </summary>
 /// <param name="defter">Tamamlanan iş sayacı.</param>
-/// <param name="kapi">Hiç tamamlanmayan bir bekleme: yield noktası görevi görür.</param>
+/// <param name="kapi">
+/// Sayaç okunana kadar kapalı kalan kapı: senkron kurgu onu engelleyerek, diğeri
+/// <c>await</c> ile bekler.
+/// </param>
 /// <param name="isSayisi">Kuyrukta bekleyen iş adedi.</param>
 /// <param name="senkronOnce">true ise döngü <c>await</c>'ten önce, kesintisiz koşar.</param>
 public sealed class BaslangicIscisi(IsDefteri defter, Task kapi, int isSayisi, bool senkronOnce)
@@ -31,8 +34,8 @@ public sealed class BaslangicIscisi(IsDefteri defter, Task kapi, int isSayisi, b
     {
         if (senkronOnce)
         {
+            kapi.Wait();
             for (var i = 0; i < isSayisi; i++) defter.Tamamla();
-            await kapi;
             return;
         }
 

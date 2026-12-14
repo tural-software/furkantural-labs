@@ -104,10 +104,21 @@ iptal edildiği için kardeş işçi hiç kesilmez. O kurguda senaryo 0 değil 1
 ölçtüğü şey host'un davranışı değil, koşum düzeneğinin eksiğiydi.
 
 Ölçüm zamana değil **açık sinyallere** bağlı: patlama anı bir `TaskCompletionSource` ile
-bildiriliyor, açılış ölçümünün kapısı hiç açılmıyor, kapanış ölçümü ilk partinin bitiş
-sinyalini bekliyor. Karar pencereleri yalnızca kapanış kararının yayılmasına alan bırakmak
-için var ve süreç içi bir sinyal için fazlasıyla geniş. Laboratuvar üst üste dört kez
-koşturuldu ve dördünde de aynı tabloyu verdi.
+bildiriliyor, açılış ölçümünde iş sayaç okunana kadar kapalı kalan bir kapının arkasında
+bekliyor, kapanış ölçümü ilk partinin bitiş sinyalini bekliyor. Karar pencereleri yalnızca
+kapanış kararının yayılmasına alan bırakmak için var ve süreç içi bir sinyal için fazlasıyla
+geniş.
+
+**Açılış kapısı 14.12.2026'da düzeltildi.** İlk sürümde 1. senaryonun döngüsü kapıdan
+*önce* koşuyordu. `ExecuteAsync` başka bir thread'de başladığı için o thread bazen
+`StartAsync` dönmeden on işi bitiriyor ve senaryo 0 yerine 10 ölçüyordu; altı koşudan
+ikisi KALDI ile bitti. Artık senkron kurgu kapıyı `await` etmeden, engelleyerek
+(`kapi.Wait()`) bekliyor ve döngü kapının arkasında. Kapı yalnızca `StartAsync` döndükten
+ve sayaç okunduktan sonra açılıyor; böylece senkron ön ek yine `await`'siz kalıyor ama
+ölçüm bir yarışa bağlı değil. Host açılışı senkron ön eke bağlasaydı `StartAsync` kapıda
+takılırdı: bu durumda 5 saniyelik açılış sınırında kapı açılıyor, döngü koşuyor ve senaryo
+10 ölçüp KALDI ile bitiyor, süreç asılı kalmıyor. Düzeltmeden sonra laboratuvar üst üste
+40 kez koşturuldu ve hepsinde aynı tabloyu verdi.
 
 Süre ve bellek sütunları denetlenmez ve yazıda kullanılmaz. 1. senaryo ilk koşan senaryo
 olduğu için barındırma altyapısının kurulumunu üstleniyor (47 ms, 291 KB) — bu sayı

@@ -25,6 +25,7 @@ const int IlkParti = 3;
 // yeterlidir ve her ölçüm bir yarışa değil açık bir sinyale bağlanmıştır.
 var pencere = TimeSpan.FromMilliseconds(250);
 var pay = TimeSpan.FromMilliseconds(250);
+var acilisSiniri = TimeSpan.FromSeconds(5);
 
 var report = new LabReport(
     title: "Lab_30 — BackgroundService: aynı 10 iş, host semantiğine göre kaçı tamamlanıyor",
@@ -126,8 +127,8 @@ IHost HostKur(Action<IServiceCollection> kayit, bool? stopHost = null)
     return builder.Build();
 }
 
-// StartAsync tam döndüğü ANDA sayacı okur. Kapı hiç açılmadığı için ölçüm bir yarışa
-// bağlı değil: host açılışı ExecuteAsync'e bağlasaydı senkron kurguda 10 görülmek
+// StartAsync tam döndüğü ANDA sayacı okur. Kapı sayaç okunana kadar açılmadığı için ölçüm
+// bir yarışa bağlı değil: host açılışı ExecuteAsync'e bağlasaydı senkron kurguda 10 görülmek
 // zorundaydı, çünkü o döngü ilk await'ten önce ve kesintisiz koşuyor.
 async Task<int> BaslangicAsync(bool senkronOnce)
 {
@@ -137,7 +138,11 @@ async Task<int> BaslangicAsync(bool senkronOnce)
     using var host = HostKur(s => s.AddHostedService(
         _ => new BaslangicIscisi(defter, kapi.Task, IsSayisi, senkronOnce)));
 
-    await host.StartAsync();
+    var baslangic = Task.Run(() => host.StartAsync());
+    if (await Task.WhenAny(baslangic, Task.Delay(acilisSiniri)) != baslangic)
+        kapi.TrySetResult();
+
+    await baslangic;
     var olculen = defter.Tamamlanan;
 
     kapi.TrySetResult();
