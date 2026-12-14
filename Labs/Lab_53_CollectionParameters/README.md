@@ -60,8 +60,8 @@ Senaryo                                                                Parametre
   uzunluktan bağımsız tek JSON parametresi (12).
 - **Mod, derlenmiş sorgu önbelleğinin anahtarında yok.** Aynı sorgu önce varsayılan modla çalışınca, ardından
   `Parameter` moduyla kurulan bir bağlamdaki aynı sorgu ilkinin derlenmiş hâlini kullandı: 1 yerine 10 (13). EF
-  Core 10.0.16'da `RelationalCompiledQueryCacheKeyGenerator` anahtara yalnızca `UseRelationalNulls` ve
-  `QuerySplittingBehavior`'ı ekliyor; `RelationalOptionsExtension` de yeni bir iç servis sağlayıcı açtırmıyor
+  Core 10.0.16'da `RelationalCompiledQueryCacheKeyGenerator` anahtara seçeneklerden yalnızca `UseRelationalNulls` ve
+  `QuerySplittingBehavior`'ı, bir de yürütme stratejisinin tamponlama bayrağını ekliyor; `RelationalOptionsExtension` de yeni bir iç servis sağlayıcı açtırmıyor
   (`GetServiceProviderHashCode` 0 döndürüyor). Aynı `DbContext` türünü iki farklı modla kullanan bir süreçte,
   bir sorgu biçimini ilk derleyen modun çevirisi geçerli oluyor. Bu yüzden 1–12. senaryoların her biri kendi
   etiketiyle (`TagWith`) ayrı bir sorgu biçimi kullanıyor.

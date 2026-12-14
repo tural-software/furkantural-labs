@@ -58,9 +58,9 @@ Senaryo                                                                        M
   Uzunluğu 1'den 100'e giden 100 liste 15 metin üretti (1), 1'den 2.100'e giden 2.100 liste 81 (3).
 - **2.098'i aşan sorgu tek JSON parametresine dönüyor.** SQL Server komut başına 2.100 parametre kabul ediyor,
   EF Core `2100 - 2`'de duruyor (`MaxParameterCount`). Sınırı aşan uzunluklarda liste `OPENJSON(@ids)` ile
-  açılıyor; 2.099 ve 2.100 aynı metni üretti. Sınırın sorgunun toplam parametresine baktığını
+  açılıyor (EF'e bildirilen uyumluluk seviyesi JSON işlevlerini destekliyorsa; ayarlanmazsa EF Core 10'da 150); 2.099 ve 2.100 aynı metni üretti. Sınırın sorgunun toplam parametresine baktığını
   [Lab_53_CollectionParameters](../Lab_53_CollectionParameters) gösteriyor.
-- **EF Core 8 ve 9'un varsayılanı tek JSON parametresiydi** (uyumluluk seviyesi 130 ve üstünde).
+- **EF Core 8 ve 9'un varsayılanı tek JSON parametresiydi** (EF'e bildirilen uyumluluk seviyesi 130 ve üstündeyse).
   `UseParameterizedCollectionMode(Parameter)` bu davranışı geri getiriyor: uzunluk ne olursa olsun 1 metin (4). `EF.Parameter(ids)` aynı şeyi yalnızca o sorgu
   için yapıyor (7).
 - **`Constant` değerleri metne yazıyor.** Her farklı liste ayrı bir metin: uzunluk aynı olsa bile 100 liste
