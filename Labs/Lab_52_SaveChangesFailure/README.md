@@ -32,17 +32,18 @@ Senaryo                                                                         
 ```
 
 Sayının yanında laboratuvar şunları da denetliyor; tutmazsa senaryo istisnayla düşüyor. Komut ve transaction'ı iki
-interceptor sayıyor; kalan satırlar `Deger` sütunundan okunuyor.
+interceptor sayıyor; kalan satırlar `Deger` sütunundan okunuyor. "İstisnadaki satır", son `DbUpdateException`'ın
+`Entries` sayısı; "İzleyicide `Added`", yazma bittikten sonra aynı context'te `Added` durumunda kalan satır.
 
-| Senaryo | Düşen `SaveChanges` | Giden komut | Açılan transaction | Kalan satırlar |
-|---|---|---|---|---|
-| 1 | 1 | 58 | 0 | 1–57 |
-| 2 | 43 | 100 | 1 | 1–57 |
-| 3 | 1 | 100 | 0 | 58 dışındaki 99 satır |
-| 4 | 1 | 2 | 1 | yok |
-| 5 | 1 | 3 | 0 | 1–50 |
-| 6 | 1 | 2 | 0 | 1–42 |
-| 7 | 1 | 58 | 0 | 1–57 |
+| Senaryo | Düşen `SaveChanges` | Giden komut | Açılan transaction | Kalan satırlar | İstisnadaki satır | İzleyicide `Added` |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 58 | 0 | 1–57 | 1 | 1 |
+| 2 | 43 | 100 | 1 | 1–57 | 42 | 43 |
+| 3 | 1 | 100 | 0 | 58 dışındaki 99 satır | 1 | 0 |
+| 4 | 1 | 2 | 1 | yok | 42 | 100 |
+| 5 | 1 | 3 | 0 | 1–50 | 25 | 25 |
+| 6 | 1 | 2 | 0 | 1–42 | 42 | 100 |
+| 7 | 1 | 58 | 0 | 1–57 | 1 | 100 |
 
 Her düşen `SaveChanges`'in iç istisnası `SqlException` ve hata numarası 2601.
 
@@ -62,6 +63,13 @@ Her düşen `SaveChanges`'in iç istisnası `SqlException` ve hata numarası 260
 - **Transaction kapatılınca kalan satırı grup sınırı belirliyor.** `AutoTransactionBehavior.Never` ile ilk komutun
   42 satırı kalıcı oldu; ikinci komut 43–84'ü tek bir deyimde taşıdığı için bütünüyle reddedildi: 42 (6). Aynı ayar
   `MaxBatchSize(1)` ile her satırı ayrı komuta koyunca 57 kaldı (7).
+- **İstisna reddedilen satırı değil, düşen grubu gösteriyor.** `DbUpdateException.Entries` düşen komutun bütün
+  satırlarını taşıdı: 4. ve 6. senaryoda 43–84 arasındaki 42 satır, 5.'de 25 satırlık parça. Reddedilen satırı
+  tek başına gösteren yalnız tek satırlık komutlar oldu (1, 3, 7). Çok satırlı bir kayıtta istisnadan "hangi satır
+  reddedildi" sorusunun cevabı çıkmıyor.
+- **Düşen `SaveChanges` tabloya yazılanları da `Added` bırakıyor.** 6. ve 7. senaryoda tabloya 42 ve 57 satır yazıldı,
+  ama izleyicideki 100 satırın 100'ü `Added` kaldı. Aynı context'le yeniden kaydetmek, yazılmış satırları ikinci kez
+  gönderir.
 
 ## Çalıştır
 
