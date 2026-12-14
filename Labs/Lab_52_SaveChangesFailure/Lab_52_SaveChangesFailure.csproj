@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab52.SaveChangesFailure</Product>
+    <Description>Proof for blog post #52 — how many of 100 rows stay in the table when the 58th row breaks a unique index, per SaveChanges pattern.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab52.SaveChangesFailure</AssemblyTitle>
+    <AssemblyDescription>Writes 100 rows whose 58th row collides with an existing unique code under seven SaveChanges patterns and counts the rows left in its own SQL Server table.</AssemblyDescription>
+    <RootNamespace>Lab_52_SaveChangesFailure</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>

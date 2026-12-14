@@ -84,5 +84,7 @@
     <Project Path="Labs/Lab_50_OptionsReload/Lab_50_OptionsReload.csproj" />
     <Project Path="Labs/Lab_51_TimeProviderWaits/Lab_51_TimeProviderWaits.csproj" />
     <Project Path="Labs/Lab_51_TimeProviderWorker/Lab_51_TimeProviderWorker.csproj" />
+    <Project Path="Labs/Lab_52_SaveChangesBatches/Lab_52_SaveChangesBatches.csproj" />
+    <Project Path="Labs/Lab_52_SaveChangesFailure/Lab_52_SaveChangesFailure.csproj" />
   </Folder>
 </Solution>
