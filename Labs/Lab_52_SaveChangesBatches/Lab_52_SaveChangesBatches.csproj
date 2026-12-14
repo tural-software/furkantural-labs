@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab52.SaveChangesBatches</Product>
+    <Description>Proof for blog post #52 — how many database commands EF Core sends to write 100 rows, per SaveChanges pattern and batch setting.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab52.SaveChangesBatches</AssemblyTitle>
+    <AssemblyDescription>Writes 100 rows to its own SQL Server tables under nine SaveChanges patterns and counts the commands and their parameters with an interceptor.</AssemblyDescription>
+    <RootNamespace>Lab_52_SaveChangesBatches</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
