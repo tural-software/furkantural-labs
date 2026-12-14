@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab51.TimeProviderWorker</Product>
+    <Description>Proof for blog post #51 — how many rounds a ten-minute background worker runs when a FakeTimeProvider is moved one hour forward.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab51.TimeProviderWorker</AssemblyTitle>
+    <AssemblyDescription>Starts a BackgroundService that runs every ten minutes, moves a FakeTimeProvider one hour forward in one or six steps and counts the rounds, per waiting style.</AssemblyDescription>
+    <RootNamespace>Lab_51_TimeProviderWorker</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>

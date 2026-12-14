@@ -79,8 +79,10 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 49 | SignalR Yeniden Bağlanma: grup üyeliği (minimal host) | [`Labs/Lab_49_ReconnectGroups`](Labs/Lab_49_ReconnectGroups) | ✅ |
 | 50 | Seçenek Doğrulaması: açılıştaki hata (minimal host) | [`Labs/Lab_50_OptionsValidation`](Labs/Lab_50_OptionsValidation) | ✅ |
 | 50 | Seçenek Doğrulaması: yeniden yüklenen hata (minimal host) | [`Labs/Lab_50_OptionsReload`](Labs/Lab_50_OptionsReload) | ✅ |
+| 51 | TimeProvider: sahte saatle biten bekleyişler | [`Labs/Lab_51_TimeProviderWaits`](Labs/Lab_51_TimeProviderWaits) | ✅ |
+| 51 | TimeProvider: arka plan işçisinin turları | [`Labs/Lab_51_TimeProviderWorker`](Labs/Lab_51_TimeProviderWorker) | ✅ |
 
-Elli yazının ellisinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Elli bir yazının elli birinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı
@@ -93,7 +95,9 @@ satır, öteki EF Core'un verdiği uyarı açısından sayıyor; kırk dokuzuncu
 hub, bir TCP vekili ve bir SignalR istemcisi kurup istemcinin eline geçen mesajı, biri kesinti sırasında, öteki
 bağlantı geri geldikten sonra gönderilenler açısından sayıyor; ellinci yazının iki laboratuvarı aynı süreçte bir
 minimal host kurup bir ayar hatasının ulaştığı isteği, biri hata açılışta ayarda dururken, öteki geçerli bir
-açılıştan sonra yeniden yüklemeyle gelirken sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
+açılıştan sonra yeniden yüklemeyle gelirken sayıyor; elli birinci yazının iki laboratuvarı sahte bir saati 1 saat
+ileri alıp, biri 10 dakikalık bekleyişlerin kaçının bittiğini, öteki 10 dakikada bir çalışan bir işçinin kaç tur
+attığını sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 İlk yirmi bir laboratuvar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı
 düzeneği kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#). Yirmi

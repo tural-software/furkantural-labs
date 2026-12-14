@@ -82,5 +82,7 @@
     <Project Path="Labs/Lab_49_ReconnectGroups/Lab_49_ReconnectGroups.csproj" />
     <Project Path="Labs/Lab_50_OptionsValidation/Lab_50_OptionsValidation.csproj" />
     <Project Path="Labs/Lab_50_OptionsReload/Lab_50_OptionsReload.csproj" />
+    <Project Path="Labs/Lab_51_TimeProviderWaits/Lab_51_TimeProviderWaits.csproj" />
+    <Project Path="Labs/Lab_51_TimeProviderWorker/Lab_51_TimeProviderWorker.csproj" />
   </Folder>
 </Solution>
