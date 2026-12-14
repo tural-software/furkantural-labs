@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab55.QueryClockRows</Product>
+    <Description>Proof for blog post #55 — how many of 10 rows that expired by the application clock a query finds, when the current time is written inline as DateTime.UtcNow or passed from an application clock.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab55.QueryClockRows</AssemblyTitle>
+    <AssemblyDescription>Moves a fake application clock 1 hour ahead and counts the rows each query form treats as expired in its own SQL Server tables.</AssemblyDescription>
+    <RootNamespace>Lab_55_QueryClockRows</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
