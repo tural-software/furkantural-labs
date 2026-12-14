@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab56.ForwardedSpoofing</Product>
+    <Description>Proof for blog post #56 — how many of 20 requests from one attacker who forges X-Forwarded-For get past a per-IP rate limit of 5, across Forwarded Headers Middleware trust settings.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab56.ForwardedSpoofing</AssemblyTitle>
+    <AssemblyDescription>Starts a Kestrel host per scenario with a rate limiter partitioned by RemoteIpAddress, sends 20 requests from one attacker each carrying a different forged X-Forwarded-For value, through the proxy or straight to the app port, and counts the requests that pass.</AssemblyDescription>
+    <RootNamespace>Lab_56_ForwardedSpoofing</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
