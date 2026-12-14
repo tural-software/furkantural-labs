@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab56.ForwardedClientIp</Product>
+    <Description>Proof for blog post #56 — how many of 10 clients behind a reverse proxy reach the application with their own IP address, across Forwarded Headers Middleware settings.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab56.ForwardedClientIp</AssemblyTitle>
+    <AssemblyDescription>Starts a Kestrel host per scenario whose listeners stand for network paths, sends one request per client with the X-Forwarded-For header a proxy writes and counts the requests whose RemoteIpAddress is the client's own address.</AssemblyDescription>
+    <RootNamespace>Lab_56_ForwardedClientIp</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
