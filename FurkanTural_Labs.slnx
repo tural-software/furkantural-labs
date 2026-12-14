@@ -86,5 +86,9 @@
     <Project Path="Labs/Lab_51_TimeProviderWorker/Lab_51_TimeProviderWorker.csproj" />
     <Project Path="Labs/Lab_52_SaveChangesBatches/Lab_52_SaveChangesBatches.csproj" />
     <Project Path="Labs/Lab_52_SaveChangesFailure/Lab_52_SaveChangesFailure.csproj" />
+    <Project Path="Labs/Lab_53_CollectionTexts/Lab_53_CollectionTexts.csproj" />
+    <Project Path="Labs/Lab_53_CollectionPlans/Lab_53_CollectionPlans.csproj" />
+    <Project Path="Labs/Lab_53_CollectionParameters/Lab_53_CollectionParameters.csproj" />
+    <Project Path="Labs/Lab_53_CollectionSqlCache/Lab_53_CollectionSqlCache.csproj" />
   </Folder>
 </Solution>

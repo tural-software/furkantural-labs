@@ -83,8 +83,12 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 51 | TimeProvider: arka plan işçisinin turları | [`Labs/Lab_51_TimeProviderWorker`](Labs/Lab_51_TimeProviderWorker) | ✅ |
 | 52 | SaveChanges Gruplaması: giden komut | [`Labs/Lab_52_SaveChangesBatches`](Labs/Lab_52_SaveChangesBatches) | ✅ |
 | 52 | SaveChanges Gruplaması: hatadan sonra kalan satır | [`Labs/Lab_52_SaveChangesFailure`](Labs/Lab_52_SaveChangesFailure) | ✅ |
+| 53 | Contains ile Id Listesi: giden SQL metni | [`Labs/Lab_53_CollectionTexts`](Labs/Lab_53_CollectionTexts) | ✅ |
+| 53 | Contains ile Id Listesi: SQL Server plan önbelleği | [`Labs/Lab_53_CollectionPlans`](Labs/Lab_53_CollectionPlans) | ✅ |
+| 53 | Contains ile Id Listesi: komut başına parametre | [`Labs/Lab_53_CollectionParameters`](Labs/Lab_53_CollectionParameters) | ✅ |
+| 53 | Contains ile Id Listesi: EF Core'un SQL üretimi | [`Labs/Lab_53_CollectionSqlCache`](Labs/Lab_53_CollectionSqlCache) | ✅ |
 
-Elli iki yazının elli ikisinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Elli üç yazının elli üçünün de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı
@@ -100,7 +104,10 @@ minimal host kurup bir ayar hatasının ulaştığı isteği, biri hata açılı
 açılıştan sonra yeniden yüklemeyle gelirken sayıyor; elli birinci yazının iki laboratuvarı sahte bir saati 1 saat
 ileri alıp, biri 10 dakikalık bekleyişlerin kaçının bittiğini, öteki 10 dakikada bir çalışan bir işçinin kaç tur
 attığını sayıyor; elli ikinci yazının iki laboratuvarı aynı 100 satırlık yazmayı, biri veritabanına giden
-komut, öteki bir satır reddedildikten sonra tabloda kalan satır açısından sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
+komut, öteki bir satır reddedildikten sonra tabloda kalan satır açısından sayıyor; elli üçüncü yazının dört
+laboratuvarı aynı `Contains` sorgusunu farklı Id listeleriyle çalıştırıp, biri EF Core'un gönderdiği farklı SQL metnini,
+biri SQL Server'ın plan önbelleğindeki kaydı, biri komut başına parametreyi, öteki EF Core'un SQL'i kaç kez ürettiğini
+sayıyor. Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 İlk yirmi bir laboratuvar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı
 düzeneği kuran laboratuvarlar peş peşe geldi (önce EF, sonra host, en son saf C#). Yirmi
@@ -160,7 +167,7 @@ içinde yapar: değişiklikler transaction içinde **gerçekten** uygulanır —
 görünürler, sorgu sayısı ve süre gerçektir — sonra geri alınır. Sahte veri ya da bellek içi
 taklit yok.
 
-Tohumun dışında kendi tablosunu kuran laboratuvarlar (27, 28, 35, 43, 44, 45, 46, 47, 48, 52)
+Tohumun dışında kendi tablosunu kuran laboratuvarlar (27, 28, 35, 43, 44, 45, 46, 47, 48, 52, 53)
 tohuma dokunmaz: 27 ile 28 tablolarını `DataSandbox` içinde kurar ve transaction'la birlikte
 geri alır, ötekiler tablolarını iş bitince kaldırır.
 
@@ -174,7 +181,7 @@ laboratuvar kırmızı yanar ve hangi yazının artık yanlış olduğunu söyle
 ## Kurulum
 
 Gereken: .NET 10 SDK. Veritabanı yalnızca veriye giden laboratuvarlar için gerekir
-(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42, 43, 44, 45, 46, 47, 48, 52);
+(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42, 43, 44, 45, 46, 47, 48, 52, 53);
 boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve SQL Server istemez.
 
 Bağlantı dizesi **repoda tutulmaz** — depo public. Tüm laboratuvarlar tek bir
