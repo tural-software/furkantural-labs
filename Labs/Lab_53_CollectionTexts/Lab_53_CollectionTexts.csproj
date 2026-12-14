@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab53.CollectionTexts</Product>
+    <Description>Proof for blog post #53 — how many distinct SQL texts EF Core 10 sends for one Contains query, per list length and collection translation mode.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab53.CollectionTexts</AssemblyTitle>
+    <AssemblyDescription>Runs the same Contains query with many Id lists against its own SQL Server table and counts the distinct command texts with an interceptor.</AssemblyDescription>
+    <RootNamespace>Lab_53_CollectionTexts</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
