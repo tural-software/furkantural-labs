@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab53.CollectionParameters</Product>
+    <Description>Proof for blog post #53 — how many parameters EF Core 10 sends for one Contains query, per list length, query shape and collection translation mode.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab53.CollectionParameters</AssemblyTitle>
+    <AssemblyDescription>Runs Contains queries against its own SQL Server table and records the parameter count of each command with an interceptor.</AssemblyDescription>
+    <RootNamespace>Lab_53_CollectionParameters</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
