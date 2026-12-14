@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab54.UpdateColumns</Product>
+    <Description>Proof for blog post #54 — how many columns the UPDATE writes when only the title of a row changes, per EF Core write path.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab54.UpdateColumns</AssemblyTitle>
+    <AssemblyDescription>Saves one changed title against its own SQL Server table and counts the columns in the SET clause of the captured UPDATE command.</AssemblyDescription>
+    <RootNamespace>Lab_54_UpdateColumns</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
