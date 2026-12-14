@@ -90,5 +90,7 @@
     <Project Path="Labs/Lab_53_CollectionPlans/Lab_53_CollectionPlans.csproj" />
     <Project Path="Labs/Lab_53_CollectionParameters/Lab_53_CollectionParameters.csproj" />
     <Project Path="Labs/Lab_53_CollectionSqlCache/Lab_53_CollectionSqlCache.csproj" />
+    <Project Path="Labs/Lab_54_UpdateLostField/Lab_54_UpdateLostField.csproj" />
+    <Project Path="Labs/Lab_54_UpdateColumns/Lab_54_UpdateColumns.csproj" />
   </Folder>
 </Solution>
