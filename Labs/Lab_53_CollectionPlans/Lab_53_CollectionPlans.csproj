@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab53.CollectionPlans</Product>
+    <Description>Proof for blog post #53 — how many SQL Server plan cache entries one Contains query leaves behind, per list length and collection translation mode.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab53.CollectionPlans</AssemblyTitle>
+    <AssemblyDescription>Runs the same Contains query with many Id lists against its own SQL Server table and counts the tagged entries in sys.dm_exec_cached_plans.</AssemblyDescription>
+    <RootNamespace>Lab_53_CollectionPlans</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
