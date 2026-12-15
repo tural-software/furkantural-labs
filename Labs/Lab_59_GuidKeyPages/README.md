@@ -31,6 +31,9 @@ geldiğinde ayrılıyor:
 | 4 | Kurucuda `Id = Guid.CreateVersion7()` |
 | 5 | `Id = Guid.CreateVersion7(an)`; `an` her satırda 1 ms ileri, zaman damgaları kesin artan |
 
+3, 4 ve 5'te laboratuvar değeri kurucuda değil, `Add`'den önce nesne başlatıcısında atıyor. EF Core için ikisi aynı:
+`Add` iki durumda da dolu bir `Id` görüyor ve üreteci çalıştırmıyor.
+
 Ölçülen birim "Sayfa": 10.000 eklemeden sonra kümelenmiş indeksin yaprak sayfa sayısı
 (`sys.dm_db_index_physical_stats`, `index_level = 0`).
 
@@ -94,6 +97,6 @@ ortalama ln 2 ≈ %69 dolulukta dengeye oturuyor; 500 / 0,693 ≈ 721 sayfa. Ban
 1,3 ile 1,6 katı: 650–800. İlk koşuda bant aynı gerekçeyle ±%10 alınmıştı (649–793); yazıda anılabilsin diye sınırlar
 yuvarlandı, ölçülen sayılara göre daraltılmadı.
 
-Laboratuvar .NET 10.0 ve EF Core 10.0.16 üzerinde 7 kez çalıştırıldı. 1 ve 2 her koşuda 500 verdi; 3, 4 ve 5 her koşuda
+Laboratuvar .NET 10.0 ve EF Core 10.0.16 üzerinde 8 kez çalıştırıldı. 1 ve 2 her koşuda 500 verdi; 3, 4 ve 5 her koşuda
 farklı bir sayı verdi, hiçbiri 716'nın altına inmedi ve 743'ü geçmedi. Süre ve bellek sütunları denetlenmez ve yazıda
 kullanılmaz.
