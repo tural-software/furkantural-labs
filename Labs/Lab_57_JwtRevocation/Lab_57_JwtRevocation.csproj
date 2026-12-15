@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab57.JwtRevocation</Product>
+    <Description>Proof for blog post #57 — how many of 10 requests sent after a logout get a 200, with the old token or the token of the next login, under no server-side check, a per-request security stamp check and a cached security stamp check.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab57.JwtRevocation</AssemblyTitle>
+    <AssemblyDescription>Starts one or two Kestrel hosts per scenario with JwtBearer authentication and a shared security stamp store, checks that the old token gets a 200 on every host, logs out on the first host, then sends 10 requests and counts the ones that get a 200.</AssemblyDescription>
+    <RootNamespace>Lab_57_JwtRevocation</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
