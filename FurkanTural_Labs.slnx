@@ -96,5 +96,7 @@
     <Project Path="Labs/Lab_55_QueryClockSql/Lab_55_QueryClockSql.csproj" />
     <Project Path="Labs/Lab_56_ForwardedClientIp/Lab_56_ForwardedClientIp.csproj" />
     <Project Path="Labs/Lab_56_ForwardedSpoofing/Lab_56_ForwardedSpoofing.csproj" />
+    <Project Path="Labs/Lab_57_JwtClockSkew/Lab_57_JwtClockSkew.csproj" />
+    <Project Path="Labs/Lab_57_JwtRevocation/Lab_57_JwtRevocation.csproj" />
   </Folder>
 </Solution>
