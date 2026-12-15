@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab57.JwtClockSkew</Product>
+    <Description>Proof for blog post #57 — how many of 10 JWTs that expired 0.5 to 9.5 minutes ago, or become valid 0.5 to 9.5 minutes from now, get a 200 from JwtBearer under different lifetime validation settings.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab57.JwtClockSkew</AssemblyTitle>
+    <AssemblyDescription>Starts a Kestrel host per scenario with JwtBearer authentication, checks that a currently valid token gets a 200, then sends 10 tokens whose exp or nbf is moved by one minute steps and counts the ones that get a 200.</AssemblyDescription>
+    <RootNamespace>Lab_57_JwtClockSkew</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
