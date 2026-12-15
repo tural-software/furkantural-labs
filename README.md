@@ -95,8 +95,10 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 56 | Forwarded Headers: uydurma başlık ve hız sınırı (minimal host) | [`Labs/Lab_56_ForwardedSpoofing`](Labs/Lab_56_ForwardedSpoofing) | ✅ |
 | 57 | JWT Ömrü: süresi dolmuş token ve ClockSkew (minimal host) | [`Labs/Lab_57_JwtClockSkew`](Labs/Lab_57_JwtClockSkew) | ✅ |
 | 57 | JWT Ömrü: çıkıştan sonra kabul edilen istek (minimal host) | [`Labs/Lab_57_JwtRevocation`](Labs/Lab_57_JwtRevocation) | ✅ |
+| 58 | ConcurrentDictionary: kilitli girdi ve süpürme | [`Labs/Lab_58_LockedEntries`](Labs/Lab_58_LockedEntries) | ✅ |
+| 58 | ConcurrentDictionary: değişmez girdi ve AddOrUpdate | [`Labs/Lab_58_ImmutableEntries`](Labs/Lab_58_ImmutableEntries) | ✅ |
 
-Elli yedi yazının elli yedisinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Elli sekiz yazının elli sekizinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı
@@ -122,7 +124,10 @@ SQL'e yazılan sunucu saati çağrısını sayıyor; elli altıncı yazının ik
 yolunu temsil eden bir Kestrel kurup `X-Forwarded-For`'un `RemoteIpAddress`'e dönüşmesini, biri vekilin arkasındaki
 istemcinin kendi adresiyle ulaşan isteğini, öteki başlığı uyduran saldırganın hız sınırından geçen isteğini sayıyor;
 elli yedinci yazının iki laboratuvarı aynı süreçte JwtBearer ile kimlik doğrulayan bir Kestrel kurup 200 alan isteği,
-biri süresi dolmuş ya da henüz başlamamış token'lar, öteki çıkıştan sonra gönderilen token'lar açısından sayıyor.
+biri süresi dolmuş ya da henüz başlamamış token'lar, öteki çıkıştan sonra gönderilen token'lar açısından sayıyor;
+elli sekizinci yazının iki laboratuvarı başarısız girişleri `ConcurrentDictionary`'de sayan bir sayaçta iki iş
+parçacığını zorla aynı sıraya sokup sayacın hâlâ gördüğü denemeyi, biri kilitli ve değişebilir girdi, öteki değişmez
+girdi açısından sayıyor.
 Az ya da çok demeden: kısa bir yazının laboratuvarı da kısadır, ama vardır.
 
 İlk yirmi bir laboratuvar blog sırasına göre değil **ortak altyapıya** göre yazıldı; aynı

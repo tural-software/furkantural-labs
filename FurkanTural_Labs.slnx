@@ -98,5 +98,7 @@
     <Project Path="Labs/Lab_56_ForwardedSpoofing/Lab_56_ForwardedSpoofing.csproj" />
     <Project Path="Labs/Lab_57_JwtClockSkew/Lab_57_JwtClockSkew.csproj" />
     <Project Path="Labs/Lab_57_JwtRevocation/Lab_57_JwtRevocation.csproj" />
+    <Project Path="Labs/Lab_58_LockedEntries/Lab_58_LockedEntries.csproj" />
+    <Project Path="Labs/Lab_58_ImmutableEntries/Lab_58_ImmutableEntries.csproj" />
   </Folder>
 </Solution>
