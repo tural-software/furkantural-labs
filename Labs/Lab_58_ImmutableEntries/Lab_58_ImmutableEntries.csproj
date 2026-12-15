@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab58.ImmutableEntries</Product>
+    <Description>Proof for blog post #58 — how many of 10 failed login attempts a ConcurrentDictionary-based throttle with immutable entries still counts when attempts meet each other or a sweep, per write path and remove call.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab58.ImmutableEntries</AssemblyTitle>
+    <AssemblyDescription>Forces two attempts, or one attempt and one sweep, into a fixed order on two threads and counts the attempts the throttle still sees inside its window.</AssemblyDescription>
+    <RootNamespace>Lab_58_ImmutableEntries</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
