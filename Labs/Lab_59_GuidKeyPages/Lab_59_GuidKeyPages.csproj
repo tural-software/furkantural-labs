@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab59.GuidKeyPages</Product>
+    <Description>Proof for blog post #59 — how many leaf pages a clustered uniqueidentifier primary key holds after 10,000 single-row inserts, when the key comes from EF Core, NEWSEQUENTIALID(), Guid.NewGuid() or Guid.CreateVersion7().</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab59.GuidKeyPages</AssemblyTitle>
+    <AssemblyDescription>Inserts 10,000 fixed-size rows one per DbContext and SaveChanges into a fresh table per scenario, then reads the leaf page count of the clustered index from sys.dm_db_index_physical_stats.</AssemblyDescription>
+    <RootNamespace>Lab_59_GuidKeyPages</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
