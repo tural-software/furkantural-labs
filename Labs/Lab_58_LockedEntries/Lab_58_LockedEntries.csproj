@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab58.LockedEntries</Product>
+    <Description>Proof for blog post #58 — how many of 10 failed login attempts a ConcurrentDictionary-based throttle still counts when each attempt meets a sweep that removes stale entries, per fix to the locked mutable entry.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab58.LockedEntries</AssemblyTitle>
+    <AssemblyDescription>Forces one attempt and one sweep into a fixed order on two threads, ten times per scenario, and counts the attempts the throttle still sees inside its window.</AssemblyDescription>
+    <RootNamespace>Lab_58_LockedEntries</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+  </ItemGroup>
+</Project>
