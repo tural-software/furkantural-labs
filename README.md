@@ -97,6 +97,7 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 57 | JWT Ömrü: çıkıştan sonra kabul edilen istek (minimal host) | [`Labs/Lab_57_JwtRevocation`](Labs/Lab_57_JwtRevocation) | ✅ |
 | 58 | ConcurrentDictionary: kilitli girdi ve süpürme | [`Labs/Lab_58_LockedEntries`](Labs/Lab_58_LockedEntries) | ✅ |
 | 58 | ConcurrentDictionary: değişmez girdi ve AddOrUpdate | [`Labs/Lab_58_ImmutableEntries`](Labs/Lab_58_ImmutableEntries) | ✅ |
+| 59 | Guid Anahtar: kümelenmiş indeksin yaprak sayfaları | [`Labs/Lab_59_GuidKeyPages`](Labs/Lab_59_GuidKeyPages) | ✅ |
 
 Elli sekiz yazının elli sekizinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
@@ -188,7 +189,7 @@ içinde yapar: değişiklikler transaction içinde **gerçekten** uygulanır —
 görünürler, sorgu sayısı ve süre gerçektir — sonra geri alınır. Sahte veri ya da bellek içi
 taklit yok.
 
-Tohumun dışında kendi tablosunu kuran laboratuvarlar (27, 28, 35, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55)
+Tohumun dışında kendi tablosunu kuran laboratuvarlar (27, 28, 35, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 59)
 tohuma dokunmaz: 27 ile 28 tablolarını `DataSandbox` içinde kurar ve transaction'la birlikte
 geri alır, ötekiler tablolarını iş bitince kaldırır.
 
@@ -202,7 +203,7 @@ laboratuvar kırmızı yanar ve hangi yazının artık yanlış olduğunu söyle
 ## Kurulum
 
 Gereken: .NET 10 SDK. Veritabanı yalnızca veriye giden laboratuvarlar için gerekir
-(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55);
+(01, 02, 04, 10, 11, 12, 17, 19, 22, 23, 26, 27, 28, 34, 35, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 59);
 boru hattını ölçenler kendi sunucusunu ayağa kaldırır ve SQL Server istemez.
 
 Bağlantı dizesi **repoda tutulmaz** — depo public. Tüm laboratuvarlar tek bir
