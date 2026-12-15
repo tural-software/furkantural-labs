@@ -12,8 +12,8 @@ var report = new LabReport(
     claim: "Başarısız girişleri sayan bir sayaç, kullanıcı başına bir girdiyi ConcurrentDictionary'de tutuyor; girdi bir kuyruk, " +
            "yazmadan önce girdi kilitleniyor. Süpürme, 15 dakikalık pencerede denemesi kalmayan girdiyi siliyor. Her tekrarda " +
            "yeni bir sayaç kuruluyor; kullanıcının 20 dakika önceki tek denemesi yüzünden girdisi bayat. Ardından yeni bir deneme " +
-           "ve bir süpürme iki iş parçacığında belirli bir sırayla buluşturuluyor. Ölçülen şey, 10 tekrarın sonunda sayacın " +
-           "pencere içinde gördüğü deneme.",
+           "ve bir süpürme, ya da iki deneme, iki iş parçacığında belirli bir sırayla buluşturuluyor. Her senaryo toplam 10 deneme " +
+           "kaydediyor: 10 tekrarda birer ya da 5 tekrarda ikişer. Ölçülen şey, sayacın sonunda pencere içinde gördüğü deneme.",
     metric: "Sayılan");
 
 await report.MeasureAsync(
@@ -86,13 +86,26 @@ await report.MeasureAsync(
     () => Olc(Yama.UcuBirden, Sira.GirisVeDenemeKarardanSonra),
     note: "Süpürme yalnızca karar verdiği girdiyi silebildi; sözlükteki yeni girdi ona eşit değildi.");
 
+await report.MeasureAsync(
+    "13) Yeniden bakma + karşılaştırmalı silme — deneme, süpürme karar verdikten sonra",
+    Expectation.Exactly(0),
+    () => Olc(Yama.YenidenBakmaVeKarsilastirma, Sira.DenemeKarardanSonra),
+    note: "Deneme girdiyi değiştirdi ama nesne aynı kaldı; karşılaştırma eşit çıktı ve silme yazılan girdiyi götürdü.");
+
+await report.MeasureAsync(
+    "14) İlk hâl — iki deneme üst üste, 5 × 2",
+    Expectation.Exactly(Tekrar),
+    () => Olc(Yama.IlkHal, Sira.IkiDenemeUstUste),
+    note: "İki deneme aynı girdiyi aldı ve aynı kilitte sıraya girdi.");
+
 return report.Print();
 
 Task<int> Olc(Yama yama, Sira sira)
 {
+    var tekrar = sira == Sira.IkiDenemeUstUste ? Tekrar / 2 : Tekrar;
     var sayilan = 0;
 
-    for (var i = 0; i < Tekrar; i++)
+    for (var i = 0; i < tekrar; i++)
     {
         var kesit = new Kesit();
         var sayac = new KilitliSayac(yama, kesit);
@@ -122,6 +135,23 @@ void Bulustur(Yama yama, Sira sira, KilitliSayac sayac, Kesit kesit)
 
             if (sayac.Supur(simdi) != 0)
                 throw new InvalidOperationException("İkinci süpürme yeni denemenin girdisini sildi.");
+
+            return;
+        }
+
+        case Sira.IkiDenemeUstUste:
+        {
+            var araya = false;
+            kesit.GirdiAlindiginda(() =>
+            {
+                Task.Run(() => sayac.Kaydet(Anahtar, simdi)).GetAwaiter().GetResult();
+                araya = true;
+            });
+
+            sayac.Kaydet(Anahtar, simdi);
+
+            if (!araya)
+                throw new InvalidOperationException("İkinci deneme araya girmedi.");
 
             return;
         }

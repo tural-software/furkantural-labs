@@ -29,7 +29,11 @@ Laboratuvar bu araları üç pencere olarak tanımlıyor ve her birine bir iş p
 | Deneme, süpürme karar verdikten sonra | Süpürme girdiyi bayat buldu; silmeden önce deneme bitene ya da kilitte beklemeye başlayana kadar çalıştı |
 | Giriş ve deneme, süpürme karar verdikten sonra | Süpürme girdiyi bayat buldu; silmeden önce başarılı bir giriş girdiyi sildi ve yeni bir deneme yeni bir girdiye yazıldı |
 
-Sayacın beş hâli:
+Bunlara süpürmesiz bir sıra ekleniyor: **iki deneme üst üste**, yani ikinci deneme birincinin `GetOrAdd` ile kilit
+arasındaki ara noktada baştan sona çalışıyor. Değişmez girdi laboratuvarında aynı sıra iki denemeden birini
+kaybettiriyor; burada karşılaştırma için.
+
+Sayacın altı hâli:
 
 | Hâl | Yeniden bakma | Kilit altında silme | Karşılaştırmalı silme |
 |---|---|---|---|
@@ -37,6 +41,7 @@ Sayacın beş hâli:
 | Yeniden bakma | ✓ | — | — |
 | Kilit altında silme | — | ✓ | — |
 | Kilit altında silme + yeniden bakma | ✓ | ✓ | — |
+| Yeniden bakma + karşılaştırmalı silme | ✓ | — | ✓ |
 | Üçü birden | ✓ | ✓ | ✓ |
 
 - **Yeniden bakma:** deneme girdiyi kilitledikten sonra sözlükte hâlâ aynı girdinin durduğunu `TryGetValue` ve
@@ -45,31 +50,39 @@ Sayacın beş hâli:
 - **Karşılaştırmalı silme:** `TryRemove(anahtar, out _)` yerine `TryRemove(KeyValuePair)`; sözlükte o anahtarın
   değeri süpürmenin baktığı girdi değilse silmiyor.
 
-Her senaryo 10 kez tekrarlanıyor. Her tekrarda yeni bir sayaç kuruluyor; kullanıcının 20 dakika önceki tek denemesi
-yüzünden girdisi bayat. Ölçülen birim "Sayılan": tekrarın sonunda sayacın pencere içinde gördüğü deneme. Yeni deneme
-hiç kaybolmasaydı her senaryoda 10 olurdu.
+Her senaryo toplam 10 deneme kaydediyor: 10 tekrarda birer ya da, iki deneme üst üste bindiğinde, 5 tekrarda ikişer.
+Her tekrarda yeni bir sayaç kuruluyor; kullanıcının 20 dakika önceki tek denemesi yüzünden girdisi bayat. Ölçülen birim
+"Sayılan": sayacın sonunda pencere içinde gördüğü deneme. Hiçbir deneme kaybolmasaydı her senaryoda 10 olurdu.
 
 ## Kanıt
 
 ```text
 Senaryo                                                                                  Sayılan  Beklenen      Süre     Bellek  Sonuç
 ───────────────────────────────────────────────────────────────────────────────────────  ───────  ─────────  ───────  ─────────  ─────
-1) İlk hâl — süpürme denemeden önce ve sonra, üst üste binmeden                               10  = 10          4 ms      19 KB  GEÇTİ
-2) İlk hâl — süpürme, deneme girdiyi aldıktan sonra                                            0  = 0           3 ms      37 KB  GEÇTİ
+1) İlk hâl — süpürme denemeden önce ve sonra, üst üste binmeden                               10  = 10          3 ms      19 KB  GEÇTİ
+2) İlk hâl — süpürme, deneme girdiyi aldıktan sonra                                            0  = 0           2 ms      37 KB  GEÇTİ
 3) İlk hâl — deneme, süpürme karar verdikten sonra                                             0  = 0           2 ms      22 KB  GEÇTİ
-4) İlk hâl — giriş ve deneme, süpürme karar verdikten sonra                                    0  = 0           1 ms      25 KB  GEÇTİ
-5) Yeniden bakma — süpürme, deneme girdiyi aldıktan sonra                                     10  = 10          0 ms      20 KB  GEÇTİ
+4) İlk hâl — giriş ve deneme, süpürme karar verdikten sonra                                    0  = 0           2 ms      27 KB  GEÇTİ
+5) Yeniden bakma — süpürme, deneme girdiyi aldıktan sonra                                     10  = 10          0 ms      21 KB  GEÇTİ
 6) Yeniden bakma — deneme, süpürme karar verdikten sonra                                       0  = 0           1 ms      22 KB  GEÇTİ
 7) Kilit altında silme — deneme, süpürme karar verdikten sonra                                 0  = 0           1 ms      22 KB  GEÇTİ
 8) Kilit altında silme + yeniden bakma — deneme, süpürme karar verdikten sonra                10  = 10          1 ms      24 KB  GEÇTİ
-9) Kilit altında silme + yeniden bakma — giriş ve deneme, süpürme karar verdikten sonra        0  = 0           1 ms      25 KB  GEÇTİ
+9) Kilit altında silme + yeniden bakma — giriş ve deneme, süpürme karar verdikten sonra        0  = 0           1 ms      26 KB  GEÇTİ
 10) Üçü birden — süpürme, deneme girdiyi aldıktan sonra                                       10  = 10          0 ms      21 KB  GEÇTİ
 11) Üçü birden — deneme, süpürme karar verdikten sonra                                        10  = 10          1 ms      24 KB  GEÇTİ
-12) Üçü birden — giriş ve deneme, süpürme karar verdikten sonra                               10  = 10          1 ms      25 KB  GEÇTİ
+12) Üçü birden — giriş ve deneme, süpürme karar verdikten sonra                               10  = 10          1 ms      26 KB  GEÇTİ
+13) Yeniden bakma + karşılaştırmalı silme — deneme, süpürme karar verdikten sonra              0  = 0           1 ms      22 KB  GEÇTİ
+14) İlk hâl — iki deneme üst üste, 5 × 2                                                      10  = 10          0 ms       9 KB  GEÇTİ
 ```
 
+**13. ve 14. senaryo yazının denetimi sırasında eklendi.** Editör iki soruyu açık buldu: değişmez girdide
+karşılaştırmalı silme ikinci pencereyi tek başına kapatırken kilitli girdide de yetmez mi (13), ve değişmez girdide
+iki denemeden birini kaybettiren sıra kilitli girdide ne yapar (14). İkisinin beklentisi de çalıştırmadan önce
+gerekçeden yazıldı.
+
 Sıranın gerçekten kurulduğu her tekrarda ayrıca denetleniyor; kurulmadıysa laboratuvar istisnayla düşüyor: ara noktaya
-gelinip gelinmediği; birinci pencerede araya giren süpürmenin girdiyi gerçekten sildiği; ikinci pencerede denemenin,
+gelinip gelinmediği; üst üste binen iki denemede ikincinin gerçekten araya girdiği; birinci pencerede araya giren
+süpürmenin girdiyi gerçekten sildiği; ikinci pencerede denemenin,
 silme kilit dışındayken bitmiş, kilit altındayken kilitte bekliyor olduğu; üçüncü pencerede yeni girdiye yazan
 denemenin hiç beklemediği. Kontrol senaryosunda ilk süpürmenin bayat girdiyi sildiği ve ikincisinin yeni girdiye
 dokunmadığı da denetleniyor.
@@ -89,6 +102,14 @@ dokunmadığı da denetleniyor.
   girdiye, dolayısıyla başka bir kilide yazıyor. Süpürme eski girdinin kilidini tutarken anahtarla sildiğinde
   sözlükte o an duran yeni girdiyi götürdü (9). `TryRemove(KeyValuePair)` yalnızca süpürmenin baktığı girdiyi
   siliyor; üç düzeltme birlikteyken üç pencerenin üçünde de 10'da 10 sayıldı (10, 11, 12).
+- **Karşılaştırmalı silme kilidin yerini tutmuyor.** Değişmez girdide ikinci pencereyi tek başına kapatan
+  `TryRemove(KeyValuePair)`, kilitli girdide yeniden bakmayla birlikte bile 10'da 0 saydı (13). Deneme girdinin
+  kuyruğunu değiştiriyor ama sözlükteki nesne aynı kalıyor; süpürmenin elindeki çift hâlâ eşit ve silme, yazılmış
+  denemeyle birlikte girdiyi götürüyor. Değişebilir girdide karşılaştırmanın göremediği bu yazmayı kilit altında
+  silme ile yeniden bakma birlikte yakalıyor (8).
+- **Kilit, üst üste binen iki denemeyi sıraya soktu.** İkinci deneme birincinin `GetOrAdd` ile kilit arasında
+  baştan sona çalıştığında ikisi de aynı girdiyi aldı ve aynı kilitte sırayla yazdı; ilk hâl 10'da 10 saydı (14).
+  Değişmez girdi laboratuvarında indeksleyiciyle yazan iki deneme aynı sırada 10'da 5'te kaldı.
 
 ## Çalıştır
 
@@ -105,6 +126,8 @@ arasındaki ara noktada başka bir iş parçacığında çalıştırılıyor ve 
 pencerede deneme, süpürmenin kararı ile silmesi arasındaki ara noktada ayrı bir iş parçacığında başlatılıyor; süpürme,
 deneme girdiyi aldıktan sonra ya bitene ya da `ThreadState.WaitSleepJoin` durumuna, yani kilitte beklemeye geçene
 kadar duruyor. Kilit dışında silen hâllerde deneme her zaman bitiyor, kilit altında silen hâllerde her zaman
-bekliyor; laboratuvar bunu her tekrarda denetliyor. Ara noktalar tek kullanımlık: yeniden deneyen deneme ikinci kez
-durdurulmuyor. Saat yok; deneme anları sabit `DateTime` değerleri. Her tekrar yeni bir sayaçla ve tek bir anahtarla
-başlıyor. .NET 10.0.16 üzerinde laboratuvar 20 kez çalıştırıldı ve 20'sinde de aynı on iki sayıyı verdi.
+bekliyor; laboratuvar bunu her tekrarda denetliyor. İki deneme üst üste bindiğinde ikinci deneme, birincinin
+`GetOrAdd` ile kilit arasındaki ara noktada başka bir iş parçacığında çalıştırılıyor ve birinci onun bitmesini
+bekliyor. Ara noktalar tek kullanımlık: yeniden deneyen ya da araya giren iş ikinci kez durdurulmuyor. Saat yok;
+deneme anları sabit `DateTime` değerleri. Her tekrar yeni bir sayaçla ve tek bir anahtarla başlıyor. .NET 10.0.16
+üzerinde laboratuvar 20 kez çalıştırıldı ve 20'sinde de aynı on dört sayıyı verdi.

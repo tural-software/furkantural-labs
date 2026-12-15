@@ -3,6 +3,7 @@ namespace Lab_58_LockedEntries;
 public enum Sira
 {
     UstUsteBinmeden,
+    IkiDenemeUstUste,
     SupurmeGirdiAlindiktanSonra,
     DenemeKarardanSonra,
     GirisVeDenemeKarardanSonra

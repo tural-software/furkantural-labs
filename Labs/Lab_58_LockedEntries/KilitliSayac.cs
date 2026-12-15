@@ -8,6 +8,7 @@ public sealed record Yama(bool YenidenBak, bool KilitAltindaSil, bool Karsilasti
     public static Yama YenidenBakma { get; } = new(true, false, false);
     public static Yama KilitAltindaSilme { get; } = new(false, true, false);
     public static Yama KilitVeYenidenBakma { get; } = new(true, true, false);
+    public static Yama YenidenBakmaVeKarsilastirma { get; } = new(true, false, true);
     public static Yama UcuBirden { get; } = new(true, true, true);
 }
 
