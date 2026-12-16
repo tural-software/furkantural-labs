@@ -15,13 +15,16 @@ public static class Girdiler
     public const string PespeseKomut = "x'; UPDATE [Blogs] SET [ViewCount] = -1; --";
     public const int Isaret = -1;
     public const string SiralamaKolonu = "Title";
+    public const int ParametreAdliYaziId = 99;
+    public const string ParametreAdi = "@p0";
+    public const string OlmayanBaslik = "Bu başlıkta yazı yok";
 }
 
 public sealed class Duzenek(IServiceProvider provider)
 {
     private readonly List<(string Senaryo, IReadOnlyList<SqlError> Hatalar)> _yakalananlar = [];
 
-    public Task<int> SatirAsync(Func<LabsDbContext, Task<int>> sorgu)
+    public Task<int> SatirAsync(Func<LabsDbContext, Task<int>> sorgu, Func<LabsDbContext, Task>? hazirlik = null)
         => provider.ScopedAsync(db => DataSandbox.RollbackAsync(db, async korumali =>
         {
             await korumali.Blogs
@@ -32,13 +35,20 @@ public sealed class Duzenek(IServiceProvider provider)
             if (oncedenIsaretli != 0)
                 throw new InvalidOperationException($"Tohumda işaretli satır var: {oncedenIsaretli}.");
 
+            if (hazirlik is not null)
+                await hazirlik(korumali);
+
             return await sorgu(korumali);
         }));
 
-    public Task<int> IsaretlenenAsync(Func<LabsDbContext, Task<int>> sorgu)
+    public Task<int> IsaretlenenAsync(string senaryo, Func<LabsDbContext, Task<int>> sorgu, int beklenenOkuma)
         => SatirAsync(async db =>
         {
-            await sorgu(db);
+            var okunan = await sorgu(db);
+            if (okunan != beklenenOkuma)
+                throw new InvalidOperationException(
+                    $"{senaryo}: okuma sorgusunun {beklenenOkuma} satır döndürmesi bekleniyordu, {okunan} döndürdü.");
+
             return await db.Blogs.CountAsync(b => b.ViewCount == Girdiler.Isaret);
         });
 

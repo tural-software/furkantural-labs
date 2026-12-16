@@ -3,6 +3,7 @@ using FurkanTural_Labs_Application.Diagnostics;
 using FurkanTural_Labs_Persistence.Registration;
 using FurkanTural_Labs_Persistence.Seed;
 using Lab_61_RawSqlInjection;
+using Microsoft.EntityFrameworkCore;
 
 await using var provider = await LabsHost.StartAsync(Assembly.GetExecutingAssembly());
 var duzenek = new Duzenek(provider);
@@ -15,8 +16,9 @@ var report = new LabReport(
            $"önce {Girdiler.KesmeliYaziId} numaralı yazının başlığını \"{Girdiler.KesmeliBaslik}\" yapıyor. Aynı başlık araması ve aynı " +
            "güncelleme FromSqlRaw, FromSql, ExecuteSqlRaw, ExecuteSql ve Dapper ile yazılıyor; değer ya SQL metnine yapıştırılıyor ya da " +
            $"parametre olarak gidiyor. Girdiler: sıradan bir başlık, kesme işaretli başlık, \"{Girdiler.HepsiniGetir}\" ve " +
-           $"\"{Girdiler.PespeseKomut}\". Ölçülen şey sorgunun döndürdüğü ya da değiştirdiği Blogs satırı; doğru bir başlık araması " +
-           "başlığı tutan tek satırı döndürür, saldırı girdisinde hiçbir satır döndürmez ve hiçbir satırı değiştirmez.",
+           $"\"{Girdiler.PespeseKomut}\". Son senaryoda işlem ayrıca {Girdiler.ParametreAdliYaziId} numaralı yazının başlığını " +
+           $"\"{Girdiler.ParametreAdi}\" yapıyor. Ölçülen şey sorgunun döndürdüğü ya da değiştirdiği Blogs satırı; doğru bir başlık " +
+           "araması başlığı tutan tek satırı döndürür, saldırı girdisinde hiçbir satır döndürmez ve hiçbir satırı değiştirmez.",
     metric: "Satır");
 
 await report.MeasureAsync(
@@ -47,8 +49,9 @@ await report.MeasureAsync(
 await report.MeasureAsync(
     "5) FromSqlRaw, interpolasyon — peş peşe komut, değişen satır",
     Expectation.Exactly(Tum),
-    () => duzenek.IsaretlenenAsync(db => Sorgular.RawInterpolasyonAsync(db, Girdiler.PespeseKomut)),
-    note: "Okuma sorgusu 0 satır döndürdü; arkasına eklenen UPDATE aynı toplu komutta çalışıp her satırı değiştirdi.");
+    () => duzenek.IsaretlenenAsync("5) FromSqlRaw, interpolasyon — peş peşe komut, değişen satır",
+        db => Sorgular.RawInterpolasyonAsync(db, Girdiler.PespeseKomut), beklenenOkuma: 0),
+    note: "Okuma sorgusu hiçbir satır döndürmedi (her çalıştırmada denetleniyor); arkasına eklenen UPDATE her satırı değiştirdi.");
 
 await report.MeasureAsync(
     "6) FromSql — kesme işaretli başlık",
@@ -65,8 +68,9 @@ await report.MeasureAsync(
 await report.MeasureAsync(
     "8) FromSql — peş peşe komut, değişen satır",
     Expectation.Exactly(0),
-    () => duzenek.IsaretlenenAsync(db => Sorgular.FromSqlAsync(db, Girdiler.PespeseKomut)),
-    note: "UPDATE yalnızca bir başlık değeriydi; çalışmadı.");
+    () => duzenek.IsaretlenenAsync("8) FromSql — peş peşe komut, değişen satır",
+        db => Sorgular.FromSqlAsync(db, Girdiler.PespeseKomut), beklenenOkuma: 0),
+    note: "Okuma hiçbir satır döndürmedi; UPDATE yalnızca bir başlık değeriydi, çalışmadı.");
 
 await report.MeasureAsync(
     "9) FromSqlRaw, {0} yer tutucusu — kesme işaretli başlık",
@@ -116,6 +120,16 @@ await report.MeasureAsync(
     Expectation.Exactly(10),
     () => duzenek.SatirAsync(db => Sorgular.SiralaBeyazListeAsync(db, Girdiler.SiralamaKolonu)),
     note: "Metne giren sütun adı girdiden değil koddaki listeden seçildi.");
+
+await report.MeasureAsync(
+    "17) FromSqlRaw, tırnak içinde N'{0}' — başlığı @p0 olan yazı varken",
+    Expectation.Exactly(1),
+    () => duzenek.SatirAsync(
+        db => Sorgular.RawTirnakliYerTutucuAsync(db, Girdiler.OlmayanBaslik),
+        hazirlik: db => db.Blogs
+            .Where(b => b.Id == Girdiler.ParametreAdliYaziId)
+            .ExecuteUpdateAsync(s => s.SetProperty(b => b.Title, Girdiler.ParametreAdi))),
+    note: "Argüman hiçbir yazının başlığı değildi; sorgu başlığı '@p0' olan yazıyı buldu. Yer tutucu bir parametre adına dönüştü, tırnak onu metin yaptı.");
 
 var kod = report.Print();
 duzenek.HatalariYaz();
