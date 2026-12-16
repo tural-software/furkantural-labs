@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab61.RawSqlInjection</Product>
+    <Description>Proof for blog post #61 — how many rows a raw SQL query returns or changes when the value is pasted into the SQL text and when it travels as a parameter.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab61.RawSqlInjection</AssemblyTitle>
+    <AssemblyDescription>Runs a title lookup, an update and an ordered top-ten query through FromSqlRaw with interpolation, a prebuilt string, positional placeholders, FromSql, ExecuteSqlRaw, ExecuteSql and Dapper, with an ordinary title, a title containing an apostrophe and two attack inputs, each inside a rolled-back transaction.</AssemblyDescription>
+    <RootNamespace>Lab_61_RawSqlInjection</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+  </ItemGroup>
+</Project>
