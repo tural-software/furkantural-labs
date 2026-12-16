@@ -198,7 +198,9 @@ public static class Duzenek
 
             case Yakalanan.Erisimci:
                 var erisimci = http.RequestServices.GetRequiredService<IHttpContextAccessor>();
-                return () => erisimci.HttpContext?.User.Identity?.Name;
+                return () => erisimci.HttpContext is { } baglam
+                    ? baglam.User.Identity?.Name ?? "(bağlam var, ad yok)"
+                    : null;
 
             case Yakalanan.Basliklar:
                 var basliklar = http.Request.Headers;

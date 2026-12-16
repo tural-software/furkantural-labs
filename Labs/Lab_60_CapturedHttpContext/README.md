@@ -48,7 +48,9 @@ Senaryo                                                                         
 ```
 
 Sınıflar her çalıştırmada denetleniyor: 2 ve 8'de 10 işin 10'u `ObjectDisposedException` aldı; 3, 4 ve 11'de 10 işin
-10'u sonraki isteğin kullanıcısını okudu; 5 ve 10'da 10 işin 10'u boş değer okudu. Sonraki istek penceresinde,
+10'u sonraki isteğin kullanıcısını okudu; 5 ve 10'da 10 işin 10'u boş değer okudu. 10'da boş değer yalnızca
+erişimcinin `HttpContext`'i `null` olduğunda sayılıyor; erişimci bir bağlam verip o bağlamda ad bulunmasaydı
+laboratuvar istisnayla düşerdi. Sonraki istek penceresinde,
 sonraki isteğin işi başlatan istekle aynı `HttpContext` nesnesini alıp almadığı da her tekrarda denetleniyor:
 erişimci kayıtlı değilken 10 tekrarın 10'unda aynı nesne, kayıtlıyken 10 tekrarın 0'ında.
 
