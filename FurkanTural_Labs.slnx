@@ -101,5 +101,6 @@
     <Project Path="Labs/Lab_58_LockedEntries/Lab_58_LockedEntries.csproj" />
     <Project Path="Labs/Lab_58_ImmutableEntries/Lab_58_ImmutableEntries.csproj" />
     <Project Path="Labs/Lab_59_GuidKeyPages/Lab_59_GuidKeyPages.csproj" />
+    <Project Path="Labs/Lab_60_CapturedHttpContext/Lab_60_CapturedHttpContext.csproj" />
   </Folder>
 </Solution>
