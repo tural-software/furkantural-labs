@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab60.CapturedHttpContext</Product>
+    <Description>Proof for blog post #60 — how many of 10 background jobs started from a request still read that request's user when they run after the request has ended, per captured object and per IHttpContextAccessor registration.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab60.CapturedHttpContext</AssemblyTitle>
+    <AssemblyDescription>Starts a Kestrel host per scenario, sends requests over one hand-written HTTP/1.1 connection, holds each background job at a gate and releases it inside the request, after the connection closes or during the next request on the same connection.</AssemblyDescription>
+    <RootNamespace>Lab_60_CapturedHttpContext</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Web\FurkanTural_Labs_Host\FurkanTural_Labs_Host.csproj" />
+  </ItemGroup>
+</Project>
