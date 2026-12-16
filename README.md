@@ -99,8 +99,9 @@ laboratuvarlar **yanlışı çalıştırıp maliyetini gösterir**, sonra doğru
 | 58 | ConcurrentDictionary: değişmez girdi ve AddOrUpdate | [`Labs/Lab_58_ImmutableEntries`](Labs/Lab_58_ImmutableEntries) | ✅ |
 | 59 | Guid Anahtar: kümelenmiş indeksin yaprak sayfaları | [`Labs/Lab_59_GuidKeyPages`](Labs/Lab_59_GuidKeyPages) | ✅ |
 | 60 | Yakalanan HttpContext: istekten sonra okunan kullanıcı (minimal host) | [`Labs/Lab_60_CapturedHttpContext`](Labs/Lab_60_CapturedHttpContext) | ✅ |
+| 61 | Ham SQL: değer metne mi, parametreye mi gidiyor | [`Labs/Lab_61_RawSqlInjection`](Labs/Lab_61_RawSqlInjection) | ✅ |
 
-Altmış yazının altmışının da çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
+Altmış bir yazının altmış birinin de çalışan bir kanıtı var; kırk birinci yazının dört laboratuvarı, dört
 ayrı proje tarzında kurulu, biri bir xUnit test projesi; kırk ikinci ve kırk üçüncü yazıların üçer
 laboratuvarı, her biri ayrı bir birim ölçen konsol uygulamaları; kırk dördüncü yazının iki laboratuvarı,
 biri veritabanından gelen baytı, öteki API'nin yazdığı yanıtı ölçüyor; kırk beşinci yazının iki laboratuvarı

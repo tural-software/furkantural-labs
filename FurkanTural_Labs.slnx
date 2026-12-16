@@ -102,5 +102,6 @@
     <Project Path="Labs/Lab_58_ImmutableEntries/Lab_58_ImmutableEntries.csproj" />
     <Project Path="Labs/Lab_59_GuidKeyPages/Lab_59_GuidKeyPages.csproj" />
     <Project Path="Labs/Lab_60_CapturedHttpContext/Lab_60_CapturedHttpContext.csproj" />
+    <Project Path="Labs/Lab_61_RawSqlInjection/Lab_61_RawSqlInjection.csproj" />
   </Folder>
 </Solution>
