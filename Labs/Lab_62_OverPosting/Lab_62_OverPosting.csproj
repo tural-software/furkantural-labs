@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Product>FurkanTural.Labs.Lab62.OverPosting</Product>
+    <Description>Proof for blog post #62 — in how many of 10 edit requests a field the edit form never had, sent in the request body, reaches the Blogs table, per binding target and per way the values are copied.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>FurkanTural.Labs.Lab62.OverPosting</AssemblyTitle>
+    <AssemblyDescription>Starts a Kestrel host with minimal API and MVC edit endpoints, sends a title and content plus a view count or a comment list, and reads the row back inside each request's rolled-back transaction.</AssemblyDescription>
+    <RootNamespace>Lab_62_OverPosting</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Signature\FurkanTural_Labs_Application\FurkanTural_Labs_Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\FurkanTural_Labs_Persistence\FurkanTural_Labs_Persistence.csproj" />
+    <ProjectReference Include="..\..\Web\FurkanTural_Labs_Host\FurkanTural_Labs_Host.csproj" />
+  </ItemGroup>
+</Project>
