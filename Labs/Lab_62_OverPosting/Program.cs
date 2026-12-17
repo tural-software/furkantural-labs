@@ -100,8 +100,9 @@ await report.MeasureAsync(
 await report.MeasureAsync(
     "11) MVC form, [Bind(\"Id,Title,Content\")] Blog + Update — ViewCount",
     Expectation.Exactly(0),
-    () => duzenek.GecenAsync("11", id => Girdiler.Form($"/mvc/form/bind/{id}", id)),
-    note: "10 ile aynı form. [Bind] listede olmayan ViewCount anahtarını bağlamadı.");
+    () => duzenek.GecenAsync("11", id => Girdiler.Form($"/mvc/form/bind/{id}", id), yazilanGoruntulenme: 0),
+    note: $"10 ile aynı form. [Bind] listede olmayan ViewCount anahtarını bağlamadı; Update onu int'in varsayılanıyla yazdı ve " +
+          $"{hedef} isteğin {hedef}'unda satırdaki görüntülenme 0 oldu (her çalıştırmada denetleniyor).");
 
 await report.MeasureAsync(
     "12) [ApiController] JSON, [Bind(\"Id,Title,Content\")] Blog + Update — viewCount",

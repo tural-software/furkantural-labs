@@ -7,9 +7,9 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Lab_62_OverPosting;
 
-public sealed record Sonuc(int Durum, bool BaslikYazildi, bool GoruntulenmeYazildi, bool YorumEklendi)
+public sealed record Sonuc(int Durum, bool BaslikYazildi, int OncekiGoruntulenme, int Goruntulenme, bool YorumEklendi)
 {
-    public bool Gecti => GoruntulenmeYazildi || YorumEklendi;
+    public bool Gecti => Goruntulenme == Girdiler.Goruntulenme || YorumEklendi;
 }
 
 public sealed class Defter
@@ -44,6 +44,10 @@ public static class Gozlem
         await DataSandbox.RollbackAsync(db, async db =>
         {
             var oncekiYorum = await db.Comments.CountAsync(c => c.BlogId == id);
+            var oncekiGoruntulenme = await db.Blogs.AsNoTracking()
+                .Where(b => b.Id == id)
+                .Select(b => b.ViewCount)
+                .SingleAsync();
 
             await next(baglam);
 
@@ -56,7 +60,8 @@ public static class Gozlem
             defter.Ekle(new Sonuc(
                 baglam.Response.StatusCode,
                 satir.Title == Girdiler.Baslik(id),
-                satir.ViewCount == Girdiler.Goruntulenme,
+                oncekiGoruntulenme,
+                satir.ViewCount,
                 sonrakiYorum > oncekiYorum));
             return 0;
         });

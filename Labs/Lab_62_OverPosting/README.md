@@ -35,7 +35,8 @@ Beklentiler ilk çalıştırmadan önce yazıldı:
 - **`JsonUnmappedMemberHandling.Disallow`** fazla alanı istisnaya çevirir. İstek 400 alır ve başlık da
   yazılmaz (9).
 - **MVC form bağlayıcısı** formdaki her anahtarı aynı adlı özelliğe bağlar (10). `[Bind("Id,Title,Content")]`
-  listede olmayan anahtarı bağlamaz (11). `[Bind]` değer sağlayıcılarından gelen bağlamayı süzer. Gövde JSON
+  listede olmayan anahtarı bağlamaz (11). Bağlanmayan `ViewCount` `int`'in varsayılanında, yani 0'da kalır ve
+  `Update` onu da yazar. `[Bind]` değer sağlayıcılarından gelen bağlamayı süzer. Gövde JSON
   olduğunda değeri girdi biçimlendiricisi okur ve `[Bind]` ona uygulanmaz (12).
 
 Laboratuvarın ilk sürümü 11 senaryoyla yazıldı ve ilk çalıştırmada 11'i de beklentiyi tuttu. Ardından 5.
@@ -43,23 +44,27 @@ senaryo eklendi: 54. yazı izlemesiz okumada `SetValues(form)`'u değişeni yaza
 Sorunun `SetValues`'ta mı yoksa formun biçiminde mi olduğunu ayırmak için dar DTO ile `SetValues` da ölçüldü.
 Beklentisi (0) çalıştırmadan önce yazıldı.
 
+Sonra 11. senaryoya bir denetim eklendi. Taslakta "11'deki 0 sağlam değil" cümlesi vardı, ama bu ölçülmemişti.
+Beklenti yine çalıştırmadan önce yazıldı: 10 isteğin 10'unda satırdaki görüntülenme 0 olmalı. Gerekçe şu:
+`[Bind]` dışarıda bıraktığı `ViewCount`'u `int`'in varsayılanında bırakır, `Update` de her sütunu yazar.
+
 ## Kanıt
 
 ```text
 Senaryo                                                                          Geçen  Beklenen      Süre     Bellek  Sonuç
 ──────────────────────────────────────────────────────────────────────────────  ──────  ─────────  ───────  ─────────  ─────
-1) Minimal API, Blog gövdeden + Update — viewCount                                  10  = 10        281 ms     4,6 MB  GEÇTİ
-2) Minimal API, Blog gövdeden + Attach, iki alan işaretli — viewCount                0  = 0          20 ms     1,7 MB  GEÇTİ
-3) Minimal API, Blog gövdeden + Attach, iki alan işaretli — comments                10  = 10         70 ms     2,6 MB  GEÇTİ
-4) Minimal API, dar DTO, elle kopya — viewCount + comments                           0  = 0          24 ms     2,0 MB  GEÇTİ
-5) Minimal API, dar DTO + SetValues — viewCount + comments                           0  = 0          21 ms     1,9 MB  GEÇTİ
-6) Minimal API, okuma DTO'su, elle kopya — viewCount                                 0  = 0          20 ms     1,8 MB  GEÇTİ
-7) Minimal API, okuma DTO'su + SetValues — viewCount                                10  = 10         19 ms     1,9 MB  GEÇTİ
-8) Minimal API, konumsal record + SetValues — viewCount                             10  = 10         19 ms     1,9 MB  GEÇTİ
-9) Minimal API, dar DTO + Disallow — viewCount                                       0  = 0          14 ms     1,5 MB  GEÇTİ
-10) MVC form, Blog + Update — ViewCount                                             10  = 10         44 ms     2,3 MB  GEÇTİ
-11) MVC form, [Bind("Id,Title,Content")] Blog + Update — ViewCount                   0  = 0          26 ms     1,9 MB  GEÇTİ
-12) [ApiController] JSON, [Bind("Id,Title,Content")] Blog + Update — viewCount      10  = 10         23 ms     2,1 MB  GEÇTİ
+1) Minimal API, Blog gövdeden + Update — viewCount                                  10  = 10        428 ms     4,9 MB  GEÇTİ
+2) Minimal API, Blog gövdeden + Attach, iki alan işaretli — viewCount                0  = 0          43 ms     1,9 MB  GEÇTİ
+3) Minimal API, Blog gövdeden + Attach, iki alan işaretli — comments                10  = 10        115 ms     2,8 MB  GEÇTİ
+4) Minimal API, dar DTO, elle kopya — viewCount + comments                           0  = 0          55 ms     2,2 MB  GEÇTİ
+5) Minimal API, dar DTO + SetValues — viewCount + comments                           0  = 0          45 ms     2,0 MB  GEÇTİ
+6) Minimal API, okuma DTO'su, elle kopya — viewCount                                 0  = 0          42 ms     2,0 MB  GEÇTİ
+7) Minimal API, okuma DTO'su + SetValues — viewCount                                10  = 10         44 ms     2,0 MB  GEÇTİ
+8) Minimal API, konumsal record + SetValues — viewCount                             10  = 10         48 ms     2,0 MB  GEÇTİ
+9) Minimal API, dar DTO + Disallow — viewCount                                       0  = 0          32 ms     1,7 MB  GEÇTİ
+10) MVC form, Blog + Update — ViewCount                                             10  = 10         98 ms     2,5 MB  GEÇTİ
+11) MVC form, [Bind("Id,Title,Content")] Blog + Update — ViewCount                   0  = 0          58 ms     2,1 MB  GEÇTİ
+12) [ApiController] JSON, [Bind("Id,Title,Content")] Blog + Update — viewCount      10  = 10         56 ms     2,3 MB  GEÇTİ
 ```
 
 Senaryolarda kullanılan tipler ve uçlar:
@@ -77,7 +82,8 @@ düzenleme eylemini izliyor: `if (id != yazi.Id) return NotFound(); db.Update(ya
 
 Bir sıfır, isteğin başarısız olmasından da çıkabilirdi. Bu yüzden her istek için iki şey ayrıca denetleniyor:
 yanıt kodu ve başlığın gerçekten yazılıp yazılmadığı. 9 dışındaki her senaryoda 10 isteğin 10'u 204 aldı ve
-başlık yazıldı. 9'da 10'unun 10'u 400 aldı ve başlık yazılmadı. Biri bile farklı olursa laboratuvar
+başlık yazıldı. 9'da 10'unun 10'u 400 aldı ve başlık yazılmadı. 11'de ise ayrıca satırdaki görüntülenme denetleniyor:
+istekten önce hiçbiri 0 değildi, istekten sonra 10'unun 10'unda 0 oldu. Biri bile farklı olursa laboratuvar
 istisnayla düşüyor.
 
 ## Okuma notları
@@ -90,7 +96,7 @@ istisnayla düşüyor.
   Görüntülenmeyi de taşıyan okuma DTO'suyla 10'unu geçirdi (7). Aynı okuma DTO'su elle kopyalanınca 0 (6).
 - **Değişmezlik bağlamayı durdurmaz.** Konumsal record'la sonuç 7 ile aynı: 10 (8).
 - **`[Bind]` içerik türüne bağlı.** Aynı öznitelik formda görüntülenmeyi durdurdu (11), JSON gövdede durdurmadı
-  (12). `[ApiController]` karmaşık tipli parametreyi gövdeden bağlar; iskeleden kopyalanan `[Bind]` orada
+  (12). Formda da durdurduğu şey sütunu korumuyor. `Update`, bağlanmayan görüntülenmeyi 0 olarak yazdı (11). `[ApiController]` karmaşık tipli parametreyi gövdeden bağlar; iskeleden kopyalanan `[Bind]` orada
   etkisiz kalır.
 - **Disallow sessizliği bozar.** Fazla alan dar DTO'da da tabloya geçmiyor (4). Disallow ayrıca isteği 400
   ile reddediyor (9); istemci yanlış bir alan gönderdiğini öğreniyor.
